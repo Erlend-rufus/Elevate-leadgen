@@ -57,19 +57,17 @@
         {
           "n": "2",
           "name": "AI answers that name the clinic",
-          "value": "42",
-          "sr": "of 58"
+          "value": "42 of 58"
         },
         {
           "n": "3",
-          "name": "Patient questions asked, none naming the clinic",
+          "name": "Patient questions asked (none mention the clinic)",
           "value": "20"
         },
         {
           "n": "4",
-          "name": "AI tools asked",
-          "value": "3",
-          "sr": "ChatGPT, Gemini, Google AI Mode"
+          "name": "AI tools: ChatGPT, Gemini, Google AI Mode",
+          "value": "3"
         }
       ],
       "foot": "Bookings are online bookings counted in the group's own Google Analytics, all AI sources. The answers were collected on 28 November 2026, one run. AI answers change from one day to the next."
