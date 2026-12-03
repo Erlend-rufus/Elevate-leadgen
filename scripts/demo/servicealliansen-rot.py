@@ -17,12 +17,12 @@ C = {
    name="Malermesterfirma Emberland AS", short="Emberland", orgnr="922 661 367", area="Haugalandet",
    region="Haugesund, Karmøy, Tysvær, Sveio og Vindafjord", contact="Telefon og e-post fylles inn av Emberland",
    font="'Bricolage Grotesque'", ink="#1C1A17", paper="#F3F0EA", accent="#2F4B3A",
-   hero_img="ph-e2.webp",
+   hero_img="emb-mural.webp",
    jan=("Innvendig maling på Haugalandet i januar til mars", "Fasadearbeidet starter ikke før april. Frem til da har vi malere, tapetserere og gulvleggere ledig til jobber innendørs."),
    mar=("Vi har fortsatt ledig kapasitet innendørs i mars", "Bestiller du nå, blir jobben gjort før vi går over til fasader i april."),
    cta="Be om befaring",
-   facts=["Oppstart i januar, februar eller mars", "Maling, tapet og gulv fra samme firma", "Samme kontaktperson fra befaring til ferdig jobb"],
-   split=[("Næringslokaler", "Skal lokalet leies ut på nytt? Vi maler, tapetserer og legger gulv, og avtaler en ferdigdato som passer innflyttingen.", "ph-e8.webp", "Bestill for næringslokale"),
+   facts=["Malermester i Haugesund siden 1936", "Maling, tapet og gulv fra samme firma", "Oppstart i januar, februar eller mars"],
+   split=[("Næringslokaler", "Skal lokalet leies ut på nytt? Vi maler, tapetserer og legger gulv, og avtaler en ferdigdato som passer innflyttingen.", "emb-sparebank.webp", "Bestill for næringslokale"),
           ("Bolig og hytte", "Maling, tapet eller nytt gulv i bolig eller hytte. Du får fast pris etter befaring, med mva.", "ph-e7.webp", "Bestill for bolig")],
    services=[("Maling", "Vegger, tak, lister og dører."), ("Tapet", "Nye tapeter og fototapet, med forarbeid."), ("Gulv", "Nye gulv og oppussing av gamle.")],
    steps=["Du sender en kort forespørsel", "Vi ringer innen én arbeidsdag", "Befaring og skriftlig tilbud", "Jobben gjøres i januar til mars"],
@@ -55,6 +55,28 @@ C = {
    services=None,
    steps=["Dere bestiller pakken", "Vi avtaler tidspunkt", "Vi går over taket", "Dere får rapport og bilder"],
    signature="year"),
+}
+
+EXTRA = {
+ "emberland": dict(
+   logo="emb-logo.png",
+   proof=[("1936", "grunnlagt i Haugesund"), ("6", "kåringer som Gasellebedrift"), ("16", "ansatte"), ("5", "rammeavtaler med kommuner og entreprenører")],
+   proof_note="Tall fra Emberlands egen nettside (2022).",
+   case=dict(title="Kommunegården i Haugesund", text="Tre bygg fra 1920 med 54 leiligheter, kalt «De tusen hjem». Emberland pusset opp fasadene for boligsameiet fra kondemnert til ferdig i 2022.", before="emb-kg-for.webp", after="emb-kg-etter.webp"),
+   quote=("Haubo har gode erfaringer med Malermester Emberland og kan anbefale dette firmaet på fremtidige jobber som skal utføres.", "Svein Åge Johnsen, Teknisk Haubo"),
+   sources=[("Emberlands nettside", "https://malermesterfirmaemberland.wordpress.com/"), ("Malerbloggen: Kommunegården", "https://malermesterfirmaemberland.wordpress.com/2022/09/14/kommunegarden-fra-kondemnert-til-ferdigstilling/"), ("Stillingsannonse på Finn", "https://www.finn.no/448341161"), ("Facebook", "https://www.facebook.com/emberland.as"), ("Instagram", "https://instagram.com/malermesterfirmaemberland")],
+   credit="Bilder, logo, tall og sitat er hentet fra Emberlands nettside og Finn-annonse. Bildet av rommet i «Bolig og hytte» er et eksempelbilde fra Unsplash."),
+ "alfa": dict(
+   logo=None, proof=None, proof_note="", case=None, quote=None,
+   sources=[("Enhetsregisteret og registeroppføringer (fant ingen nettside eller sosiale medier)", "https://w2.brreg.no/enhet/sok/detalj.jsp?orgnr=978685293")],
+   credit="Eksempelbilder fra Unsplash. Vi fant ingen nettside eller sosiale medier for Alfa, så bilder og logo byttes med deres egne."),
+ "mbt": dict(
+   logo="mbt-logo.png",
+   proof=[("2010", "mesterbedrift siden"), ("2", "fag: taktekker og blikkenslager"), ("Takstmann", "i eget firma"), ("Termokamera", "og røyktest ved lekkasjesøk")],
+   proof_note="Fra Mester Blikk og Taks nettside og Facebook-side.",
+   case=None, quote=None,
+   sources=[("mbt-as.no", "https://mbt-as.no/"), ("Facebook", "https://www.facebook.com/MesterBlikkOgTakAs")],
+   credit="Bilder og logo er hentet fra Mester Blikk og Taks egen nettside. Bildet av rennen i mars-banneret er et eksempelbilde fra Unsplash."),
 }
 
 SWATCHES = [("Granitt", "#2F4B3A"), ("Havdis", "#5D7B8A"), ("Leire", "#A4573A"), ("Sand", "#C9B48E"), ("Natt", "#22283A")]
@@ -92,8 +114,24 @@ def page(key, c):
 <p class="sub">Priser for privatkunder oppgis med mva.</p></div></section>'''
     floor_ui = '<div class="lift" aria-hidden="true"><span class="arrow">▲</span><span id="fl">1</span></div>' if c["signature"] == "floors" else ""
     extra_field = '<label class="full">Antall oppganger eller bygg<input type="text" placeholder="For eksempel fire oppganger"></label>' if key == "alfa" else ""
-    mark = '<img class="logo" src="../img/mbt-logo.png" alt="Mester Blikk og Tak AS">' if key=="mbt" else f'<span class="mark">{E(c["short"])}</span>'
-    credit = "Bilder fra Mester Blikk og Tak sine egne prosjekter." if key=="mbt" else "Eksempelbilder fra Unsplash. Byttes med egne bilder og logo før publisering."
+    x = EXTRA[key]
+    mark = f'<img class="logo" src="../img/{x["logo"]}" alt="{E(c["name"])}">' if x["logo"] else f'<span class="mark">{E(c["short"])}</span>'
+    credit = x["credit"]
+    proof = ""
+    if x["proof"]:
+        cells = "".join(f'<li><b>{E(n)}</b><span>{E(t)}</span></li>' for n, t in x["proof"])
+        proof = f'<section class="proof"><div class="wrap"><ul>{cells}</ul><p class="pn">{E(x["proof_note"])}</p></div></section>'
+    case = ""
+    if x["case"]:
+        k = x["case"]
+        case = f'''<section class="case"><div class="wrap"><h2>{E(k["title"])}</h2><p class="sub">{E(k["text"])}</p>
+<div class="ba"><figure><img src="../img/{k["before"]}" alt="Før"><figcaption>Før</figcaption></figure><figure><img src="../img/{k["after"]}" alt="Etter"><figcaption>Etter</figcaption></figure></div></div></section>'''
+    quote = ""
+    if x["quote"]:
+        q, who = x["quote"]
+        quote = f'<section class="quote"><div class="wrap"><blockquote>«{E(q)}»</blockquote><p>{E(who)}</p></div></section>'
+    srcs = "".join(f'<li><a href="{u}" rel="noopener">{E(t)}</a></li>' for t, u in x["sources"])
+    sources = f'<section class="src"><div class="wrap"><h3>Kilder</h3><p>Dette utkastet bygger på det vi fant offentlig om selskapet:</p><ul>{srcs}</ul></div></section>'
     hero_sig = signature(key, c) if c["signature"] == "swatch" else ""
     after_split = signature(key, c) if c["signature"] == "year" else ""
     return f'''<!doctype html>
@@ -120,8 +158,9 @@ def page(key, c):
 <div class="h-img"><img src="../img/{c["hero_img"]}" alt="" fetchpriority="high"></div>
 </section>
 <section class="facts"><div class="wrap"><ul>{facts}</ul></div></section>
+{proof}
 <section class="split"><div class="wrap two">{split}</div></section>
-{after_split}{svc}{price}
+{case}{quote}{after_split}{svc}{price}
 <section class="steps"><div class="wrap"><h2>Fra forespørsel til ferdig jobb</h2><ol>{steps}</ol></div></section>
 <section id="skjema" class="form"><div class="wrap two">
 <div><h2>{E(c["cta"])}</h2><p>Vi ringer innen én arbeidsdag. Vi jobber i {E(c["region"])}.</p></div>
@@ -136,6 +175,7 @@ def page(key, c):
 <button class="btn full" type="submit">Send forespørsel</button>
 <p class="ok full" role="status" hidden>Takk. I den ferdige siden går forespørselen rett til {E(c["short"])}. Her sendes ingenting.</p>
 </form></div></section>
+{sources}
 </main>
 {floor_ui}
 <footer><div class="wrap"><p><b>{E(c["name"])}</b>, org.nr. {E(c["orgnr"])}. {E(c["contact"])}. Del av Servicealliansen.</p><p class="cred">{credit}</p></div></footer>
@@ -236,6 +276,21 @@ footer{padding:28px 0;font-size:14px;opacity:.75}footer .cred{margin-top:4px}
 .t-alfa .steps li::before{content:counter(s) ". etg";font-size:44px}
 @media(max-width:900px){.hero,.two,.pp{grid-template-columns:1fr}.h-img{order:-1;min-height:46vh}.h-txt .in{padding:40px 24px}.facts ul{grid-template-columns:1fr}.facts li+li{border-left:0;padding-left:0;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}.steps ol{grid-template-columns:1fr 1fr;gap:20px}.rows li{grid-template-columns:1fr}.months{grid-template-columns:repeat(6,1fr)}.months li{height:110px}.pp>div+div{border-left:0;padding-left:0}form{grid-template-columns:1fr}.mode button{padding:6px 10px}}
 @media(max-width:600px){.h-img{max-height:44vh;min-height:44vh}.top .wrap{height:58px;gap:10px;padding:0 16px}.mark{font-size:17px;white-space:nowrap}.logo{height:30px}.call{display:none}.mode button{font-size:13px;padding:5px 10px}.lift{width:56px;height:56px;font-size:26px;right:12px;bottom:12px}.wrap{padding:0 18px}.split{padding:64px 0}.steps,.form,.year,.price{padding:64px 0}}
+
+.proof{padding:72px 0;background:var(--ink);color:var(--paper)}
+.proof ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.proof b{display:block;font-size:clamp(36px,4.6vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1;color:#fff}
+.proof span{display:block;margin-top:10px;font-size:16px;opacity:.8;max-width:20ch}
+.pn{font-size:13px;opacity:.6;margin-top:28px}
+.case{padding:96px 0}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.ba figure{position:relative;overflow:hidden}.ba img{aspect-ratio:3/2;height:auto}
+.ba figcaption{position:absolute;left:14px;top:14px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;padding:5px 12px;border-radius:3px}
+.quote{padding:88px 0;margin-bottom:72px;background:color-mix(in srgb,var(--a) 10%,var(--paper))}
+.quote blockquote{font-size:clamp(24px,3vw,38px);font-weight:600;line-height:1.25;letter-spacing:-.015em;max-width:30ch}
+.quote p{margin-top:20px;font-size:16px;opacity:.75}
+.src{padding:48px 0;font-size:15px}.src h3{font-size:18px;margin-bottom:8px}.src ul{margin-top:8px;padding-left:18px}.src a{color:var(--ink)}
+@media(max-width:900px){.proof ul{grid-template-columns:1fr 1fr}.ba{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 """
 
@@ -258,8 +313,8 @@ const f=document.querySelector('form');f.addEventListener('submit',e=>{e.prevent
 
 # ---------- banners ----------
 BANNERS = {
- "emberland": [("a", "Innvendig maling i januar", "Ledig kapasitet på Haugalandet", "ph-e1.webp"),
-               ("b", "Lokalet klart før ny leietaker", "Maling, tapet og gulv for næringslokaler", "ph-e8.webp"),
+ "emberland": [("a", "Innvendig maling i januar", "Malermester i Haugesund siden 1936", "emb-mural.webp"),
+               ("b", "Lokalet klart før ny leietaker", "Maling, tapet og gulv for næringslokaler", "emb-sparebank.webp"),
                ("c", "Maling, tapet og gulv før våren", "For bolig og hytte", "ph-e7.webp")],
  "alfa":      [("a", "Maling av trappeoppganger i vinter", "Gratis befaring for styret", "ph-s3.webp"),
                ("b", "Fasademaling 2027: befaring nå", "Oppstart rundt påske", "ph-o1.webp")],
