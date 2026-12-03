@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Mester Blikk og Tak: Takkontroll med rapport, Drammen og omegn</title>
+<meta name="description" content="Førsteutkast til kampanjeside for Mester Blikk og Tak AS, Drammen og omegn.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#16181B;--muted:#5A6168;--line:#E3E1DC;--bg:#FAF8F4;--a:#1E5E22;--as:#EAF2EA}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Inter',Arial,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.demo{background:#16181B;color:#fff;font-size:13px;text-align:center;padding:9px 16px}
+.demo a{color:#fff}
+.tog{display:flex;justify-content:center;gap:8px;padding:10px;background:#fff;border-bottom:1px solid var(--line);font-size:14px}
+.tog button{font:inherit;border:1px solid var(--line);background:#fff;padding:6px 14px;border-radius:999px;cursor:pointer}
+.tog button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
+.logo i{width:30px;height:30px;border-radius:6px;background:var(--a);display:inline-block}
+.logo small{display:block;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.btn{display:inline-block;font:inherit;font-weight:600;text-decoration:none;padding:15px 26px;border-radius:8px;background:var(--a);color:#fff;border:2px solid var(--a);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--a)}
+.btn.sm{padding:9px 16px;font-size:15px}
+.hero{padding:64px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.eb{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--a)}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.05;letter-spacing:-.025em;margin:14px 0 18px}
+h2{font-size:clamp(26px,3.2vw,38px);line-height:1.15;letter-spacing:-.02em;margin-bottom:22px}
+h3{font-size:19px;line-height:1.3;margin-bottom:6px}
+.lead{font-size:19px;color:var(--muted);max-width:40ch}
+.act{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.ph{aspect-ratio:4/3;border-radius:14px;background:repeating-linear-gradient(45deg,var(--as),var(--as) 14px,#fff 14px,#fff 28px);border:1px solid var(--line);display:flex;align-items:flex-end;padding:16px;color:var(--muted);font-size:14px}
+.ph span{background:#fff;padding:6px 10px;border-radius:6px}
+section{padding:64px 0}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
+.alt .card{background:var(--bg)}
+.card .n{width:34px;height:34px;border-radius:50%;background:var(--as);color:var(--a);font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.card p{color:var(--muted);font-size:16px}
+.card .btn{margin-top:18px}
+.price{font-size:22px;font-weight:700;color:var(--a);margin:12px 0 4px}
+.fine{font-size:14px;color:var(--muted);margin-top:16px}
+ol.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+ol.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;font-weight:500}
+ol.steps li::before{content:counter(s);display:block;font-size:30px;font-weight:700;color:var(--a);margin-bottom:6px}
+.refs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.refs figcaption{font-size:15px;color:var(--muted);margin-top:8px}
+#skjema{background:var(--ink);color:#fff}
+#skjema .box{background:#fff;color:var(--ink);border-radius:16px;padding:36px;max-width:720px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+form .full{grid-column:1/-1}
+label{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
+input,textarea,select{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea{min-height:96px}
+.ok{display:none;background:var(--as);color:var(--ink);border-radius:10px;padding:18px;margin-top:16px;font-weight:600}
+footer{padding:36px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:860px){.hero .wrap,.grid3,.grid2,.refs{grid-template-columns:1fr}ol.steps{grid-template-columns:1fr 1fr}form{grid-template-columns:1fr}}
+</style></head><body>
+<div class="demo">Førsteutkast fra Elevate Marketing. Skjemaet sender og lagrer ingenting. <a href="../">Tilbake til oversikten</a></div>
+<div class="tog" role="group" aria-label="Kampanje"><button type="button" data-m="jan" aria-pressed="true">Januar-kampanjen</button><button type="button" data-m="mar" aria-pressed="false">Mars-kampanjen</button></div>
+<header><div class="wrap"><div class="logo"><i aria-hidden="true"></i><div>Mester Blikk og Tak<small>Del av Servicealliansen</small></div></div><a class="btn sm ghost" href="#skjema">Ring oss</a></div></header>
+<main>
+<section class="hero"><div class="wrap"><div>
+<p class="eb">Tak og blikk i mesterklasse, siden 2010 · Drammen og omegn</p>
+<h1 data-jan="Takkontroll med rapport, Drammen og omegn" data-mar="Rens tak, sluk og renner før våren">Takkontroll med rapport, Drammen og omegn</h1>
+<p class="lead" data-jan="Fast pris. Bilder, tilstand og prioritert tiltaksliste, klar til vedlikeholdsplanen." data-mar="Fast pris per besøk, eller avtale med to besøk i året.">Fast pris. Bilder, tilstand og prioritert tiltaksliste, klar til vedlikeholdsplanen.</p>
+<div class="act"><a class="btn" href="#skjema">Bestill takkontroll</a><a class="btn ghost" href="#skjema">Ring oss</a></div>
+</div><div class="ph"><span>Stort bilde fra utført jobb</span></div></div></section>
+<section class="alt"><div class="wrap"><div class="grid3"><div class="card"><div class="n">1</div><h3>Fast pris</h3><p>Dere vet hva det koster før vi kommer. Ingen overraskelser.</p></div><div class="card"><div class="n">2</div><h3>Mesterbedrift</h3><p>Tak og blikk i samme firma. Autorisert radonentreprenør.</p></div><div class="card"><div class="n">3</div><h3>Dokumentasjon</h3><p>Bilder og tiltaksliste dere kan bruke i vedlikeholdsplanen.</p></div></div></div></section>
+<section><div class="wrap"><p class="eb">Fastprispakker</p><h2>Velg pakke</h2><div class="grid2">
+<div class="card"><h3>Takkontroll med rapport</h3><p>Befaring av tak, sluk, beslag og gjennomføringer. Bilder og prioritert tiltaksliste.</p><div class="price">[Pris settes av daglig leder]</div><a class="btn sm" href="#skjema" data-type="Takkontroll">Bestill takkontroll</a></div>
+<div class="card"><h3>Rengjøring av tak, sluk og renner</h3><p>Kort rapport etter hvert besøk. Enkeltbesøk, eller avtale med to besøk i året.</p><div class="price">[Pris per besøk / per år settes]</div><a class="btn sm" href="#skjema" data-type="Rengjøring">Bestill rengjøring</a></div>
+</div><p class="fine">Reparasjoner og større takarbeid prises separat etter avtale. Priser for privatkunder oppgis inkludert mva.</p></div></section>
+<section class="alt"><div class="wrap"><h2>Hva vi gjør</h2><div class="grid2"><div class="card"><h3>Takkontroll med rapport</h3><p>Befaring av tak, sluk, beslag og gjennomføringer. Bilder og prioritert tiltaksliste.</p></div><div class="card"><h3>Rengjøring av tak, sluk og renner</h3><p>Enkeltbesøk, eller avtale med to besøk i året, vår og høst.</p></div></div></div></section>
+<section><div class="wrap"><h2>Slik foregår det</h2><ol class="steps"><li>Dere bestiller pakken</li><li>Vi avtaler tidspunkt</li><li>Vi gjennomfører besøket</li><li>Dere får rapport og bilder</li></ol></div></section>
+<section class="alt"><div class="wrap"><h2>Utførte jobber</h2><div class="refs"><figure><div class="ph"><span>Bilde fra utført jobb</span></div><figcaption>Næringsbygg, Drammen</figcaption></figure><figure><div class="ph"><span>Bilde fra utført jobb</span></div><figcaption>Borettslag, Lier</figcaption></figure><figure><div class="ph"><span>Bilde fra utført jobb</span></div><figcaption>Lagerbygg, Øvre Eiker</figcaption></figure></div><p class="fine">Kundenavn og bilder brukes kun etter godkjenning.</p></div></section>
+<section id="skjema"><div class="wrap"><div class="box">
+<h2>Bestill takkontroll</h2><p style="color:var(--muted)">Vi tar kontakt innen én arbeidsdag. Område: Drammen, Lier og Øvre Eiker.</p>
+<form novalidate>
+<div><label for="n">Navn</label><input id="n" type="text" autocomplete="name"></div>
+<div><label for="f">Firma eller borettslag <span style="font-weight:400">(valgfritt)</span></label><input id="f" type="text"></div>
+<div><label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel"></div>
+<div><label for="e">E-post</label><input id="e" type="email" autocomplete="email"></div>
+<div class="full"><label for="a">Adresse eller område</label><input id="a" type="text"></div>
+
+<div class="full"><label for="b">Kort beskrivelse</label><textarea id="b"></textarea></div>
+<div class="full"><button class="btn" type="submit">Send forespørsel</button></div>
+</form>
+<div class="ok" role="status">Takk. I den ferdige versjonen går forespørselen rett til Mester Blikk og Tak, som tar kontakt innen én arbeidsdag. I dette utkastet sendes ingenting.</div>
+</div></div></section>
+</main>
+<footer><div class="wrap"><div><b>Mester Blikk og Tak AS</b> · Org.nr. 895 613 142<br>Syretårnet 41, 3048 Drammen · jeb@mbt-as.no · man til fre 07 til 15</div><div>Del av Servicealliansen</div></div></footer>
+<script>
+document.querySelectorAll('.tog button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.tog button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ document.querySelectorAll('[data-jan]').forEach(el=>el.textContent=el.dataset[b.dataset.m]);
+}));
+const p=new URLSearchParams(location.search);if(p.get('m')==='mar')document.querySelector('[data-m=mar]').click();
+document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();document.querySelector('.ok').style.display='block';});
+</script>
+</body></html>
