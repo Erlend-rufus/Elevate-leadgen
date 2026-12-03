@@ -1,104 +1,45 @@
 <!doctype html>
 <html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-<title>Emberland: Innvendig maling på Haugalandet, utført i vinter</title>
-<meta name="description" content="Førsteutkast til kampanjeside for Malermesterfirma Emberland AS, Haugalandet.">
+<title>Emberland: Innvendig maling på Haugalandet, i vinter.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<style>
-:root{--ink:#16181B;--muted:#5A6168;--line:#E3E1DC;--bg:#FAF8F4;--a:#9A4A2B;--as:#F6EDE7}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:'Inter',Arial,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.demo{background:#16181B;color:#fff;font-size:13px;text-align:center;padding:9px 16px}
-.demo a{color:#fff}
-.tog{display:flex;justify-content:center;gap:8px;padding:10px;background:#fff;border-bottom:1px solid var(--line);font-size:14px}
-.tog button{font:inherit;border:1px solid var(--line);background:#fff;padding:6px 14px;border-radius:999px;cursor:pointer}
-.tog button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-header{background:#fff;border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
-.logo i{width:30px;height:30px;border-radius:6px;background:var(--a);display:inline-block}
-.logo small{display:block;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
-.btn{display:inline-block;font:inherit;font-weight:600;text-decoration:none;padding:15px 26px;border-radius:8px;background:var(--a);color:#fff;border:2px solid var(--a);cursor:pointer}
-.btn.ghost{background:transparent;color:var(--a)}
-.btn.sm{padding:9px 16px;font-size:15px}
-.hero{padding:64px 0 72px}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.eb{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--a)}
-h1{font-size:clamp(34px,5vw,58px);line-height:1.05;letter-spacing:-.025em;margin:14px 0 18px}
-h2{font-size:clamp(26px,3.2vw,38px);line-height:1.15;letter-spacing:-.02em;margin-bottom:22px}
-h3{font-size:19px;line-height:1.3;margin-bottom:6px}
-.lead{font-size:19px;color:var(--muted);max-width:40ch}
-.act{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.ph{aspect-ratio:4/3;border-radius:14px;background:repeating-linear-gradient(45deg,var(--as),var(--as) 14px,#fff 14px,#fff 28px);border:1px solid var(--line);display:flex;align-items:flex-end;padding:16px;color:var(--muted);font-size:14px}
-.ph span{background:#fff;padding:6px 10px;border-radius:6px}
-section{padding:64px 0}
-.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
-.alt .card{background:var(--bg)}
-.card .n{width:34px;height:34px;border-radius:50%;background:var(--as);color:var(--a);font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
-.card p{color:var(--muted);font-size:16px}
-.card .btn{margin-top:18px}
-.price{font-size:22px;font-weight:700;color:var(--a);margin:12px 0 4px}
-.fine{font-size:14px;color:var(--muted);margin-top:16px}
-ol.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
-ol.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;font-weight:500}
-ol.steps li::before{content:counter(s);display:block;font-size:30px;font-weight:700;color:var(--a);margin-bottom:6px}
-.refs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.refs figcaption{font-size:15px;color:var(--muted);margin-top:8px}
-#skjema{background:var(--ink);color:#fff}
-#skjema .box{background:#fff;color:var(--ink);border-radius:16px;padding:36px;max-width:720px}
-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
-form .full{grid-column:1/-1}
-label{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
-input,textarea,select{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#fff}
-textarea{min-height:96px}
-.ok{display:none;background:var(--as);color:var(--ink);border-radius:10px;padding:18px;margin-top:16px;font-weight:600}
-footer{padding:36px 0;font-size:14px;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-@media(max-width:860px){.hero .wrap,.grid3,.grid2,.refs{grid-template-columns:1fr}ol.steps{grid-template-columns:1fr 1fr}form{grid-template-columns:1fr}}
-</style></head><body>
-<div class="demo">Førsteutkast fra Elevate Marketing. Skjemaet sender og lagrer ingenting. <a href="../">Tilbake til oversikten</a></div>
-<div class="tog" role="group" aria-label="Kampanje"><button type="button" data-m="jan" aria-pressed="true">Januar-kampanjen</button><button type="button" data-m="mar" aria-pressed="false">Mars-kampanjen</button></div>
-<header><div class="wrap"><div class="logo"><i aria-hidden="true"></i><div>Emberland<small>Del av Servicealliansen</small></div></div><a class="btn sm ghost" href="#skjema">Ring oss</a></div></header>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../rot.css">
+<style>:root{--f:'Bricolage Grotesque';--ink:#1C1A17;--paper:#F3F0EA;--a:#2F4B3A;--wall:#2F4B3A}</style>
+</head><body class="t-emberland">
+<p class="demo">Førsteutkast fra Elevate Marketing for Servicealliansen. Bildene er lånte eksempler, skjemaet sender ingenting. <a href="../">Til oversikten</a></p>
+<header class="top"><div class="wrap"><span class="mark">Emberland</span>
+<div class="mode" role="group" aria-label="Kampanje"><button type="button" data-m="jan" aria-pressed="true">Januar</button><button type="button" data-m="mar" aria-pressed="false">Mars</button></div>
+<a class="call" href="#skjema">Ring oss</a></div></header>
 <main>
-<section class="hero"><div class="wrap"><div>
-<p class="eb">Innvendig maling, tapet og gulv · Haugalandet</p>
-<h1 data-jan="Innvendig maling på Haugalandet, utført i vinter" data-mar="Siste ledige vinterplasser for innvendig arbeid">Innvendig maling på Haugalandet, utført i vinter</h1>
-<p class="lead" data-jan="Vi har ledig kapasitet januar til mars. Maling, tapet og gulv, for bedrifter, boligselskaper og private." data-mar="Bestill nå, så blir jobben gjort før høysesongen starter.">Vi har ledig kapasitet januar til mars. Maling, tapet og gulv, for bedrifter, boligselskaper og private.</p>
-<div class="act"><a class="btn" href="#skjema">Be om befaring</a><a class="btn ghost" href="#skjema">Ring oss</a></div>
-</div><div class="ph"><span>Stort bilde fra utført jobb</span></div></div></section>
-<section class="alt"><div class="wrap"><div class="grid3"><div class="card"><div class="n">1</div><h3>Ledig kapasitet nå</h3><p>Utvendig står stille i vinter, så vi har folk til innendørs jobber januar til mars.</p></div><div class="card"><div class="n">2</div><h3>Mesterbedrift</h3><p>Maler, tapetserer og gulvlegger i samme firma, med fagfolk på hvert felt.</p></div><div class="card"><div class="n">3</div><h3>Én kontaktperson</h3><p>Samme person fra befaring til ferdig jobb, og en avtalt ferdigdato.</p></div></div></div></section>
-<section><div class="wrap"><h2>Hvem er dere?</h2><div class="grid2"><div class="card"><h3>For forvaltere og gårdeiere</h3><p>Leietakerskifte eller slitte overflater? Vi gjør lokalet klart, med fast kontaktperson og avtalt ferdigdato.</p><a class="btn sm" href="#skjema">Bestill for næringslokale</a></div><div class="card"><h3>For private</h3><p>Nye vegger, tapet eller gulv før våren. Vi gir fast pris etter befaring, oppgitt inkludert mva.</p><a class="btn sm" href="#skjema">Bestill for bolig eller hytte</a></div></div></div></section>
-<section class="alt"><div class="wrap"><h2>Hva vi gjør</h2><div class="grid3"><div class="card"><h3>Maling innvendig</h3><p>Vegger, tak, lister og dører i bolig, kontor og næringslokaler.</p></div><div class="card"><h3>Tapetsering</h3><p>Nye tapeter og fototapet, med riktig forarbeid av underlaget.</p></div><div class="card"><h3>Gulvlegging</h3><p>Nye gulv og oppussing av eksisterende gulv.</p></div></div></div></section>
-<section><div class="wrap"><h2>Slik foregår det</h2><ol class="steps"><li>Du sender en kort forespørsel</li><li>Vi tar kontakt innen én arbeidsdag og avtaler befaring</li><li>Du får et skriftlig tilbud</li><li>Vi utfører jobben i januar til mars</li></ol></div></section>
-<section class="alt"><div class="wrap"><h2>Utførte jobber</h2><div class="refs"><figure><div class="ph"><span>Bilde fra utført jobb</span></div><figcaption>Leilighet, Haugesund sentrum</figcaption></figure><figure><div class="ph"><span>Bilde fra utført jobb</span></div><figcaption>Kontorlokale, Karmøy</figcaption></figure><figure><div class="ph"><span>Bilde fra utført jobb</span></div><figcaption>Enebolig, Tysvær</figcaption></figure></div><p class="fine">Kundenavn og bilder brukes kun etter godkjenning.</p></div></section>
-<section id="skjema"><div class="wrap"><div class="box">
-<h2>Be om befaring</h2><p style="color:var(--muted)">Vi tar kontakt innen én arbeidsdag. Område: Haugesund, Karmøy, Tysvær, Sveio og Vindafjord.</p>
+<section class="hero" data-enter>
+<div class="h-txt"><div class="in">
+<h1 data-jan="Innvendig maling på Haugalandet, i vinter." data-mar="De siste vinterplassene for innvendig arbeid.">Innvendig maling på Haugalandet, i vinter.</h1>
+<p class="lead" data-jan="Utvendig står stille til april. Derfor har vi malere, tapetserere og gulvleggere ledig januar til mars." data-mar="Bestill nå, så er jobben ferdig før høysesongen tar folka våre ut igjen.">Utvendig står stille til april. Derfor har vi malere, tapetserere og gulvleggere ledig januar til mars.</p>
+<a class="btn" href="#skjema">Be om befaring</a>
+<div class="swatches" role="group" aria-label="Prøv en farge på veggen"><button type="button" class="sw" style="--c:#2F4B3A" data-c="#2F4B3A" aria-pressed="true"><i></i>Granitt</button><button type="button" class="sw" style="--c:#5D7B8A" data-c="#5D7B8A" aria-pressed="false"><i></i>Havdis</button><button type="button" class="sw" style="--c:#A4573A" data-c="#A4573A" aria-pressed="false"><i></i>Leire</button><button type="button" class="sw" style="--c:#C9B48E" data-c="#C9B48E" aria-pressed="false"><i></i>Sand</button><button type="button" class="sw" style="--c:#22283A" data-c="#22283A" aria-pressed="false"><i></i>Natt</button></div>
+</div></div>
+<div class="h-img"><img src="../img/ph-p2.webp" alt="" fetchpriority="high"></div>
+</section>
+<section class="facts"><div class="wrap"><ul><li>Ledige folk januar til mars</li><li>Maling, tapet og gulv i ett firma</li><li>Én kontaktperson fra befaring til ferdig</li></ul></div></section>
+<section class="split"><div class="wrap two"><article class="half"><img src="../img/ph-p5.webp" alt="" loading="lazy"><div class="txt"><h3>Næringslokaler</h3><p>Leietaker ut, ny inn. Vi gjør lokalet klart med avtalt ferdigdato, så dere ikke taper husleie.</p><a class="link" href="#skjema">Bestill for næringslokale</a></div></article><article class="half"><img src="../img/ph-p4.webp" alt="" loading="lazy"><div class="txt"><h3>Bolig og hytte</h3><p>Nye vegger, tapet eller gulv før våren. Fast pris etter befaring, oppgitt med mva.</p><a class="link" href="#skjema">Bestill for bolig</a></div></article></div></section>
+<section class="svc"><div class="wrap"><h2>Det vi gjør innendørs</h2><ul class="rows"><li><span>Maling</span><em>Vegger, tak, lister og dører.</em></li><li><span>Tapet</span><em>Nye tapeter og fototapet, med forarbeid.</em></li><li><span>Gulv</span><em>Nye gulv og oppussing av gamle.</em></li></ul></div></section>
+<section class="steps"><div class="wrap"><h2>Slik går det for seg</h2><ol><li data-floor="1"><b>Du sender en kort forespørsel</b></li><li data-floor="2"><b>Vi ringer innen én arbeidsdag</b></li><li data-floor="3"><b>Befaring og skriftlig tilbud</b></li><li data-floor="4"><b>Jobben gjøres i januar til mars</b></li></ol></div></section>
+<section id="skjema" class="form"><div class="wrap two">
+<div><h2>Be om befaring</h2><p>Vi ringer innen én arbeidsdag. Vi jobber i Haugesund, Karmøy, Tysvær, Sveio og Vindafjord.</p></div>
 <form novalidate>
-<div><label for="n">Navn</label><input id="n" type="text" autocomplete="name"></div>
-<div><label for="f">Firma eller borettslag <span style="font-weight:400">(valgfritt)</span></label><input id="f" type="text"></div>
-<div><label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel"></div>
-<div><label for="e">E-post</label><input id="e" type="email" autocomplete="email"></div>
-<div class="full"><label for="a">Adresse eller område</label><input id="a" type="text"></div>
+<label>Navn<input type="text" autocomplete="name"></label>
+<label>Firma eller borettslag<input type="text"></label>
+<label>Telefon<input type="tel" autocomplete="tel"></label>
+<label>E-post<input type="email" autocomplete="email"></label>
+<label class="full">Adresse eller område<input type="text"></label>
 
-<div class="full"><label for="b">Kort beskrivelse</label><textarea id="b"></textarea></div>
-<div class="full"><button class="btn" type="submit">Send forespørsel</button></div>
-</form>
-<div class="ok" role="status">Takk. I den ferdige versjonen går forespørselen rett til Emberland, som tar kontakt innen én arbeidsdag. I dette utkastet sendes ingenting.</div>
-</div></div></section>
+<label class="full">Hva gjelder det?<textarea rows="3"></textarea></label>
+<button class="btn full" type="submit">Send forespørsel</button>
+<p class="ok full" role="status" hidden>Takk. I den ferdige siden går forespørselen rett til Emberland. Her sendes ingenting.</p>
+</form></div></section>
 </main>
-<footer><div class="wrap"><div><b>Malermesterfirma Emberland AS</b> · Org.nr. 922 661 367<br>Telefon og e-post fylles inn av Emberland</div><div>Del av Servicealliansen</div></div></footer>
-<script>
-document.querySelectorAll('.tog button').forEach(b=>b.addEventListener('click',()=>{
- document.querySelectorAll('.tog button').forEach(x=>x.setAttribute('aria-pressed',x===b));
- document.querySelectorAll('[data-jan]').forEach(el=>el.textContent=el.dataset[b.dataset.m]);
-}));
-const p=new URLSearchParams(location.search);if(p.get('m')==='mar')document.querySelector('[data-m=mar]').click();
-document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();document.querySelector('.ok').style.display='block';});
-</script>
+
+<footer><div class="wrap"><p><b>Malermesterfirma Emberland AS</b>, org.nr. 922 661 367. Telefon og e-post fylles inn av Emberland. Del av Servicealliansen.</p><p class="cred">Eksempelbilder: Unsplash. Byttes med egne bilder før publisering.</p></div></footer>
+<script src="../rot.js"></script>
 </body></html>

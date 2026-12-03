@@ -1,243 +1,282 @@
 #!/usr/bin/env python3
-"""Generate the ROT first-draft demo (3 landing pages + ad showcase) for Servicealliansen.
+"""ROT first-draft demo for Servicealliansen (v2: one structure, three identities).
 
 Output: public/demo/servicealliansen-nvuhbu/rot/
-Banners are HTML templates rendered to WebP by scripts/demo/render-rot-banners.mjs.
+Photos: Unsplash stand-ins (Unsplash licence), in rot/img/ph-*.webp, until the companies send their own.
+Banners: HTML rendered to PNG with Playwright, then WebP (see render step in main()).
 """
 import html, json, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "public/demo/servicealliansen-nvuhbu/rot"
-
 E = html.escape
+FONTS = "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800&family=Instrument+Sans:wght@400;500;600;700&display=swap"
 
-COMPANIES = {
-  "emberland": {
-    "name": "Malermesterfirma Emberland AS", "short": "Emberland", "orgnr": "922 661 367",
-    "place": "Haugesund", "area": "Haugalandet", "accent": "#9A4A2B", "accent_soft": "#F6EDE7",
-    "contact": "Telefon og e-post fylles inn av Emberland",
-    "eyebrow": "Innvendig maling, tapet og gulv",
-    "jan": ("Innvendig maling på Haugalandet, utført i vinter",
-            "Vi har ledig kapasitet januar til mars. Maling, tapet og gulv, for bedrifter, boligselskaper og private."),
-    "mar": ("Siste ledige vinterplasser for innvendig arbeid",
-            "Bestill nå, så blir jobben gjort før høysesongen starter."),
-    "cta": "Be om befaring",
-    "benefits": [("Ledig kapasitet nå", "Utvendig står stille i vinter, så vi har folk til innendørs jobber januar til mars."),
-                 ("Mesterbedrift", "Maler, tapetserer og gulvlegger i samme firma, med fagfolk på hvert felt."),
-                 ("Én kontaktperson", "Samme person fra befaring til ferdig jobb, og en avtalt ferdigdato.")],
-    "services": [("Maling innvendig", "Vegger, tak, lister og dører i bolig, kontor og næringslokaler."),
-                 ("Tapetsering", "Nye tapeter og fototapet, med riktig forarbeid av underlaget."),
-                 ("Gulvlegging", "Nye gulv og oppussing av eksisterende gulv.")],
-    "extra": ("Hvem er dere?", [
-        ("For forvaltere og gårdeiere", "Leietakerskifte eller slitte overflater? Vi gjør lokalet klart, med fast kontaktperson og avtalt ferdigdato.", "Bestill for næringslokale"),
-        ("For private", "Nye vegger, tapet eller gulv før våren. Vi gir fast pris etter befaring, oppgitt inkludert mva.", "Bestill for bolig eller hytte")]),
-    "steps": ["Du sender en kort forespørsel", "Vi tar kontakt innen én arbeidsdag og avtaler befaring", "Du får et skriftlig tilbud", "Vi utfører jobben i januar til mars"],
-    "refs": ["Leilighet, Haugesund sentrum", "Kontorlokale, Karmøy", "Enebolig, Tysvær"],
-    "extra_field": None,
-    "region": "Haugesund, Karmøy, Tysvær, Sveio og Vindafjord",
-  },
-  "alfa": {
-    "name": "Alfa Malermesterfirma AS", "short": "Alfa Malermester", "orgnr": "978 685 293",
-    "place": "Oslo", "area": "Oslo og omegn", "accent": "#1F3B73", "accent_soft": "#EBF0F8",
-    "contact": "Telefon og e-post fylles inn av Alfa",
-    "eyebrow": "For borettslag, sameier og forvaltere",
-    "jan": ("Maling av trappeoppganger i Oslo, utført januar til mars",
-            "For borettslag, sameier og forvaltere. Vi tar befaringen og gir et tilbud styret kan ta stilling til."),
-    "mar": ("Fasademaling 2027: planlegg nå, oppstart rundt påske",
-            "Befaring og tilbud før sesongen, så dere er sikret plass i kalenderen."),
-    "cta": "Bestill gratis befaring",
-    "benefits": [("Erfaring med borettslag", "Vi jobber for borettslag og sameier i Oslo og vet hvordan styret jobber."),
-                 ("Tilbud etter befaring", "Hvert bygg er ulikt. Dere får et skriftlig tilbud tilpasset bygget."),
-                 ("Planlagt fremdrift", "Avtalt oppstart, og varsel til beboerne før vi begynner.")],
-    "services": [("Trappeoppganger og fellesarealer", "Vegger, tak, rekkverk og dører, med minst mulig ulempe for beboerne."),
-                 ("Fasader", "Vask, forarbeid og maling, inkludert vinduer og dører. Oppstart rundt påske.")],
-    "extra": ("For styret", [
-        ("Slik gjør vi det enkelt for styret", "Én befaring, ett skriftlig tilbud, avtalt oppstart og varsel til beboerne. Vi kan møte på styremøtet ved behov.", "Bestill befaring")]),
-    "steps": ["Styret eller forvalter sender forespørsel", "Vi avtaler befaring", "Dere får et skriftlig tilbud til styremøtet", "Oppstart som avtalt, med varsel til beboerne"],
-    "refs": ["Borettslag, Oslo øst", "Sameie, Oslo vest", "Bygård, Oslo sentrum"],
-    "extra_field": ("Antall oppganger eller bygg", "For eksempel 4 oppganger"),
-    "region": "Oslo og omegn",
-  },
-  "mbt": {
-    "name": "Mester Blikk og Tak AS", "short": "Mester Blikk og Tak", "orgnr": "895 613 142",
-    "place": "Drammen", "area": "Drammen og omegn", "accent": "#1E5E22", "accent_soft": "#EAF2EA",
-    "contact": "Syretårnet 41, 3048 Drammen · jeb@mbt-as.no · man til fre 07 til 15",
-    "eyebrow": "Tak og blikk i mesterklasse, siden 2010",
-    "jan": ("Takkontroll med rapport, Drammen og omegn",
-            "Fast pris. Bilder, tilstand og prioritert tiltaksliste, klar til vedlikeholdsplanen."),
-    "mar": ("Rens tak, sluk og renner før våren",
-            "Fast pris per besøk, eller avtale med to besøk i året."),
-    "cta": "Bestill takkontroll",
-    "benefits": [("Fast pris", "Dere vet hva det koster før vi kommer. Ingen overraskelser."),
-                 ("Mesterbedrift", "Tak og blikk i samme firma. Autorisert radonentreprenør."),
-                 ("Dokumentasjon", "Bilder og tiltaksliste dere kan bruke i vedlikeholdsplanen.")],
-    "services": [("Takkontroll med rapport", "Befaring av tak, sluk, beslag og gjennomføringer. Bilder og prioritert tiltaksliste."),
-                 ("Rengjøring av tak, sluk og renner", "Enkeltbesøk, eller avtale med to besøk i året, vår og høst.")],
-    "extra": ("Pakker", "PACKAGES"),
-    "steps": ["Dere bestiller pakken", "Vi avtaler tidspunkt", "Vi gjennomfører besøket", "Dere får rapport og bilder"],
-    "refs": ["Næringsbygg, Drammen", "Borettslag, Lier", "Lagerbygg, Øvre Eiker"],
-    "extra_field": None,
-    "region": "Drammen, Lier og Øvre Eiker",
-  },
+C = {
+ "emberland": dict(
+   name="Malermesterfirma Emberland AS", short="Emberland", orgnr="922 661 367", area="Haugalandet",
+   region="Haugesund, Karmøy, Tysvær, Sveio og Vindafjord", contact="Telefon og e-post fylles inn av Emberland",
+   font="'Bricolage Grotesque'", ink="#1C1A17", paper="#F3F0EA", accent="#2F4B3A",
+   hero_img="ph-p2.webp",
+   jan=("Innvendig maling på Haugalandet, i vinter.", "Utvendig står stille til april. Derfor har vi malere, tapetserere og gulvleggere ledig januar til mars."),
+   mar=("De siste vinterplassene for innvendig arbeid.", "Bestill nå, så er jobben ferdig før høysesongen tar folka våre ut igjen."),
+   cta="Be om befaring",
+   facts=["Ledige folk januar til mars", "Maling, tapet og gulv i ett firma", "Én kontaktperson fra befaring til ferdig"],
+   split=[("Næringslokaler", "Leietaker ut, ny inn. Vi gjør lokalet klart med avtalt ferdigdato, så dere ikke taper husleie.", "ph-p5.webp", "Bestill for næringslokale"),
+          ("Bolig og hytte", "Nye vegger, tapet eller gulv før våren. Fast pris etter befaring, oppgitt med mva.", "ph-p4.webp", "Bestill for bolig")],
+   services=[("Maling", "Vegger, tak, lister og dører."), ("Tapet", "Nye tapeter og fototapet, med forarbeid."), ("Gulv", "Nye gulv og oppussing av gamle.")],
+   steps=["Du sender en kort forespørsel", "Vi ringer innen én arbeidsdag", "Befaring og skriftlig tilbud", "Jobben gjøres i januar til mars"],
+   signature="swatch"),
+ "alfa": dict(
+   name="Alfa Malermesterfirma AS", short="Alfa Malermester", orgnr="978 685 293", area="Oslo og omegn",
+   region="Oslo og omegn", contact="Telefon og e-post fylles inn av Alfa",
+   font="'Archivo'", ink="#17191C", paper="#EEEDEA", accent="#B8321F",
+   hero_img="ph-s3.webp",
+   jan=("Ny trappeoppgang før våren.", "Vi maler oppganger og fellesarealer for borettslag og sameier i Oslo, januar til mars. Styret får befaring og et skriftlig tilbud."),
+   mar=("Fasaden 2027 bestilles nå.", "Befaring og tilbud før sesongen, oppstart rundt påske. Da er dere sikret plass i kalenderen."),
+   cta="Bestill gratis befaring",
+   facts=["For styrer og forvaltere", "Tilbud etter befaring, tilpasset bygget", "Varsel til beboerne før vi starter"],
+   split=[("Oppganger og fellesarealer", "Vegger, tak, rekkverk og dører, i vinter. Vi jobber oppgang for oppgang, så beboerne alltid kommer seg inn og ut.", "ph-s2.webp", "Bestill befaring av oppgangen"),
+          ("Fasader", "Vask, forarbeid og maling, med vinduer og dører. Oppstart rundt påske, hovedsesong mai til september.", "ph-f1.webp", "Bestill befaring av fasaden")],
+   services=None,
+   steps=["Styret eller forvalter tar kontakt", "Vi avtaler befaring", "Skriftlig tilbud til styremøtet", "Oppstart som avtalt, med varsel til beboerne"],
+   signature="floors"),
+ "mbt": dict(
+   name="Mester Blikk og Tak AS", short="Mester Blikk og Tak", orgnr="895 613 142", area="Drammen og omegn",
+   region="Drammen, Lier og Øvre Eiker", contact="Syretårnet, Drammen. jeb@mbt-as.no. Hverdager 07 til 15",
+   font="'Instrument Sans'", ink="#0F1A12", paper="#EFF1EC", accent="#1E5E22",
+   hero_img="ph-g2.webp",
+   jan=("Takkontroll med rapport, til fast pris.", "Vi går over tak, sluk, beslag og gjennomføringer, og dere får bilder og en prioritert tiltaksliste til vedlikeholdsplanen."),
+   mar=("Rens tak, sluk og renner før snøen går.", "Fast pris per besøk, eller avtale med to besøk i året, vår og høst."),
+   cta="Bestill takkontroll",
+   facts=["Fast pris, ingen overraskelser", "Mesterbedrift i tak og blikk siden 2010", "Bilder og tiltaksliste dere kan bruke"],
+   split=[("Takkontroll med rapport", "Befaring av tak, sluk, beslag og gjennomføringer. Bilder og prioritert tiltaksliste.", "ph-r4.webp", "Bestill takkontroll"),
+          ("Rengjøring vår og høst", "Tak, sluk og renner, med kort rapport etter hvert besøk. Enkeltbesøk eller fast avtale.", "ph-g1.webp", "Bestill rengjøring")],
+   services=None,
+   steps=["Dere bestiller pakken", "Vi avtaler tidspunkt", "Vi går over taket", "Dere får rapport og bilder"],
+   signature="year"),
 }
 
-CSS = """
-:root{--ink:#16181B;--muted:#5A6168;--line:#E3E1DC;--bg:#FAF8F4;--a:%(accent)s;--as:%(accent_soft)s}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%%}
-body{font-family:'Inter',Arial,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.demo{background:#16181B;color:#fff;font-size:13px;text-align:center;padding:9px 16px}
-.demo a{color:#fff}
-.tog{display:flex;justify-content:center;gap:8px;padding:10px;background:#fff;border-bottom:1px solid var(--line);font-size:14px}
-.tog button{font:inherit;border:1px solid var(--line);background:#fff;padding:6px 14px;border-radius:999px;cursor:pointer}
-.tog button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-header{background:#fff;border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
-.logo i{width:30px;height:30px;border-radius:6px;background:var(--a);display:inline-block}
-.logo small{display:block;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
-.btn{display:inline-block;font:inherit;font-weight:600;text-decoration:none;padding:15px 26px;border-radius:8px;background:var(--a);color:#fff;border:2px solid var(--a);cursor:pointer}
-.btn.ghost{background:transparent;color:var(--a)}
-.btn.sm{padding:9px 16px;font-size:15px}
-.hero{padding:64px 0 72px}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.eb{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--a)}
-h1{font-size:clamp(34px,5vw,58px);line-height:1.05;letter-spacing:-.025em;margin:14px 0 18px}
-h2{font-size:clamp(26px,3.2vw,38px);line-height:1.15;letter-spacing:-.02em;margin-bottom:22px}
-h3{font-size:19px;line-height:1.3;margin-bottom:6px}
-.lead{font-size:19px;color:var(--muted);max-width:40ch}
-.act{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.ph{aspect-ratio:4/3;border-radius:14px;background:repeating-linear-gradient(45deg,var(--as),var(--as) 14px,#fff 14px,#fff 28px);border:1px solid var(--line);display:flex;align-items:flex-end;padding:16px;color:var(--muted);font-size:14px}
-.ph span{background:#fff;padding:6px 10px;border-radius:6px}
-section{padding:64px 0}
-.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
-.alt .card{background:var(--bg)}
-.card .n{width:34px;height:34px;border-radius:50%%;background:var(--as);color:var(--a);font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
-.card p{color:var(--muted);font-size:16px}
-.card .btn{margin-top:18px}
-.price{font-size:22px;font-weight:700;color:var(--a);margin:12px 0 4px}
-.fine{font-size:14px;color:var(--muted);margin-top:16px}
-ol.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
-ol.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;font-weight:500}
-ol.steps li::before{content:counter(s);display:block;font-size:30px;font-weight:700;color:var(--a);margin-bottom:6px}
-.refs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.refs figcaption{font-size:15px;color:var(--muted);margin-top:8px}
-#skjema{background:var(--ink);color:#fff}
-#skjema .box{background:#fff;color:var(--ink);border-radius:16px;padding:36px;max-width:720px}
-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
-form .full{grid-column:1/-1}
-label{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
-input,textarea,select{width:100%%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#fff}
-textarea{min-height:96px}
-.ok{display:none;background:var(--as);color:var(--ink);border-radius:10px;padding:18px;margin-top:16px;font-weight:600}
-footer{padding:36px 0;font-size:14px;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-@media(max-width:860px){.hero .wrap,.grid3,.grid2,.refs{grid-template-columns:1fr}ol.steps{grid-template-columns:1fr 1fr}form{grid-template-columns:1fr}}
-"""
+SWATCHES = [("Granitt", "#2F4B3A"), ("Havdis", "#5D7B8A"), ("Leire", "#A4573A"), ("Sand", "#C9B48E"), ("Natt", "#22283A")]
+
+def signature(key, c):
+    if c["signature"] == "swatch":
+        chips = "".join(f'<button type="button" class="sw" style="--c:{h}" data-c="{h}" aria-pressed="{str(i==0).lower()}"><i></i>{n}</button>' for i, (n, h) in enumerate(SWATCHES))
+        return f'<div class="swatches" role="group" aria-label="Prøv en farge på veggen">{chips}</div>'
+    if c["signature"] == "year":
+        months = ["jan","feb","mar","apr","mai","jun","jul","aug","sep","okt","nov","des"]
+        cells = []
+        for i, m in enumerate(months):
+            cls = "k" if i in (0, 1, 2) else ("v" if i in (3, 9) else "")
+            lab = {0: "Kontroll", 3: "Vårbesøk", 9: "Høstbesøk"}.get(i, "")
+            cells.append(f'<li class="{cls}"><span>{m}</span><b>{lab}</b></li>')
+        return f'''<section class="year"><div class="wrap"><h2>Ett tak, ett år, tre besøk.</h2>
+<p class="sub">Kontroll i vinter gir planen. Rengjøring vår og høst holder sluk og renner åpne.</p>
+<ol class="months">{"".join(cells)}</ol></div></section>'''
+    return ""
 
 def page(key, c):
-    jan_h, jan_l = c["jan"]; mar_h, mar_l = c["mar"]
-    benefits = "".join(f'<div class="card"><div class="n">{i+1}</div><h3>{E(h)}</h3><p>{E(t)}</p></div>' for i, (h, t) in enumerate(c["benefits"]))
-    cols = "grid3" if len(c["services"]) == 3 else "grid2"
-    services = "".join(f'<div class="card"><h3>{E(h)}</h3><p>{E(t)}</p></div>' for h, t in c["services"])
-    title, items = c["extra"]
-    if items == "PACKAGES":
-        extra = f'''<section><div class="wrap"><p class="eb">Fastprispakker</p><h2>Velg pakke</h2><div class="grid2">
-<div class="card"><h3>Takkontroll med rapport</h3><p>Befaring av tak, sluk, beslag og gjennomføringer. Bilder og prioritert tiltaksliste.</p><div class="price">[Pris settes av daglig leder]</div><a class="btn sm" href="#skjema" data-type="Takkontroll">Bestill takkontroll</a></div>
-<div class="card"><h3>Rengjøring av tak, sluk og renner</h3><p>Kort rapport etter hvert besøk. Enkeltbesøk, eller avtale med to besøk i året.</p><div class="price">[Pris per besøk / per år settes]</div><a class="btn sm" href="#skjema" data-type="Rengjøring">Bestill rengjøring</a></div>
-</div><p class="fine">Reparasjoner og større takarbeid prises separat etter avtale. Priser for privatkunder oppgis inkludert mva.</p></div></section>'''
-    else:
-        cards = "".join(f'<div class="card"><h3>{E(h)}</h3><p>{E(t)}</p><a class="btn sm" href="#skjema">{E(b)}</a></div>' for h, t, b in items)
-        extra = f'<section><div class="wrap"><h2>{E(title)}</h2><div class="{"grid2" if len(items)>1 else ""}">{cards}</div></div></section>'
-    steps = "".join(f"<li>{E(s)}</li>" for s in c["steps"])
-    refs = "".join(f'<figure><div class="ph"><span>Bilde fra utført jobb</span></div><figcaption>{E(r)}</figcaption></figure>' for r in c["refs"])
-    ef = ""
-    if c["extra_field"]:
-        l, p = c["extra_field"]
-        ef = f'<div class="full"><label for="x">{E(l)}</label><input id="x" type="text" placeholder="{E(p)}"></div>'
-    css = CSS % {"accent": c["accent"], "accent_soft": c["accent_soft"]}
+    jh, jl = c["jan"]; mh, ml = c["mar"]
+    facts = "".join(f"<li>{E(f)}</li>" for f in c["facts"])
+    split = "".join(f'''<article class="half"><img src="../img/{img}" alt="" loading="lazy"><div class="txt"><h3>{E(h)}</h3><p>{E(t)}</p><a class="link" href="#skjema">{E(b)}</a></div></article>''' for h, t, img, b in c["split"])
+    steps = "".join(f'<li data-floor="{i+1}"><b>{E(s)}</b></li>' for i, s in enumerate(c["steps"]))
+    svc = ""
+    if c["services"]:
+        rows = "".join(f"<li><span>{E(h)}</span><em>{E(t)}</em></li>" for h, t in c["services"])
+        svc = f'<section class="svc"><div class="wrap"><h2>Det vi gjør innendørs</h2><ul class="rows">{rows}</ul></div></section>'
+    price = ""
+    if key == "mbt":
+        price = '''<section class="price"><div class="wrap"><h2>To pakker, fast pris.</h2><div class="pp">
+<div><h3>Takkontroll med rapport</h3><p class="amt">[pris fra daglig leder]</p><p>Per bygg. Reparasjoner prises separat.</p></div>
+<div><h3>Rengjøring, to besøk i året</h3><p class="amt">[pris fra daglig leder]</p><p>Vår og høst. Også som enkeltbesøk.</p></div></div>
+<p class="sub">Priser for privatkunder oppgis med mva.</p></div></section>'''
+    floor_ui = '<div class="lift" aria-hidden="true"><span class="arrow">▲</span><span id="fl">1</span></div>' if c["signature"] == "floors" else ""
+    extra_field = '<label class="full">Antall oppganger eller bygg<input type="text" placeholder="For eksempel fire oppganger"></label>' if key == "alfa" else ""
+    hero_sig = signature(key, c) if c["signature"] == "swatch" else ""
+    after_split = signature(key, c) if c["signature"] == "year" else ""
     return f'''<!doctype html>
 <html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-<title>{E(c["short"])}: {E(jan_h)}</title>
-<meta name="description" content="Førsteutkast til kampanjeside for {E(c["name"])}, {E(c["area"])}.">
+<title>{E(c["short"])}: {E(jh)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<style>{css}</style></head><body>
-<div class="demo">Førsteutkast fra Elevate Marketing. Skjemaet sender og lagrer ingenting. <a href="../">Tilbake til oversikten</a></div>
-<div class="tog" role="group" aria-label="Kampanje"><button type="button" data-m="jan" aria-pressed="true">Januar-kampanjen</button><button type="button" data-m="mar" aria-pressed="false">Mars-kampanjen</button></div>
-<header><div class="wrap"><div class="logo"><i aria-hidden="true"></i><div>{E(c["short"])}<small>Del av Servicealliansen</small></div></div><a class="btn sm ghost" href="#skjema">Ring oss</a></div></header>
+<link rel="stylesheet" href="{FONTS}">
+<link rel="stylesheet" href="../rot.css">
+<style>:root{{--f:{c["font"]};--ink:{c["ink"]};--paper:{c["paper"]};--a:{c["accent"]};--wall:{c["accent"]}}}</style>
+</head><body class="t-{key}">
+<p class="demo">Førsteutkast fra Elevate Marketing for Servicealliansen. Bildene er lånte eksempler, skjemaet sender ingenting. <a href="../">Til oversikten</a></p>
+<header class="top"><div class="wrap"><span class="mark">{E(c["short"])}</span>
+<div class="mode" role="group" aria-label="Kampanje"><button type="button" data-m="jan" aria-pressed="true">Januar</button><button type="button" data-m="mar" aria-pressed="false">Mars</button></div>
+<a class="call" href="#skjema">Ring oss</a></div></header>
 <main>
-<section class="hero"><div class="wrap"><div>
-<p class="eb">{E(c["eyebrow"])} · {E(c["area"])}</p>
-<h1 data-jan="{E(jan_h)}" data-mar="{E(mar_h)}">{E(jan_h)}</h1>
-<p class="lead" data-jan="{E(jan_l)}" data-mar="{E(mar_l)}">{E(jan_l)}</p>
-<div class="act"><a class="btn" href="#skjema">{E(c["cta"])}</a><a class="btn ghost" href="#skjema">Ring oss</a></div>
-</div><div class="ph"><span>Stort bilde fra utført jobb</span></div></div></section>
-<section class="alt"><div class="wrap"><div class="grid3">{benefits}</div></div></section>
-{extra}
-<section class="alt"><div class="wrap"><h2>Hva vi gjør</h2><div class="{cols}">{services}</div></div></section>
-<section><div class="wrap"><h2>Slik foregår det</h2><ol class="steps">{steps}</ol></div></section>
-<section class="alt"><div class="wrap"><h2>Utførte jobber</h2><div class="refs">{refs}</div><p class="fine">Kundenavn og bilder brukes kun etter godkjenning.</p></div></section>
-<section id="skjema"><div class="wrap"><div class="box">
-<h2>{E(c["cta"])}</h2><p style="color:var(--muted)">Vi tar kontakt innen én arbeidsdag. Område: {E(c["region"])}.</p>
+<section class="hero" data-enter>
+<div class="h-txt"><div class="in">
+<h1 data-jan="{E(jh)}" data-mar="{E(mh)}">{E(jh)}</h1>
+<p class="lead" data-jan="{E(jl)}" data-mar="{E(ml)}">{E(jl)}</p>
+<a class="btn" href="#skjema">{E(c["cta"])}</a>
+{hero_sig}
+</div></div>
+<div class="h-img"><img src="../img/{c["hero_img"]}" alt="" fetchpriority="high"></div>
+</section>
+<section class="facts"><div class="wrap"><ul>{facts}</ul></div></section>
+<section class="split"><div class="wrap two">{split}</div></section>
+{after_split}{svc}{price}
+<section class="steps"><div class="wrap"><h2>Slik går det for seg</h2><ol>{steps}</ol></div></section>
+<section id="skjema" class="form"><div class="wrap two">
+<div><h2>{E(c["cta"])}</h2><p>Vi ringer innen én arbeidsdag. Vi jobber i {E(c["region"])}.</p></div>
 <form novalidate>
-<div><label for="n">Navn</label><input id="n" type="text" autocomplete="name"></div>
-<div><label for="f">Firma eller borettslag <span style="font-weight:400">(valgfritt)</span></label><input id="f" type="text"></div>
-<div><label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel"></div>
-<div><label for="e">E-post</label><input id="e" type="email" autocomplete="email"></div>
-<div class="full"><label for="a">Adresse eller område</label><input id="a" type="text"></div>
-{ef}
-<div class="full"><label for="b">Kort beskrivelse</label><textarea id="b"></textarea></div>
-<div class="full"><button class="btn" type="submit">Send forespørsel</button></div>
-</form>
-<div class="ok" role="status">Takk. I den ferdige versjonen går forespørselen rett til {E(c["short"])}, som tar kontakt innen én arbeidsdag. I dette utkastet sendes ingenting.</div>
-</div></div></section>
+<label>Navn<input type="text" autocomplete="name"></label>
+<label>Firma eller borettslag<input type="text"></label>
+<label>Telefon<input type="tel" autocomplete="tel"></label>
+<label>E-post<input type="email" autocomplete="email"></label>
+<label class="full">Adresse eller område<input type="text"></label>
+{extra_field}
+<label class="full">Hva gjelder det?<textarea rows="3"></textarea></label>
+<button class="btn full" type="submit">Send forespørsel</button>
+<p class="ok full" role="status" hidden>Takk. I den ferdige siden går forespørselen rett til {E(c["short"])}. Her sendes ingenting.</p>
+</form></div></section>
 </main>
-<footer><div class="wrap"><div><b>{E(c["name"])}</b> · Org.nr. {E(c["orgnr"])}<br>{E(c["contact"])}</div><div>Del av Servicealliansen</div></div></footer>
-<script>
-document.querySelectorAll('.tog button').forEach(b=>b.addEventListener('click',()=>{{
- document.querySelectorAll('.tog button').forEach(x=>x.setAttribute('aria-pressed',x===b));
- document.querySelectorAll('[data-jan]').forEach(el=>el.textContent=el.dataset[b.dataset.m]);
-}}));
-const p=new URLSearchParams(location.search);if(p.get('m')==='mar')document.querySelector('[data-m=mar]').click();
-document.querySelector('form').addEventListener('submit',e=>{{e.preventDefault();document.querySelector('.ok').style.display='block';}});
-</script>
+{floor_ui}
+<footer><div class="wrap"><p><b>{E(c["name"])}</b>, org.nr. {E(c["orgnr"])}. {E(c["contact"])}. Del av Servicealliansen.</p><p class="cred">Eksempelbilder: Unsplash. Byttes med egne bilder før publisering.</p></div></footer>
+<script src="../rot.js"></script>
 </body></html>
 '''
 
+CSS = r"""
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:var(--f),system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.demo{background:var(--ink);color:var(--paper);font-size:13px;padding:8px 28px;text-align:center}.demo a{color:inherit}
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.mark{font-weight:800;font-size:21px;letter-spacing:-.02em}
+.mode{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.mode button{font:inherit;font-size:14px;font-weight:600;background:none;border:0;padding:6px 14px;cursor:pointer;color:var(--ink)}
+.mode button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.call{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:2px solid var(--a)}
+.btn{display:inline-block;font:inherit;font-weight:700;font-size:17px;background:var(--a);color:#fff;border:0;padding:17px 28px;border-radius:4px;text-decoration:none;cursor:pointer;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}.btn:active{transform:translateY(1px)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+h1{font-weight:800;line-height:.98;letter-spacing:-.035em;font-size:clamp(44px,6.4vw,96px)}
+h2{font-weight:800;line-height:1.02;letter-spacing:-.03em;font-size:clamp(32px,4vw,60px);margin-bottom:28px;max-width:18ch}
+h3{font-weight:700;font-size:26px;line-height:1.15;letter-spacing:-.015em}
+.sub{font-size:19px;max-width:52ch;opacity:.8;margin-top:-12px}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:calc(100svh - 100px)}
+.h-txt{background:var(--wall);color:#fff;display:flex;align-items:flex-end;transition:background .5s}
+.h-txt .in{padding:64px 56px 56px max(28px,calc((100vw - 1240px)/2 + 28px))}
+.lead{font-size:20px;max-width:40ch;margin:26px 0 34px;opacity:.92}
+.hero .btn{background:#fff;color:var(--ink)}
+.h-img{position:relative;overflow:hidden;min-height:420px}
+[data-enter] h1,[data-enter] .lead,[data-enter] .btn{animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+[data-enter] .lead{animation-delay:.12s}[data-enter] .btn{animation-delay:.22s}
+[data-enter] .h-img img{animation:zoom 1.6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}@keyframes zoom{from{transform:scale(1.08)}}
+/* swatches (Emberland) */
+.swatches{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
+.sw{font:inherit;font-size:14px;color:#fff;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px 6px 6px;display:flex;align-items:center;gap:8px;cursor:pointer}
+.sw i{width:22px;height:22px;border-radius:50%;background:var(--c);border:2px solid #fff}
+.sw[aria-pressed=true]{background:#fff;color:var(--ink)}
+/* facts */
+.facts{border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.facts ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr)}
+.facts li{padding:30px 24px 30px 0;font-size:20px;font-weight:600;line-height:1.3}
+.facts li+li{padding-left:24px;border-left:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+/* split */
+.split{padding:96px 0}
+.half{display:flex;flex-direction:column;gap:22px}
+.half img{aspect-ratio:4/5;height:auto;border-radius:2px;transition:transform .6s}
+.half:hover img{transform:scale(1.02)}
+.half{overflow:hidden}
+.half p{font-size:18px;max-width:42ch;margin:10px 0 16px;opacity:.85}
+.link{color:var(--ink);font-weight:700;text-decoration:none;background:linear-gradient(var(--a),var(--a)) 0 100%/100% 2px no-repeat;padding-bottom:3px;transition:background-size .25s}
+.link:hover{background-size:0 2px;background-position:100% 100%}
+/* services rows */
+.svc{padding:0 0 96px}
+.rows{list-style:none;border-top:2px solid var(--ink)}
+.rows li{display:grid;grid-template-columns:1fr 1.2fr;align-items:baseline;padding:26px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.rows span{font-size:clamp(40px,6vw,88px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.rows em{font-style:normal;font-size:20px;opacity:.8}
+/* year (MBT) */
+.year{background:var(--ink);color:var(--paper);padding:96px 0}
+.months{list-style:none;display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-top:48px}
+.months li{height:200px;background:rgba(255,255,255,.06);display:flex;flex-direction:column;justify-content:space-between;padding:12px 8px;font-size:14px}
+.months li.k{background:color-mix(in srgb,var(--a) 70%,#fff 0%)}
+.months li.v{background:#fff;color:var(--ink)}
+.months b{font-size:14px;line-height:1.2}
+/* price (MBT) */
+.price{padding:96px 0}
+.pp{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
+.pp>div{padding:32px 32px 32px 0}.pp>div+div{padding-left:32px;border-left:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.amt{font-size:30px;font-weight:700;color:var(--a);margin:14px 0 6px}
+/* steps */
+.steps{padding:96px 0;background:color-mix(in srgb,var(--a) 9%,var(--paper))}
+.steps ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);counter-reset:s;border-top:2px solid var(--ink)}
+.steps li{counter-increment:s;padding:22px 20px 0 0;font-size:20px}
+.steps li::before{content:counter(s);display:block;font-size:64px;font-weight:800;color:var(--a);line-height:1;margin-bottom:14px;letter-spacing:-.04em}
+/* form */
+.form{background:var(--ink);color:var(--paper);padding:96px 0}
+.form h2{color:#fff}.form p{opacity:.8;max-width:36ch}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form .full{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600}
+input,textarea{font:inherit;font-weight:400;padding:14px;border:0;border-radius:3px;background:#fff;color:var(--ink)}
+.form .btn{background:var(--a)}
+.ok{background:var(--paper);color:var(--ink);padding:16px;border-radius:3px;font-weight:600}
+footer{padding:28px 0;font-size:14px;opacity:.75}footer .cred{margin-top:4px}
+/* floor indicator (Alfa) */
+.lift{position:fixed;right:22px;bottom:22px;z-index:30;background:#0d0d0d;color:#ff5a3c;font-family:'Archivo';font-weight:800;font-size:38px;width:76px;height:76px;display:flex;align-items:center;justify-content:center;gap:4px;border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.3);font-variant-numeric:tabular-nums}
+.lift .arrow{font-size:14px}
+.t-alfa h1,.t-alfa h2,.t-alfa .rows span{font-stretch:75%;letter-spacing:-.01em}
+.t-alfa .steps li::before{content:counter(s) ". etg";font-size:44px}
+@media(max-width:900px){.hero,.two,.pp{grid-template-columns:1fr}.h-img{order:-1;min-height:46vh}.h-txt .in{padding:40px 24px}.facts ul{grid-template-columns:1fr}.facts li+li{border-left:0;padding-left:0;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}.steps ol{grid-template-columns:1fr 1fr;gap:20px}.rows li{grid-template-columns:1fr}.months{grid-template-columns:repeat(6,1fr)}.months li{height:110px}.pp>div+div{border-left:0;padding-left:0}form{grid-template-columns:1fr}.mode button{padding:6px 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+"""
+
+JS = r"""
+document.querySelectorAll('.mode button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.mode button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ document.querySelectorAll('[data-jan]').forEach(el=>el.textContent=el.dataset[b.dataset.m]);
+}));
+if(new URLSearchParams(location.search).get('m')==='mar')document.querySelector('[data-m=mar]').click();
+document.querySelectorAll('.sw').forEach(b=>b.addEventListener('click',()=>{
+ document.documentElement.style.setProperty('--wall',b.dataset.c);
+ document.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===b));
+}));
+const fl=document.getElementById('fl');
+if(fl){const secs=[...document.querySelectorAll('main section')];
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)fl.textContent=secs.indexOf(e.target)+1;}),{rootMargin:'-45% 0px -50% 0px'});
+ secs.forEach(s=>io.observe(s));}
+const f=document.querySelector('form');f.addEventListener('submit',e=>{e.preventDefault();f.querySelector('.ok').hidden=false;});
+"""
+
 # ---------- banners ----------
 BANNERS = {
- "emberland": [("a", "Innvendig maling i vinter", "Ledig kapasitet januar til mars"),
-               ("b", "Leietaker ut. Lokalet klart.", "Maling, tapet og gulv for næring"),
-               ("c", "Nye vegger før våren", "Maling, tapet og gulv for private")],
- "alfa":      [("a", "Ny oppgang før våren", "Gratis befaring for styret"),
-               ("b", "Fasaden klar til sommeren", "Befaring og tilbud før sesongen")],
- "mbt":       [("a", "Vet dere hvordan taket har det?", "Takkontroll med rapport, fast pris"),
-               ("b", "To besøk i året. Ferdig.", "Tak, sluk og renner, vår og høst"),
-               ("c", "Rens taket før våren", "Fast pris per besøk")],
+ "emberland": [("a", "Innvendig maling i vinter.", "Ledige folk januar til mars", "ph-p2.webp"),
+               ("b", "Leietaker ut. Lokalet klart.", "Maling, tapet og gulv for næring", "ph-p5.webp"),
+               ("c", "Nye vegger før våren.", "Maling, tapet og gulv for private", "ph-p4.webp")],
+ "alfa":      [("a", "Ny oppgang før våren.", "Gratis befaring for styret", "ph-s3.webp"),
+               ("b", "Fasaden 2027 bestilles nå.", "Oppstart rundt påske", "ph-f1.webp")],
+ "mbt":       [("a", "Vet dere hvordan taket har det?", "Takkontroll med rapport, fast pris", "ph-r4.webp"),
+               ("b", "To besøk i året. Ferdig.", "Tak, sluk og renner, vår og høst", "ph-g1.webp"),
+               ("c", "Rens taket før snøen går.", "Fast pris per besøk", "ph-g2.webp")],
 }
 SIZES = {"1x1": (1080, 1080), "4x5": (1080, 1350), "9x16": (1080, 1920)}
 
-def banner_html(c, head, sub, w, h):
-    pad = 96 if h < 1900 else 140
-    return f'''<!doctype html><html><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&display=swap">
-<style>*{{margin:0;box-sizing:border-box}}body{{width:{w}px;height:{h}px;font-family:Inter,Arial,sans-serif;background:{c["accent_soft"]};position:relative;overflow:hidden}}
-.ph{{position:absolute;inset:0 0 38% 0;background:repeating-linear-gradient(45deg,{c["accent_soft"]},{c["accent_soft"]} 26px,#fff 26px,#fff 52px)}}
-.ph span{{position:absolute;left:{pad}px;top:{pad}px;background:#fff;padding:10px 18px;border-radius:8px;font-size:26px;color:#5A6168}}
-.panel{{position:absolute;left:0;right:0;bottom:0;height:46%;background:{c["accent"]};color:#fff;padding:{pad}px;display:flex;flex-direction:column;justify-content:flex-end}}
-.panel::before{{content:"";position:absolute;left:{pad}px;top:-10px;width:160px;height:20px;background:#fff}}
-h1{{font-size:{int(w*0.085)}px;line-height:1.02;letter-spacing:-.03em;font-weight:800;max-width:16ch}}
-p{{font-size:{int(w*0.034)}px;margin-top:26px;opacity:.9;font-weight:500}}
-.lg{{margin-top:34px;font-size:28px;font-weight:700;display:flex;align-items:center;gap:14px}}
-.lg i{{width:38px;height:38px;border-radius:8px;background:#fff;display:inline-block}}
-</style></head><body><div class="ph"><span>Bilde fra utført jobb</span></div>
-<div class="panel"><h1>{E(head)}</h1><p>{E(sub)} · {E(c["area"])}</p><div class="lg"><i></i>{E(c["short"])}</div></div></body></html>'''
+def banner_html(c, head, sub, img, w, h):
+    tall = h > 1500
+    pad = 80 if not tall else 96
+    band = 0.42 if not tall else 0.34
+    return f'''<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="{FONTS}">
+<style>*{{margin:0;box-sizing:border-box}}body{{width:{w}px;height:{h}px;position:relative;overflow:hidden;font-family:{c["font"]},sans-serif;background:{c["accent"]}}}
+.ph{{position:absolute;left:0;right:0;top:0;height:{(1-band)*100}%;background:url({(OUT/"img"/img).as_uri()}) center/cover}}
+.band{{position:absolute;left:0;right:0;bottom:0;height:{band*100+0.5}%;background:{c["accent"]};color:#fff;padding:{pad}px;display:flex;flex-direction:column;justify-content:{'center' if not tall else 'flex-start'}}}
+h1{{font-size:{int(w*0.088)}px;line-height:.98;letter-spacing:-.035em;font-weight:800;{'font-stretch:75%;letter-spacing:-.01em;' if 'Archivo' in c["font"] else ''}}}
+p{{font-size:{int(w*0.033)}px;margin-top:22px;opacity:.9;font-weight:500}}
+.m{{position:absolute;right:{pad}px;bottom:{pad}px;font-weight:800;font-size:30px;letter-spacing:-.02em}}
+</style></head><body><div class="ph"></div><div class="band"><h1>{E(head)}</h1><p>{E(sub)}</p></div><div class="m" style="color:#fff">{E(c["short"])}</div></body></html>'''
 
 GOOGLE = {
  "emberland": [("Maler i Haugesund | Innvendig maling i vinter | Be om gratis befaring", "Ledig kapasitet innendørs januar til mars. Maling, tapet og gulv på Haugalandet.")],
@@ -249,64 +288,54 @@ DOMAIN = {"emberland": "emberland.no", "alfa": "alfamaler.no", "mbt": "mbt-as.no
 
 def showcase():
     blocks = []
-    for key, c in COMPANIES.items():
-        bimgs = "".join(
-            f'<figure><img loading="lazy" src="img/{key}-{v}-4x5.webp" alt="{E(h)}" width="1080" height="1350"><figcaption>Vinkel {v.upper()}: {E(h)}<br><a href="img/{key}-{v}-1x1.webp">1:1</a> · <a href="img/{key}-{v}-4x5.webp">4:5</a> · <a href="img/{key}-{v}-9x16.webp">9:16</a></figcaption></figure>'
-            for v, h, s in BANNERS[key])
-        gads = "".join(
-            f'<div class="g"><div class="gs">Sponset · {DOMAIN[key]}</div><div class="gh">{E(h)}</div><div class="gd">{E(d)}</div></div>'
-            for h, d in GOOGLE[key])
-        blocks.append(f'''<section class="co" style="--a:{c["accent"]}"><div class="wrap">
-<p class="eb">{E(c["area"])}</p><h2>{E(c["short"])}</h2>
-<div class="links"><a class="btn" href="{key}/">Se landingssiden, januar</a><a class="btn ghost" href="{key}/?m=mar">Mars-versjonen</a></div>
-<h3>Bannere (Meta, 4:5 vist)</h3><div class="ban">{bimgs}</div>
-<h3>Google-søk, eksempel</h3>{gads}
-</div></section>''')
+    for key, c in C.items():
+        ban = "".join(f'<a class="bn" href="img/{key}-{v}-4x5.webp"><img loading="lazy" src="img/{key}-{v}-4x5.webp" alt="{E(h)}" width="1080" height="1350"></a>' for v, h, s, i in BANNERS[key])
+        fmts = " ".join(f'<a href="img/{key}-{v}-9x16.webp">story {v.upper()}</a>' for v, *_ in BANNERS[key])
+        g = "".join(f'<div class="g"><small>Sponset, {DOMAIN[key]}</small><b>{E(h)}</b><span>{E(d)}</span></div>' for h, d in GOOGLE[key])
+        blocks.append(f'''<section class="co" style="--a:{c["accent"]};--f:{c["font"]}"><div class="wrap">
+<div class="head"><h2>{E(c["short"])}</h2><p>{E(c["area"])}</p><div class="go"><a class="btn" href="{key}/">Se landingssiden</a><a class="lnk" href="{key}/?m=mar">Mars-versjonen</a></div></div>
+<div class="ban">{ban}</div><p class="fm">Også i 1:1 og 9:16: {fmts}</p>
+<div class="gg">{g}</div></div></section>''')
     return f'''<!doctype html>
 <html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-<title>Førsteutkast: kampanjer for ROT-selskapene, januar og mars 2027</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<style>
-*{{box-sizing:border-box;margin:0;padding:0}}body{{font-family:Inter,Arial,sans-serif;background:#FAF8F4;color:#16181B;line-height:1.6;font-size:17px}}
-.wrap{{max-width:1120px;margin:0 auto;padding:0 20px}}
-.top{{background:#16181B;color:#fff;padding:56px 0}}.top h1{{font-size:clamp(30px,4.4vw,50px);line-height:1.1;letter-spacing:-.02em;margin:10px 0 14px}}.top p{{max-width:62ch;opacity:.85}}
-.top a{{color:#fff}}
-.eb{{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--a,#888)}}
-.co{{padding:56px 0;border-bottom:1px solid #E3E1DC}}.co h2{{font-size:34px;letter-spacing:-.02em}}.co h3{{font-size:18px;margin:34px 0 14px}}
-.links{{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}}
-.btn{{display:inline-block;padding:12px 20px;border-radius:8px;background:var(--a);color:#fff;text-decoration:none;font-weight:600;border:2px solid var(--a)}}.btn.ghost{{background:transparent;color:var(--a)}}
-.ban{{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}}.ban img{{width:100%;height:auto;border-radius:10px;border:1px solid #E3E1DC}}.ban figcaption{{font-size:14px;color:#5A6168;margin-top:6px}}
-.g{{background:#fff;border:1px solid #E3E1DC;border-radius:12px;padding:18px 20px;margin-bottom:12px;max-width:640px;font-family:Arial,sans-serif}}
-.gs{{font-size:13px;color:#202124}}.gh{{color:#1a0dab;font-size:19px;margin:4px 0}}.gd{{color:#4d5156;font-size:14px}}
-.note{{padding:40px 0;font-size:15px;color:#5A6168}}
-@media(max-width:800px){{.ban{{grid-template-columns:1fr 1fr}}}}
-</style></head><body>
-<div class="top"><div class="wrap"><p class="eb" style="color:#C9C3B8">Servicealliansen · Førsteutkast fra Elevate Marketing</p>
-<h1>Kampanjer for ROT-selskapene, januar og mars 2027</h1>
-<p>Laget på grunnlag av markedsplanene fra 24. november. Én felles mal, tilpasset hvert selskap: landingsside med januar- og mars-versjon, bannere i tre formater og søkeannonser. Logo, farger, bilder og priser er plassholdere til vi får dem fra selskapene. Ingenting er publisert, og skjemaene sender ingenting.</p>
-<p style="margin-top:14px"><a href="../">Tidligere eksempel: eiendomsdrift i Bergen</a></p></div></div>
+<title>Kampanjeutkast for ROT-selskapene, januar og mars 2027</title>
+<link rel="stylesheet" href="{FONTS}">
+<style>*{{box-sizing:border-box;margin:0;padding:0}}body{{font-family:'Instrument Sans',sans-serif;background:#F1F0EC;color:#16181B;line-height:1.55;font-size:17px}}
+.wrap{{max-width:1240px;margin:0 auto;padding:0 28px}}
+.top{{padding:88px 0 56px}}.top h1{{font-size:clamp(40px,5.6vw,84px);line-height:1;letter-spacing:-.035em;font-weight:700;max-width:14ch}}.top p{{max-width:58ch;margin-top:24px;font-size:19px;opacity:.8}}.top a{{color:inherit}}
+.co{{padding:64px 0;border-top:2px solid #16181B}}.head{{display:grid;grid-template-columns:1fr auto;align-items:end;gap:10px 24px;margin-bottom:28px}}
+.head h2{{font-family:var(--f);font-weight:800;font-size:clamp(36px,4.6vw,64px);letter-spacing:-.03em;line-height:1}}.head p{{grid-row:2;opacity:.7}}.go{{grid-row:1/3;grid-column:2;display:flex;gap:18px;align-items:center}}
+.btn{{background:var(--a);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:4px}}.lnk{{color:inherit;font-weight:600}}
+.ban{{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}}.bn img{{width:100%;height:auto;display:block;transition:transform .4s}}.bn{{overflow:hidden}}.bn:hover img{{transform:scale(1.02)}}
+.fm{{font-size:14px;margin:12px 0 24px;opacity:.7}}.fm a{{color:inherit}}
+.gg{{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}}.g{{background:#fff;padding:18px 20px;font-family:Arial,sans-serif;display:flex;flex-direction:column;gap:4px}}.g small{{color:#202124}}.g b{{color:#1a0dab;font-weight:400;font-size:19px}}.g span{{color:#4d5156;font-size:14px}}
+.end{{padding:48px 0 80px;opacity:.7;font-size:15px}}
+@media(max-width:800px){{.ban,.gg{{grid-template-columns:1fr 1fr}}.head{{grid-template-columns:1fr}}.go{{grid-row:auto;grid-column:auto}}}}</style></head><body>
+<header class="top"><div class="wrap"><h1>Tre selskaper, to kampanjer, én vinter.</h1>
+<p>Førsteutkast for Servicealliansen, laget fra markedsplanene 24. november. Hvert selskap har sin egen side og egne annonser, bygget på samme oppsett, så mars-kampanjen er klar når januar er ferdig. Bildene er lånte eksempler til vi får selskapenes egne. Ingenting er publisert.</p>
+<p><a href="../">Det første eksempelet: eiendomsdrift i Bergen</a></p></div></header>
 {"".join(blocks)}
-<div class="note"><div class="wrap">Maler- og Entreprenøravdelingen i Servicealliansen legges til når planen er klar.</div></div>
+<p class="end wrap">Maler- og Entreprenøravdelingen i Servicealliansen legges til når planen er klar.</p>
 </body></html>'''
 
 def main():
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "img").mkdir(exist_ok=True)
-    for key, c in COMPANIES.items():
-        d = OUT / key; d.mkdir(exist_ok=True)
+    for key, c in C.items():
+        d = OUT / key; d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(page(key, c), encoding="utf-8")
+    (OUT / "rot.css").write_text(CSS, encoding="utf-8")
+    (OUT / "rot.js").write_text(JS, encoding="utf-8")
     (OUT / "index.html").write_text(showcase(), encoding="utf-8")
-    jobs = []
     tmp = ROOT / "scripts/demo/.rot-banners"; tmp.mkdir(exist_ok=True)
-    for key, c in COMPANIES.items():
-        for v, h, s in BANNERS[key]:
+    jobs = []
+    for key, c in C.items():
+        for v, h, s, img in BANNERS[key]:
             for name, (w, hh) in SIZES.items():
                 f = tmp / f"{key}-{v}-{name}.html"
-                f.write_text(banner_html(c, h, s, w, hh), encoding="utf-8")
+                f.write_text(banner_html(c, h, s, img, w, hh), encoding="utf-8")
                 jobs.append({"html": str(f), "out": str(OUT / "img" / f"{key}-{v}-{name}.png"), "w": w, "h": hh})
     (tmp / "jobs.json").write_text(json.dumps(jobs))
-    print(f"pages written, {len(jobs)} banner jobs")
+    print(len(jobs), "banner jobs")
 
 if __name__ == "__main__":
     main()
