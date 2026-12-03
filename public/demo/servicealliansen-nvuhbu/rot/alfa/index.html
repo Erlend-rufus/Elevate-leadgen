@@ -1,104 +1,45 @@
 <!doctype html>
 <html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-<title>Alfa Malermester: Maling av trappeoppganger i Oslo, utført januar til mars</title>
-<meta name="description" content="Førsteutkast til kampanjeside for Alfa Malermesterfirma AS, Oslo og omegn.">
+<title>Alfa Malermester: Ny trappeoppgang før våren.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<style>
-:root{--ink:#16181B;--muted:#5A6168;--line:#E3E1DC;--bg:#FAF8F4;--a:#1F3B73;--as:#EBF0F8}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:'Inter',Arial,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.demo{background:#16181B;color:#fff;font-size:13px;text-align:center;padding:9px 16px}
-.demo a{color:#fff}
-.tog{display:flex;justify-content:center;gap:8px;padding:10px;background:#fff;border-bottom:1px solid var(--line);font-size:14px}
-.tog button{font:inherit;border:1px solid var(--line);background:#fff;padding:6px 14px;border-radius:999px;cursor:pointer}
-.tog button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-header{background:#fff;border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
-.logo i{width:30px;height:30px;border-radius:6px;background:var(--a);display:inline-block}
-.logo small{display:block;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
-.btn{display:inline-block;font:inherit;font-weight:600;text-decoration:none;padding:15px 26px;border-radius:8px;background:var(--a);color:#fff;border:2px solid var(--a);cursor:pointer}
-.btn.ghost{background:transparent;color:var(--a)}
-.btn.sm{padding:9px 16px;font-size:15px}
-.hero{padding:64px 0 72px}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.eb{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--a)}
-h1{font-size:clamp(34px,5vw,58px);line-height:1.05;letter-spacing:-.025em;margin:14px 0 18px}
-h2{font-size:clamp(26px,3.2vw,38px);line-height:1.15;letter-spacing:-.02em;margin-bottom:22px}
-h3{font-size:19px;line-height:1.3;margin-bottom:6px}
-.lead{font-size:19px;color:var(--muted);max-width:40ch}
-.act{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.ph{aspect-ratio:4/3;border-radius:14px;background:repeating-linear-gradient(45deg,var(--as),var(--as) 14px,#fff 14px,#fff 28px);border:1px solid var(--line);display:flex;align-items:flex-end;padding:16px;color:var(--muted);font-size:14px}
-.ph span{background:#fff;padding:6px 10px;border-radius:6px}
-section{padding:64px 0}
-.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
-.alt .card{background:var(--bg)}
-.card .n{width:34px;height:34px;border-radius:50%;background:var(--as);color:var(--a);font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
-.card p{color:var(--muted);font-size:16px}
-.card .btn{margin-top:18px}
-.price{font-size:22px;font-weight:700;color:var(--a);margin:12px 0 4px}
-.fine{font-size:14px;color:var(--muted);margin-top:16px}
-ol.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
-ol.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;font-weight:500}
-ol.steps li::before{content:counter(s);display:block;font-size:30px;font-weight:700;color:var(--a);margin-bottom:6px}
-.refs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.refs figcaption{font-size:15px;color:var(--muted);margin-top:8px}
-#skjema{background:var(--ink);color:#fff}
-#skjema .box{background:#fff;color:var(--ink);border-radius:16px;padding:36px;max-width:720px}
-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
-form .full{grid-column:1/-1}
-label{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
-input,textarea,select{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#fff}
-textarea{min-height:96px}
-.ok{display:none;background:var(--as);color:var(--ink);border-radius:10px;padding:18px;margin-top:16px;font-weight:600}
-footer{padding:36px 0;font-size:14px;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-@media(max-width:860px){.hero .wrap,.grid3,.grid2,.refs{grid-template-columns:1fr}ol.steps{grid-template-columns:1fr 1fr}form{grid-template-columns:1fr}}
-</style></head><body>
-<div class="demo">Førsteutkast fra Elevate Marketing. Skjemaet sender og lagrer ingenting. <a href="../">Tilbake til oversikten</a></div>
-<div class="tog" role="group" aria-label="Kampanje"><button type="button" data-m="jan" aria-pressed="true">Januar-kampanjen</button><button type="button" data-m="mar" aria-pressed="false">Mars-kampanjen</button></div>
-<header><div class="wrap"><div class="logo"><i aria-hidden="true"></i><div>Alfa Malermester<small>Del av Servicealliansen</small></div></div><a class="btn sm ghost" href="#skjema">Ring oss</a></div></header>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../rot.css">
+<style>:root{--f:'Archivo';--ink:#17191C;--paper:#EEEDEA;--a:#B8321F;--wall:#B8321F}</style>
+</head><body class="t-alfa">
+<p class="demo">Førsteutkast fra Elevate Marketing for Servicealliansen. Bildene er lånte eksempler, skjemaet sender ingenting. <a href="../">Til oversikten</a></p>
+<header class="top"><div class="wrap"><span class="mark">Alfa Malermester</span>
+<div class="mode" role="group" aria-label="Kampanje"><button type="button" data-m="jan" aria-pressed="true">Januar</button><button type="button" data-m="mar" aria-pressed="false">Mars</button></div>
+<a class="call" href="#skjema">Ring oss</a></div></header>
 <main>
-<section class="hero"><div class="wrap"><div>
-<p class="eb">For borettslag, sameier og forvaltere · Oslo og omegn</p>
-<h1 data-jan="Maling av trappeoppganger i Oslo, utført januar til mars" data-mar="Fasademaling 2027: planlegg nå, oppstart rundt påske">Maling av trappeoppganger i Oslo, utført januar til mars</h1>
-<p class="lead" data-jan="For borettslag, sameier og forvaltere. Vi tar befaringen og gir et tilbud styret kan ta stilling til." data-mar="Befaring og tilbud før sesongen, så dere er sikret plass i kalenderen.">For borettslag, sameier og forvaltere. Vi tar befaringen og gir et tilbud styret kan ta stilling til.</p>
-<div class="act"><a class="btn" href="#skjema">Bestill gratis befaring</a><a class="btn ghost" href="#skjema">Ring oss</a></div>
-</div><div class="ph"><span>Stort bilde fra utført jobb</span></div></div></section>
-<section class="alt"><div class="wrap"><div class="grid3"><div class="card"><div class="n">1</div><h3>Erfaring med borettslag</h3><p>Vi jobber for borettslag og sameier i Oslo og vet hvordan styret jobber.</p></div><div class="card"><div class="n">2</div><h3>Tilbud etter befaring</h3><p>Hvert bygg er ulikt. Dere får et skriftlig tilbud tilpasset bygget.</p></div><div class="card"><div class="n">3</div><h3>Planlagt fremdrift</h3><p>Avtalt oppstart, og varsel til beboerne før vi begynner.</p></div></div></div></section>
-<section><div class="wrap"><h2>For styret</h2><div class=""><div class="card"><h3>Slik gjør vi det enkelt for styret</h3><p>Én befaring, ett skriftlig tilbud, avtalt oppstart og varsel til beboerne. Vi kan møte på styremøtet ved behov.</p><a class="btn sm" href="#skjema">Bestill befaring</a></div></div></div></section>
-<section class="alt"><div class="wrap"><h2>Hva vi gjør</h2><div class="grid2"><div class="card"><h3>Trappeoppganger og fellesarealer</h3><p>Vegger, tak, rekkverk og dører, med minst mulig ulempe for beboerne.</p></div><div class="card"><h3>Fasader</h3><p>Vask, forarbeid og maling, inkludert vinduer og dører. Oppstart rundt påske.</p></div></div></div></section>
-<section><div class="wrap"><h2>Slik foregår det</h2><ol class="steps"><li>Styret eller forvalter sender forespørsel</li><li>Vi avtaler befaring</li><li>Dere får et skriftlig tilbud til styremøtet</li><li>Oppstart som avtalt, med varsel til beboerne</li></ol></div></section>
-<section class="alt"><div class="wrap"><h2>Utførte jobber</h2><div class="refs"><figure><div class="ph"><span>Bilde fra utført jobb</span></div><figcaption>Borettslag, Oslo øst</figcaption></figure><figure><div class="ph"><span>Bilde fra utført jobb</span></div><figcaption>Sameie, Oslo vest</figcaption></figure><figure><div class="ph"><span>Bilde fra utført jobb</span></div><figcaption>Bygård, Oslo sentrum</figcaption></figure></div><p class="fine">Kundenavn og bilder brukes kun etter godkjenning.</p></div></section>
-<section id="skjema"><div class="wrap"><div class="box">
-<h2>Bestill gratis befaring</h2><p style="color:var(--muted)">Vi tar kontakt innen én arbeidsdag. Område: Oslo og omegn.</p>
+<section class="hero" data-enter>
+<div class="h-txt"><div class="in">
+<h1 data-jan="Ny trappeoppgang før våren." data-mar="Fasaden 2027 bestilles nå.">Ny trappeoppgang før våren.</h1>
+<p class="lead" data-jan="Vi maler oppganger og fellesarealer for borettslag og sameier i Oslo, januar til mars. Styret får befaring og et skriftlig tilbud." data-mar="Befaring og tilbud før sesongen, oppstart rundt påske. Da er dere sikret plass i kalenderen.">Vi maler oppganger og fellesarealer for borettslag og sameier i Oslo, januar til mars. Styret får befaring og et skriftlig tilbud.</p>
+<a class="btn" href="#skjema">Bestill gratis befaring</a>
+
+</div></div>
+<div class="h-img"><img src="../img/ph-s3.webp" alt="" fetchpriority="high"></div>
+</section>
+<section class="facts"><div class="wrap"><ul><li>For styrer og forvaltere</li><li>Tilbud etter befaring, tilpasset bygget</li><li>Varsel til beboerne før vi starter</li></ul></div></section>
+<section class="split"><div class="wrap two"><article class="half"><img src="../img/ph-s2.webp" alt="" loading="lazy"><div class="txt"><h3>Oppganger og fellesarealer</h3><p>Vegger, tak, rekkverk og dører, i vinter. Vi jobber oppgang for oppgang, så beboerne alltid kommer seg inn og ut.</p><a class="link" href="#skjema">Bestill befaring av oppgangen</a></div></article><article class="half"><img src="../img/ph-f1.webp" alt="" loading="lazy"><div class="txt"><h3>Fasader</h3><p>Vask, forarbeid og maling, med vinduer og dører. Oppstart rundt påske, hovedsesong mai til september.</p><a class="link" href="#skjema">Bestill befaring av fasaden</a></div></article></div></section>
+
+<section class="steps"><div class="wrap"><h2>Slik går det for seg</h2><ol><li data-floor="1"><b>Styret eller forvalter tar kontakt</b></li><li data-floor="2"><b>Vi avtaler befaring</b></li><li data-floor="3"><b>Skriftlig tilbud til styremøtet</b></li><li data-floor="4"><b>Oppstart som avtalt, med varsel til beboerne</b></li></ol></div></section>
+<section id="skjema" class="form"><div class="wrap two">
+<div><h2>Bestill gratis befaring</h2><p>Vi ringer innen én arbeidsdag. Vi jobber i Oslo og omegn.</p></div>
 <form novalidate>
-<div><label for="n">Navn</label><input id="n" type="text" autocomplete="name"></div>
-<div><label for="f">Firma eller borettslag <span style="font-weight:400">(valgfritt)</span></label><input id="f" type="text"></div>
-<div><label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel"></div>
-<div><label for="e">E-post</label><input id="e" type="email" autocomplete="email"></div>
-<div class="full"><label for="a">Adresse eller område</label><input id="a" type="text"></div>
-<div class="full"><label for="x">Antall oppganger eller bygg</label><input id="x" type="text" placeholder="For eksempel 4 oppganger"></div>
-<div class="full"><label for="b">Kort beskrivelse</label><textarea id="b"></textarea></div>
-<div class="full"><button class="btn" type="submit">Send forespørsel</button></div>
-</form>
-<div class="ok" role="status">Takk. I den ferdige versjonen går forespørselen rett til Alfa Malermester, som tar kontakt innen én arbeidsdag. I dette utkastet sendes ingenting.</div>
-</div></div></section>
+<label>Navn<input type="text" autocomplete="name"></label>
+<label>Firma eller borettslag<input type="text"></label>
+<label>Telefon<input type="tel" autocomplete="tel"></label>
+<label>E-post<input type="email" autocomplete="email"></label>
+<label class="full">Adresse eller område<input type="text"></label>
+<label class="full">Antall oppganger eller bygg<input type="text" placeholder="For eksempel fire oppganger"></label>
+<label class="full">Hva gjelder det?<textarea rows="3"></textarea></label>
+<button class="btn full" type="submit">Send forespørsel</button>
+<p class="ok full" role="status" hidden>Takk. I den ferdige siden går forespørselen rett til Alfa Malermester. Her sendes ingenting.</p>
+</form></div></section>
 </main>
-<footer><div class="wrap"><div><b>Alfa Malermesterfirma AS</b> · Org.nr. 978 685 293<br>Telefon og e-post fylles inn av Alfa</div><div>Del av Servicealliansen</div></div></footer>
-<script>
-document.querySelectorAll('.tog button').forEach(b=>b.addEventListener('click',()=>{
- document.querySelectorAll('.tog button').forEach(x=>x.setAttribute('aria-pressed',x===b));
- document.querySelectorAll('[data-jan]').forEach(el=>el.textContent=el.dataset[b.dataset.m]);
-}));
-const p=new URLSearchParams(location.search);if(p.get('m')==='mar')document.querySelector('[data-m=mar]').click();
-document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();document.querySelector('.ok').style.display='block';});
-</script>
+<div class="lift" aria-hidden="true"><span class="arrow">▲</span><span id="fl">1</span></div>
+<footer><div class="wrap"><p><b>Alfa Malermesterfirma AS</b>, org.nr. 978 685 293. Telefon og e-post fylles inn av Alfa. Del av Servicealliansen.</p><p class="cred">Eksempelbilder: Unsplash. Byttes med egne bilder før publisering.</p></div></footer>
+<script src="../rot.js"></script>
 </body></html>
