@@ -62,7 +62,7 @@ EXTRA = {
    logo="emb-logo.png",
    proof=[("1936", "grunnlagt i Haugesund"), ("6", "kåringer som Gasellebedrift"), ("16", "ansatte"), ("5", "rammeavtaler med kommuner og entreprenører")],
    proof_note="Tall fra Emberlands egen nettside (2022).",
-   case=dict(title="Kommunegården i Haugesund", text="Tre bygg fra 1920 med 54 leiligheter, kalt «De tusen hjem». Emberland pusset opp fasadene for boligsameiet fra kondemnert til ferdig i 2022.", before="emb-kg-for.webp", after="emb-kg-etter.webp"),
+   case=dict(title="Kommunegården i Haugesund", text="Tre bygg fra 1920 med 54 leiligheter, kalt «De tusen hjem». Emberland blåste og malte fasadene på alle tre byggene for HAUBO, ferdig i 2022.", before="emb-kg-for.webp", after="emb-kg-etter.webp"),
    quote=("Haubo har gode erfaringer med Malermester Emberland og kan anbefale dette firmaet på fremtidige jobber som skal utføres.", "Svein Åge Johnsen, Teknisk Haubo"),
    sources=[("Emberlands nettside", "https://malermesterfirmaemberland.wordpress.com/"), ("Malerbloggen: Kommunegården", "https://malermesterfirmaemberland.wordpress.com/2022/09/14/kommunegarden-fra-kondemnert-til-ferdigstilling/"), ("Stillingsannonse på Finn", "https://www.finn.no/448341161"), ("Facebook", "https://www.facebook.com/emberland.as"), ("Instagram", "https://instagram.com/malermesterfirmaemberland")],
    credit="Bilder, logo, tall og sitat er hentet fra Emberlands nettside og Finn-annonse. Bildet av rommet i «Bolig og hytte» er et eksempelbilde fra Unsplash."),
@@ -72,7 +72,7 @@ EXTRA = {
    credit="Eksempelbilder fra Unsplash. Vi fant ingen nettside eller sosiale medier for Alfa, så bilder og logo byttes med deres egne."),
  "mbt": dict(
    logo="mbt-logo.png",
-   proof=[("2010", "mesterbedrift siden"), ("2", "fag: taktekker og blikkenslager"), ("Takstmann", "i eget firma"), ("Termokamera", "og røyktest ved lekkasjesøk")],
+   proof=[("2010", "i drift siden"), ("2", "fag: taktekker og blikkenslager"), ("Takstmann", "i eget firma"), ("Termokamera", "og røyktest ved lekkasjesøk")],
    proof_note="Fra Mester Blikk og Taks nettside og Facebook-side.",
    case=None, quote=None,
    sources=[("mbt-as.no", "https://mbt-as.no/"), ("Facebook", "https://www.facebook.com/MesterBlikkOgTakAs")],
