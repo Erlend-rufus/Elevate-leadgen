@@ -313,7 +313,7 @@ const f=document.querySelector('form');f.addEventListener('submit',e=>{e.prevent
 
 # ---------- banners ----------
 BANNERS = {
- "emberland": [("a", "Innvendig maling i januar", "Malermester i Haugesund siden 1936", "emb-mural.webp"),
+ "emberland": [("a", "Maling og tapet i januar", "Malermester i Haugesund siden 1936", "emb-mural.webp"),
                ("b", "Lokalet klart før ny leietaker", "Maling, tapet og gulv for næringslokaler", "emb-sparebank.webp"),
                ("c", "Maling, tapet og gulv før våren", "For bolig og hytte", "ph-e7.webp")],
  "alfa":      [("a", "Maling av trappeoppganger i vinter", "Gratis befaring for styret", "ph-s3.webp"),
@@ -369,12 +369,14 @@ def showcase():
 .ban{{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}}.bn img{{width:100%;height:auto;display:block;transition:transform .4s}}.bn{{overflow:hidden}}.bn:hover img{{transform:scale(1.02)}}
 .fm{{font-size:14px;margin:12px 0 24px;opacity:.7}}.fm a{{color:inherit}}
 .gg{{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}}.g{{background:#fff;padding:18px 20px;font-family:Arial,sans-serif;display:flex;flex-direction:column;gap:4px}}.g small{{color:#202124}}.g b{{color:#1a0dab;font-weight:400;font-size:19px}}.g span{{color:#4d5156;font-size:14px}}
+.src{{padding-top:56px;font-size:15px}}.src h3{{font-size:20px;margin-bottom:10px}}.src ul{{padding-left:18px;line-height:1.7}}.src a{{color:inherit}}
 .end{{padding:48px 0 80px;opacity:.7;font-size:15px}}
 @media(max-width:800px){{.ban,.gg{{grid-template-columns:1fr 1fr}}.head{{grid-template-columns:1fr}}.go{{grid-row:auto;grid-column:auto}}}}</style></head><body>
 <header class="top"><div class="wrap"><h1>Kampanjeforslag for Emberland, Alfa Malermester og Mester Blikk og Tak</h1>
-<p>Førsteutkast til januar- og mars-kampanjene, laget ut fra markedsplanene datert 24. november. Under finner dere landingsside, bannere og søkeannonser for hvert selskap. Sidene bygger på samme oppsett, så mars-kampanjen kan settes opp raskt når januar er ferdig. Mester Blikk og Tak vises med egne bilder og logo fra nettsiden deres. For Emberland og Alfa fant vi verken nettside eller bilder, så der står lånte eksempelbilder og et enkelt navnetrekk til vi får deres egne. Ingenting er publisert.</p>
+<p>Førsteutkast til januar- og mars-kampanjene, laget ut fra markedsplanene datert 24. november. Under finner dere landingsside, bannere og søkeannonser for hvert selskap. Sidene bygger på samme oppsett, så mars-kampanjen kan settes opp raskt når januar er ferdig. Emberland og Mester Blikk og Tak vises med egne bilder, logo og fakta vi har funnet på nett. For Alfa fant vi ingenting, så der står lånte eksempelbilder og et enkelt navnetrekk til vi får deres egne. Kildene står nederst. Ingenting er publisert.</p>
 <p><a href="../">Det første eksempelet: eiendomsdrift i Bergen</a></p></div></header>
 {"".join(blocks)}
+<section class="wrap src"><h3>Kilder</h3><ul>{"".join(f'<li><b>{E(C[k]["name"])}:</b> ' + ", ".join(f'<a href="{u}" rel="noopener">{E(t)}</a>' for t, u in EXTRA[k]["sources"]) + '</li>' for k in EXTRA)}</ul><p>Bilder merket som eksempelbilder er fra Unsplash.</p></section>
 <p class="end wrap">Maler- og Entreprenøravdelingen i Servicealliansen legges til når planen er klar.</p>
 </body></html>'''
 
