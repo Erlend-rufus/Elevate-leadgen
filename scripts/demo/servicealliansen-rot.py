@@ -18,12 +18,12 @@ C = {
    region="Haugesund, Karmøy, Tysvær, Sveio og Vindafjord", contact="Telefon og e-post fylles inn av Emberland",
    font="'Bricolage Grotesque'", ink="#1C1A17", paper="#F3F0EA", accent="#2F4B3A",
    hero_img="ph-e2.webp",
-   jan=("Innvendig maling på Haugalandet, i vinter.", "Utvendig står stille til april. Derfor har vi malere, tapetserere og gulvleggere ledig januar til mars."),
-   mar=("De siste vinterplassene for innvendig arbeid.", "Bestill nå, så er jobben ferdig før høysesongen tar folka våre ut igjen."),
+   jan=("Innvendig maling på Haugalandet i januar til mars", "Fasadearbeidet starter ikke før april. Frem til da har vi malere, tapetserere og gulvleggere ledig til jobber innendørs."),
+   mar=("Vi har fortsatt ledig kapasitet innendørs i mars", "Bestiller du nå, blir jobben gjort før vi går over til fasader i april."),
    cta="Be om befaring",
-   facts=["Ledige folk januar til mars", "Maling, tapet og gulv i ett firma", "Én kontaktperson fra befaring til ferdig"],
-   split=[("Næringslokaler", "Leietaker ut, ny inn. Vi gjør lokalet klart med avtalt ferdigdato, så dere ikke taper husleie.", "ph-e8.webp", "Bestill for næringslokale"),
-          ("Bolig og hytte", "Nye vegger, tapet eller gulv før våren. Fast pris etter befaring, oppgitt med mva.", "ph-e7.webp", "Bestill for bolig")],
+   facts=["Oppstart i januar, februar eller mars", "Maling, tapet og gulv fra samme firma", "Samme kontaktperson fra befaring til ferdig jobb"],
+   split=[("Næringslokaler", "Skal lokalet leies ut på nytt? Vi maler, tapetserer og legger gulv, og avtaler en ferdigdato som passer innflyttingen.", "ph-e8.webp", "Bestill for næringslokale"),
+          ("Bolig og hytte", "Maling, tapet eller nytt gulv i bolig eller hytte. Du får fast pris etter befaring, med mva.", "ph-e7.webp", "Bestill for bolig")],
    services=[("Maling", "Vegger, tak, lister og dører."), ("Tapet", "Nye tapeter og fototapet, med forarbeid."), ("Gulv", "Nye gulv og oppussing av gamle.")],
    steps=["Du sender en kort forespørsel", "Vi ringer innen én arbeidsdag", "Befaring og skriftlig tilbud", "Jobben gjøres i januar til mars"],
    signature="swatch"),
@@ -32,11 +32,11 @@ C = {
    region="Oslo og omegn", contact="Telefon og e-post fylles inn av Alfa",
    font="'Archivo'", ink="#17191C", paper="#EEEDEA", accent="#B8321F",
    hero_img="ph-s3.webp",
-   jan=("Ny trappeoppgang før våren.", "Vi maler oppganger og fellesarealer for borettslag og sameier i Oslo, januar til mars. Styret får befaring og et skriftlig tilbud."),
-   mar=("Fasaden 2027 bestilles nå.", "Befaring og tilbud før sesongen, oppstart rundt påske. Da er dere sikret plass i kalenderen."),
+   jan=("Maling av trappeoppganger i Oslo, januar til mars", "For borettslag, sameier og forvaltere. Vi kommer på befaring og gir et skriftlig tilbud styret kan behandle."),
+   mar=("Fasademaling i Oslo: befaring nå, oppstart rundt påske", "Fasadesesongen fylles opp tidlig. Får vi befart bygget nå, kan dere få plass fra påske."),
    cta="Bestill gratis befaring",
    facts=["For styrer og forvaltere", "Tilbud etter befaring, tilpasset bygget", "Varsel til beboerne før vi starter"],
-   split=[("Oppganger og fellesarealer", "Vegger, tak, rekkverk og dører, i vinter. Vi jobber oppgang for oppgang, så beboerne alltid kommer seg inn og ut.", "ph-s2.webp", "Bestill befaring av oppgangen"),
+   split=[("Oppganger og fellesarealer", "Vegger, tak, rekkverk og dører. Vi tar én oppgang om gangen, så beboerne kommer seg inn og ut hele tiden.", "ph-s2.webp", "Bestill befaring av oppgangen"),
           ("Fasader", "Vask, forarbeid og maling, med vinduer og dører. Oppstart rundt påske, hovedsesong mai til september.", "ph-o1.webp", "Bestill befaring av fasaden")],
    services=None,
    steps=["Styret eller forvalter tar kontakt", "Vi avtaler befaring", "Skriftlig tilbud til styremøtet", "Oppstart som avtalt, med varsel til beboerne"],
@@ -47,9 +47,9 @@ C = {
    font="'Instrument Sans'", ink="#0F1A12", paper="#EFF1EC", accent="#1E5E22",
    hero_img="mbt-snotak.webp",
    jan=("Takkontroll med rapport, til fast pris.", "Vi går over tak, sluk, beslag og gjennomføringer, og dere får bilder og en prioritert tiltaksliste til vedlikeholdsplanen."),
-   mar=("Rens tak, sluk og renner før snøen går.", "Fast pris per besøk, eller avtale med to besøk i året, vår og høst."),
+   mar=("Rengjøring av tak, sluk og renner før snøsmeltingen", "Tette sluk og renner gir lekkasjer når snøen går. Fast pris per besøk, eller avtale med to besøk i året."),
    cta="Bestill takkontroll",
-   facts=["Fast pris, ingen overraskelser", "Mesterbedrift i tak og blikk siden 2010", "Bilder og tiltaksliste dere kan bruke"],
+   facts=["Prisen er avtalt før vi kommer", "Mesterbedrift i tak og blikk siden 2010", "Bilder og tiltaksliste dere kan bruke"],
    split=[("Takkontroll med rapport", "Befaring av tak, sluk, beslag og gjennomføringer. Bilder og prioritert tiltaksliste.", "mbt-membran.webp", "Bestill takkontroll"),
           ("Rengjøring vår og høst", "Tak, sluk og renner, med kort rapport etter hvert besøk. Enkeltbesøk eller fast avtale.", "mbt-beslag.webp", "Bestill rengjøring")],
    services=None,
@@ -70,8 +70,8 @@ def signature(key, c):
             cls = "k" if i in (0, 1, 2) else ("v" if i in (3, 9) else "")
             lab = {0: "Kontroll", 3: "Vårbesøk", 9: "Høstbesøk"}.get(i, "")
             cells.append(f'<li class="{cls}"><span>{m}</span><b>{lab}</b></li>')
-        return f'''<section class="year"><div class="wrap"><h2>Ett tak, ett år, tre besøk.</h2>
-<p class="sub">Kontroll i vinter gir planen. Rengjøring vår og høst holder sluk og renner åpne.</p>
+        return f'''<section class="year"><div class="wrap"><h2>Når vi kommer i løpet av året</h2>
+<p class="sub">Kontrollen i januar til mars gir grunnlaget for vedlikeholdsplanen. Rengjøringen i april og oktober holder sluk og renner åpne.</p>
 <ol class="months">{"".join(cells)}</ol></div></section>'''
     return ""
 
@@ -83,10 +83,10 @@ def page(key, c):
     svc = ""
     if c["services"]:
         rows = "".join(f"<li><span>{E(h)}</span><em>{E(t)}</em></li>" for h, t in c["services"])
-        svc = f'<section class="svc"><div class="wrap"><h2>Det vi gjør innendørs</h2><ul class="rows">{rows}</ul></div></section>'
+        svc = f'<section class="svc"><div class="wrap"><h2>Tjenester</h2><ul class="rows">{rows}</ul></div></section>'
     price = ""
     if key == "mbt":
-        price = '''<section class="price"><div class="wrap"><h2>To pakker, fast pris.</h2><div class="pp">
+        price = '''<section class="price"><div class="wrap"><h2>Pakker og pris</h2><div class="pp">
 <div><h3>Takkontroll med rapport</h3><p class="amt">Fast pris per bygg</p><p>Prisen står i tilbudet dere får etter bestilling. Reparasjoner prises separat.</p></div>
 <div><h3>Rengjøring, to besøk i året</h3><p class="amt">Fast pris per år</p><p>Vår og høst. Også som enkeltbesøk, til fast pris per besøk.</p></div></div>
 <p class="sub">Priser for privatkunder oppgis med mva.</p></div></section>'''
@@ -122,7 +122,7 @@ def page(key, c):
 <section class="facts"><div class="wrap"><ul>{facts}</ul></div></section>
 <section class="split"><div class="wrap two">{split}</div></section>
 {after_split}{svc}{price}
-<section class="steps"><div class="wrap"><h2>Slik går det for seg</h2><ol>{steps}</ol></div></section>
+<section class="steps"><div class="wrap"><h2>Fra forespørsel til ferdig jobb</h2><ol>{steps}</ol></div></section>
 <section id="skjema" class="form"><div class="wrap two">
 <div><h2>{E(c["cta"])}</h2><p>Vi ringer innen én arbeidsdag. Vi jobber i {E(c["region"])}.</p></div>
 <form novalidate>
@@ -258,14 +258,14 @@ const f=document.querySelector('form');f.addEventListener('submit',e=>{e.prevent
 
 # ---------- banners ----------
 BANNERS = {
- "emberland": [("a", "Innvendig maling i vinter.", "Ledige folk januar til mars", "ph-e1.webp"),
-               ("b", "Leietaker ut. Lokalet klart.", "Maling, tapet og gulv for næring", "ph-e8.webp"),
-               ("c", "Nye vegger før våren.", "Maling, tapet og gulv for private", "ph-e7.webp")],
- "alfa":      [("a", "Ny oppgang før våren.", "Gratis befaring for styret", "ph-s3.webp"),
-               ("b", "Fasaden 2027 bestilles nå.", "Oppstart rundt påske", "ph-o1.webp")],
- "mbt":       [("a", "Vet dere hvordan taket har det?", "Takkontroll med rapport, fast pris", "mbt-snotak.webp"),
-               ("b", "To besøk i året. Ferdig.", "Tak, sluk og renner, vår og høst", "mbt-membran.webp"),
-               ("c", "Rens taket før snøen går.", "Fast pris per besøk", "ph-g2.webp")],
+ "emberland": [("a", "Innvendig maling i januar", "Ledig kapasitet på Haugalandet", "ph-e1.webp"),
+               ("b", "Lokalet klart før ny leietaker", "Maling, tapet og gulv for næringslokaler", "ph-e8.webp"),
+               ("c", "Maling, tapet og gulv før våren", "For bolig og hytte", "ph-e7.webp")],
+ "alfa":      [("a", "Maling av trappeoppganger i vinter", "Gratis befaring for styret", "ph-s3.webp"),
+               ("b", "Fasademaling 2027: befaring nå", "Oppstart rundt påske", "ph-o1.webp")],
+ "mbt":       [("a", "Takkontroll med rapport, fast pris", "Drammen, Lier og Øvre Eiker", "mbt-snotak.webp"),
+               ("b", "Rengjøring av tak og renner, vår og høst", "Fast pris per besøk eller per år", "mbt-membran.webp"),
+               ("c", "Rens sluk og renner før snøsmeltingen", "Fast pris per besøk", "ph-g2.webp")],
 }
 SIZES = {"1x1": (1080, 1080), "4x5": (1080, 1350), "9x16": (1080, 1920)}
 
@@ -307,7 +307,7 @@ def showcase():
 <link rel="stylesheet" href="{FONTS}">
 <style>*{{box-sizing:border-box;margin:0;padding:0}}body{{font-family:'Instrument Sans',sans-serif;background:#F1F0EC;color:#16181B;line-height:1.55;font-size:17px}}
 .wrap{{max-width:1240px;margin:0 auto;padding:0 28px}}
-.top{{padding:88px 0 56px}}.top h1{{font-size:clamp(40px,5.6vw,84px);line-height:1;letter-spacing:-.035em;font-weight:700;max-width:14ch}}.top p{{max-width:58ch;margin-top:24px;font-size:19px;opacity:.8}}.top a{{color:inherit}}
+.top{{padding:88px 0 56px}}.top h1{{font-size:clamp(40px,5.6vw,84px);line-height:1;letter-spacing:-.035em;font-weight:700;max-width:20ch}}.top p{{max-width:58ch;margin-top:24px;font-size:19px;opacity:.8}}.top a{{color:inherit}}
 .co{{padding:64px 0;border-top:2px solid #16181B}}.head{{display:grid;grid-template-columns:1fr auto;align-items:end;gap:10px 24px;margin-bottom:28px}}
 .head h2{{font-family:var(--f);font-weight:800;font-size:clamp(36px,4.6vw,64px);letter-spacing:-.03em;line-height:1}}.head p{{grid-row:2;opacity:.7}}.go{{grid-row:1/3;grid-column:2;display:flex;gap:18px;align-items:center}}
 .btn{{background:var(--a);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:4px}}.lnk{{color:inherit;font-weight:600}}
@@ -316,8 +316,8 @@ def showcase():
 .gg{{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}}.g{{background:#fff;padding:18px 20px;font-family:Arial,sans-serif;display:flex;flex-direction:column;gap:4px}}.g small{{color:#202124}}.g b{{color:#1a0dab;font-weight:400;font-size:19px}}.g span{{color:#4d5156;font-size:14px}}
 .end{{padding:48px 0 80px;opacity:.7;font-size:15px}}
 @media(max-width:800px){{.ban,.gg{{grid-template-columns:1fr 1fr}}.head{{grid-template-columns:1fr}}.go{{grid-row:auto;grid-column:auto}}}}</style></head><body>
-<header class="top"><div class="wrap"><h1>Tre selskaper, to kampanjer, én vinter.</h1>
-<p>Førsteutkast for Servicealliansen, laget fra markedsplanene 24. november. Hvert selskap har sin egen side og egne annonser, bygget på samme oppsett, så mars-kampanjen er klar når januar er ferdig. Mester Blikk og Tak vises med egne bilder og logo fra nettsiden deres. For Emberland og Alfa fant vi verken nettside eller bilder, så der står lånte eksempelbilder og et enkelt navnetrekk til vi får deres egne. Ingenting er publisert.</p>
+<header class="top"><div class="wrap"><h1>Kampanjeforslag for Emberland, Alfa Malermester og Mester Blikk og Tak</h1>
+<p>Førsteutkast til januar- og mars-kampanjene, laget ut fra markedsplanene datert 24. november. Under finner dere landingsside, bannere og søkeannonser for hvert selskap. Sidene bygger på samme oppsett, så mars-kampanjen kan settes opp raskt når januar er ferdig. Mester Blikk og Tak vises med egne bilder og logo fra nettsiden deres. For Emberland og Alfa fant vi verken nettside eller bilder, så der står lånte eksempelbilder og et enkelt navnetrekk til vi får deres egne. Ingenting er publisert.</p>
 <p><a href="../">Det første eksempelet: eiendomsdrift i Bergen</a></p></div></header>
 {"".join(blocks)}
 <p class="end wrap">Maler- og Entreprenøravdelingen i Servicealliansen legges til når planen er klar.</p>
