@@ -5,7 +5,7 @@ Output: public/demo/servicealliansen-nvuhbu/rot/
 Photos: Unsplash stand-ins (Unsplash licence), in rot/img/ph-*.webp, until the companies send their own.
 Banners: HTML rendered to PNG with Playwright, then WebP (see render step in main()).
 """
-import html, json, pathlib
+import html, json, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "public/demo/servicealliansen-nvuhbu/rot"
@@ -308,7 +308,7 @@ const fl=document.getElementById('fl');
 if(fl){const secs=[...document.querySelectorAll('main section')];
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)fl.textContent=secs.indexOf(e.target)+1;}),{rootMargin:'-45% 0px -50% 0px'});
  secs.forEach(s=>io.observe(s));}
-const f=document.querySelector('form');f.addEventListener('submit',e=>{e.preventDefault();f.querySelector('.ok').hidden=false;});
+const f=document.querySelector('form');if(f&&!document.getElementById('rot-form'))f.addEventListener('submit',e=>{e.preventDefault();f.querySelector('.ok').hidden=false;});
 """
 
 # ---------- banners ----------
@@ -380,6 +380,108 @@ def showcase():
 <p class="end wrap">Maler- og Entreprenøravdelingen i Servicealliansen legges til når planen er klar.</p>
 </body></html>'''
 
+
+# ---- production pages (python3 scripts/demo/servicealliansen-rot.py --prod) -------------------
+# Same page as the demo, but the form is the real one: step by step, posting to /api/rot-lead
+# (netlify/functions/rot-lead). Written to public/kampanje/<key>/, outside the demo folder, because
+# the demo guard forbids network code there. Images and CSS are read from the demo folder.
+def _kundetyper():
+    # Read from g/_rot/core.mjs so the page and the server offer the same choices.
+    out = subprocess.run(["node", "-e", "import('" + (ROOT / "g/_rot/core.mjs").as_uri() + "').then(m=>console.log(JSON.stringify(m.KUNDETYPER)))"], capture_output=True, text=True, check=True)
+    return json.loads(out.stdout)
+
+PROD_OUT = ROOT / "public/kampanje"
+ASSETS = "/demo/servicealliansen-nvuhbu/rot/"
+
+def core_js():
+    src = (ROOT / "g/_rot/core.mjs").read_text(encoding="utf-8")
+    src = re.sub(r"^export (const|function) ", r"\1 ", src, flags=re.M)
+    names = re.findall(r"^(?:const|function) (\w+)", src, flags=re.M)
+    return "var ROTCORE=(function(){" + src + "\nreturn {" + ",".join(names) + "};})();"
+
+def prod_form(key, c):
+    from html import escape as H
+    types = "".join(f'<label class="rf-opt"><input type="radio" name="kundetype" value="{v}" required> {H(t)}</label>' for v, t in _kundetyper()[key])
+    antall = '<label>Antall oppganger eller bygg (valgfritt)<input type="text" name="antall" placeholder="For eksempel fire oppganger"></label>' if key == "alfa" else ""
+    def err(n): return f'<p class="rf-e" data-err="{n}" hidden></p>'
+    return f'''<form id="rot-form" action="/api/rot-lead" method="post" novalidate>
+<input type="hidden" name="selskap" value="{key}"><input type="hidden" name="kampanje" value="jan27">
+<div class="rf-hp" aria-hidden="true"><label>Nettside<input type="text" name="nettside" tabindex="-1" autocomplete="off"></label></div>
+<fieldset class="rf-step full" data-step="type"><legend>Hva slags bygg gjelder det?</legend><div class="rf-opts">{types}</div>{err("kundetype")}</fieldset>
+<fieldset class="rf-step full" data-step="job"><legend>Hva gjelder det?</legend><label>Kort beskrivelse<textarea name="beskrivelse" rows="3" required></textarea></label>{antall}{err("beskrivelse")}</fieldset>
+<fieldset class="rf-step full" data-step="where"><legend>Hvor er bygget?</legend><label>Adresse eller sted<input type="text" name="adresse" autocomplete="street-address" required></label>{err("adresse")}<label>Firma eller borettslag (valgfritt)<input type="text" name="firma" autocomplete="organization"></label></fieldset>
+<fieldset class="rf-step full" data-step="who"><legend>Hvem kan vi ringe?</legend><label>Navn<input type="text" name="navn" autocomplete="name" required></label>{err("navn")}<label>Telefon<input type="tel" name="telefon" autocomplete="tel" required></label>{err("telefon")}<label>E-post<input type="email" name="epost" autocomplete="email" required></label>{err("epost")}</fieldset>
+<button class="btn full rf-send" type="submit">Send forespørsel</button>
+<p class="rf-status full" role="status" aria-live="polite" hidden></p>
+<p class="rf-err full" role="alert" hidden>Forespørselen ble ikke sendt. Svarene dine står fortsatt her, prøv igjen, eller ring oss.</p>
+<p class="rf-pv full">Vi bruker opplysningene bare til å svare på forespørselen. <a href="personvern/">Personvern</a></p>
+</form>'''
+
+PROD_CSS = """<style>
+#rot-form [hidden]{display:none!important}
+#rot-form fieldset{border:0;padding:0;margin:0;display:grid;gap:14px}
+#rot-form legend{font-size:22px;font-weight:700;margin-bottom:6px;color:#fff}
+.rf-opts{display:grid;gap:10px}.rf-opt{display:flex!important;flex-direction:row!important;text-align:left;gap:12px;align-items:center;background:rgba(255,255,255,.08);padding:14px 16px;border-radius:3px;cursor:pointer;font-weight:600}
+.rf-opt:has(input:checked){background:var(--a)}
+.rf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rf-e{color:#FFB4A8;font-weight:600;font-size:15px;margin-top:-6px}
+.rf-err{background:#FFE3DE;color:#5A1208;padding:14px 16px;border-radius:3px;font-weight:600}
+.rf-status{font-weight:600;font-size:18px}
+.rf-pv{font-size:13px;opacity:.7}.rf-pv a{color:inherit}
+.rf-prog{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;align-items:center}
+.rf-back{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+.rf-count{justify-self:end;font-size:14px;opacity:.75}.rf-back[hidden]+.rf-count{grid-column:1/-1}
+.rf-bar{grid-column:1/-1;height:4px;background:rgba(255,255,255,.15)}.rf-bar i{display:block;height:100%;width:25%;background:var(--a);transition:width .25s}
+#rot-form.is-steps{grid-template-columns:1fr}
+@media(prefers-reduced-motion:reduce){.rf-bar i{transition:none}}
+</style>"""
+
+def personvern(key, c):
+    from html import escape as H
+    n = H(c["name"])
+    return f"""<!doctype html><html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Personvern, {H(c["short"])}</title>
+<style>body{{font-family:system-ui,sans-serif;max-width:40em;margin:0 auto;padding:48px 20px;line-height:1.6;color:#16181B;background:#F6F4EF}}h1{{font-size:32px;line-height:1.1}}h2{{font-size:19px;margin-top:2em}}a{{color:inherit}}</style></head><body>
+<p><a href="../">Tilbake til siden</a></p>
+<h1>Personvern</h1>
+<p>Gjelder skjemaet på denne kampanjesiden. Sist oppdatert {PV_DATE}.</p>
+<h2>Hvem som er ansvarlig</h2>
+<p>{n}, org.nr. {H(c["orgnr"])}, er behandlingsansvarlig for opplysningene du sender inn. Elevate Marketing (EngeCo AS, org.nr. 924 490 926) drifter siden og annonsene på vegne av {n} og behandler opplysningene etter avtale med dem.</p>
+<h2>Hva vi samler inn</h2>
+<p>Det du skriver i skjemaet: navn, telefon, e-post, adresse eller sted, firma eller borettslag og hva forespørselen gjelder. I tillegg hvilken annonse eller lenke du kom fra (for eksempel utm-merking eller annonse-ID), slik at vi ser hvilke annonser som gir henvendelser.</p>
+<h2>Hvorfor</h2>
+<p>For å kontakte deg om forespørselen, gjøre befaring og gi tilbud. Grunnlaget er at du ber om det (personvernforordningen artikkel 6 nr. 1 bokstav b). Opplysningene brukes ikke til nyhetsbrev eller annen markedsføring uten at du sier ja til det.</p>
+<h2>Hvem som får se opplysningene</h2>
+<p>{n} og Elevate Marketing. Disse tjenestene brukes til å ta imot og lagre forespørselen: Netlify (drift av siden og lagring), Resend (e-post), Zapier og Google (oversikt over forespørsler). Noen av dem kan behandle data utenfor EØS. Det skjer da med EUs standardavtaler eller tilsvarende grunnlag.</p>
+<h2>Hvor lenge</h2>
+<p>Forespørselen slettes hos Elevate Marketing etter 12 måneder. Blir det et oppdrag, oppbevarer {n} opplysningene så lenge regnskaps- og avtaleforhold krever det.</p>
+<h2>Informasjonskapsler</h2>
+<p>Siden bruker informasjonskapsler fra Google og Meta for å måle annonsene bare hvis du sier ja til det. Uten samtykke brukes bare det som trengs for at siden og skjemaet skal virke.</p>
+<h2>Dine rettigheter</h2>
+<p>Du kan be om innsyn, retting eller sletting, og protestere mot behandlingen. Skriv til {H(c["contact_email"]) if c.get("contact_email") else "post@elevatemarketing.no"}. Du kan også klage til Datatilsynet (datatilsynet.no).</p>
+</body></html>"""
+
+PV_DATE = "4. desember 2026"
+
+def prod_page(key, c):
+    html = page(key, c)
+    html = re.sub(r"<form novalidate>.*?</form>", lambda m: prod_form(key, c), html, flags=re.S)
+    html = html.replace('href="../rot.css"', f'href="{ASSETS}rot.css"').replace('../img/', f'{ASSETS}img/')
+    html = html.replace("</head>", PROD_CSS + "</head>", 1)
+    form_js = (ROOT / "g/_rot/form.js").read_text(encoding="utf-8")
+    cfg = json.dumps({"company": key, "campaign": "jan27"})
+    html = html.replace('<script src="../rot.js"></script>',
+        f'<script src="{ASSETS}rot.js"></script>\n<script>{core_js()}\nvar ROTCFG={cfg};\n{form_js}</script>')
+    return html
+
+def main_prod():
+    for key, c in C.items():
+        d = PROD_OUT / key; d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(prod_page(key, c), encoding="utf-8")
+        (d / "personvern").mkdir(exist_ok=True)
+        (d / "personvern" / "index.html").write_text(personvern(key, c), encoding="utf-8")
+    print("prod pages:", ", ".join(C))
+
 def main():
     for key, c in C.items():
         d = OUT / key; d.mkdir(parents=True, exist_ok=True)
@@ -399,4 +501,4 @@ def main():
     print(len(jobs), "banner jobs")
 
 if __name__ == "__main__":
-    main()
+    main_prod() if "--prod" in sys.argv else main()

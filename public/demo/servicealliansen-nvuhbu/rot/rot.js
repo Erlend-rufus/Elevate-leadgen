@@ -12,4 +12,4 @@ const fl=document.getElementById('fl');
 if(fl){const secs=[...document.querySelectorAll('main section')];
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)fl.textContent=secs.indexOf(e.target)+1;}),{rootMargin:'-45% 0px -50% 0px'});
  secs.forEach(s=>io.observe(s));}
-const f=document.querySelector('form');f.addEventListener('submit',e=>{e.preventDefault();f.querySelector('.ok').hidden=false;});
+const f=document.querySelector('form');if(f&&!document.getElementById('rot-form'))f.addEventListener('submit',e=>{e.preventDefault();f.querySelector('.ok').hidden=false;});

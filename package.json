@@ -11,7 +11,8 @@
     "test:g-it": "node --test \"g/uk-it-larger-firms/test/*.test.mjs\"",
     "test:g-growth": "node scripts/build-g-growth.mjs && node --test \"g/uk-it-growth/test/*.test.mjs\" \"g/uk-private-hospitals/test/*.test.mjs\" \"g/uk-law-firms/test/*.test.mjs\" \"g/uk-law-google-ads/test/*.test.mjs\" \"g/uk-google-ads/test/*.test.mjs\" \"g/it-ict-growth/test/*.test.mjs\" \"g/uk-ai-visibility/test/*.test.mjs\" \"g/uk-geo/test/*.test.mjs\"",
     "preview": "vite preview",
-    "check:demo": "node scripts/check-demo.mjs"
+    "check:demo": "node scripts/check-demo.mjs",
+    "test:rot-lead": "node --test netlify/functions/rot-lead/rot-lead.test.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
