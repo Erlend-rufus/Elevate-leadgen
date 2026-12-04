@@ -26,6 +26,13 @@ Demoen (`public/demo/servicealliansen-nvuhbu/rot/`) sender ingenting. Demovakten
 
 Inntil et selskap har `live: true` og en adresse i `to` i `companies.mjs`, går alle leads til erlend@elevatemarketing.no.
 
+## Oppsett som finnes (4. desember 2026)
+
+- Google Sheet «ROT-leads Servicealliansen (Elevate)», id `1TjMfywT3w8WEFszbWT6z2gN5P4jpFQOcX5Bomt1BVeQ`, eid av erlend@elevatemarketing.no.
+- Zapier-workflow «ROT-leads til Google Sheet» (privat, på): https://zapier.com/workflow/01a240f9-4835-719b-93b7-fbe9062fe4f4. Catch Hook → Create Spreadsheet Row.
+- `ROT_LEAD_HOOK` satt i Netlify (production, Functions).
+- Mangler: `RESEND_API_KEY` finnes ikke i Netlify. Uten den sendes verken e-post til selskapet eller varsler. Leadet lagres og havner i arket, men ingen får beskjed.
+
 ## Før lansering
 
 - [ ] Netlify-miljøvariabler (scope Functions): `RESEND_API_KEY` (finnes for varsler), `ROT_LEAD_EMAIL_FROM` (avsender på domene verifisert i Resend; ellers brukes `ALERT_EMAIL_FROM`), `ROT_LEAD_HOOK` (Zapier Catch Hook).
