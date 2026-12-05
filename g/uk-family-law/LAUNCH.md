@@ -1,15 +1,13 @@
 # /g/uk-family-law: launch (5 Dec 2026)
 
 Family and private client variant of /g/uk-law-firms. Same form, routing, Calendly event and ClickUp list
-(LAW - UK - Commission), own campaign key `uk-family-law` and tag `growth-law-family`. WORTH is £5,000.
-Family and Wills and probate are ticked in the form on first view. Ships with `live: false`.
+(LAW - UK - Commission), own campaign key `uk-family-law` (sent to Zap 1 as uk-law-firms). WORTH is £5,000.
+Family and Wills and probate are ticked in the form on first view. 
 
-Before setting `live: true`:
-1. Publish Zap 1 with the `uk-family-law` entries (CAMPAIGNS and the LAW list block). Until then the Zap
-   rejects the campaign.
-2. Create the ClickUp tag `growth-law-family` in the LAW space.
-3. One test submission: task lands in LAW with the tag, QualifiedForm fires on /book.
-4. Erlend approves the page.
+Live from 5 Dec 2026. Zap 1 has no entry of its own: netlify/functions/lead/payload.mjs (ZAP_CAMPAIGN) sends these
+leads as `uk-law-firms`, so they land in LAW with tag growth-law, the same reminders and the same Slack post. The
+task description shows page uk-family-law. Give Zap 1 its own entry (and tag growth-law-family) only if the two
+pages must be split by tag.
 
 Everything below is the uk-law-firms launch record, kept for reference.
 

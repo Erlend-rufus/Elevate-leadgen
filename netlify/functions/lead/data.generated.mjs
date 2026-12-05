@@ -651,7 +651,7 @@ export const funnels = {
    "campaign": "uk-family-law",
    "path": "/g/uk-family-law",
    "origin": "https://getelevateleads.com",
-   "live": false,
+   "live": true,
    "variables": {
     "THRESHOLD": "£2m",
     "OFFER": "30 minute instruction review",
