@@ -222,6 +222,17 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
+# /g/uk-family-law: family and private client law (5 Dec 2026). Same as /g/uk-it-growth, paid traffic only.
+[[headers]]
+  for = "/g/uk-family-law"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/g/uk-family-law/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
 # /g/uk-law-firms: same as /g/uk-it-growth, paid traffic only.
 [[headers]]
   for = "/g/uk-law-firms"
@@ -839,6 +850,48 @@
 [[redirects]]
   from = "/g/uk-geo/terms"
   to = "/g/uk-geo/terms/index.html"
+  status = 200
+
+
+# /g/uk-family-law (5 Dec 2026): the same eight pages as /g/uk-it-growth, built by scripts/build-g-growth.mjs.
+[[redirects]]
+  from = "/g/uk-family-law"
+  to = "/g/uk-family-law/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/g/uk-family-law/book"
+  to = "/g/uk-family-law/book/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/g/uk-family-law/takk"
+  to = "/g/uk-family-law/takk/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/g/uk-family-law/review"
+  to = "/g/uk-family-law/review/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/g/uk-family-law/not-now"
+  to = "/g/uk-family-law/not-now/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/g/uk-family-law/not-a-fit"
+  to = "/g/uk-family-law/not-a-fit/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/g/uk-family-law/privacy"
+  to = "/g/uk-family-law/privacy/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/g/uk-family-law/terms"
+  to = "/g/uk-family-law/terms/index.html"
   status = 200
 
 # /g/it-ict-growth: the same eight pages as /g/uk-it-growth, built by scripts/build-g-growth.mjs.

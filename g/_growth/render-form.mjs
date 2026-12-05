@@ -62,7 +62,7 @@ function renderBlock(OPTIONS, step, values, errors, otherLabel) {
     const multi = step.kind === 'multi';
     const name = step.field;
     const err = errors[name] || '';
-    const cur = values[name] || '';
+    const cur = values[name] || (step.preselect ? step.preselect.join(', ') : ''); // preselect: options ticked on first view (uk-family-law)
     // A step asked only after a certain earlier answer ("when"): without the script every question is on the page,
     // so it says when to answer it. The step script skips the question instead, and the style hides this line.
     const whenNote = step.whenNote ? `<p class="lf-help lf-when">${esc(step.whenNote)}</p>` : '';
