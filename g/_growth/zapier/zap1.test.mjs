@@ -10,7 +10,7 @@ const LIST = '901522580321'; // IT - UK - Commision
 const HEALTH_LIST = '1201270000003578'; // HEALTH - UK - Commission
 const LAW_LIST = '1201270000003579'; // LAW - UK - Commission
 const LISTS = new Set([LIST, HEALTH_LIST, LAW_LIST, '1201270000005380', '1201270000007500']); // last: GOOGLE ADS - UK - Fastpris
-const KNOWN_TAGS = new Set(['growth-2m', 'growth-health', 'growth-law', 'sjekk-størrelse', 'ta-opp-om-3-mnd', 'booket-uten-skjema', 'test', 'old-import', 'vurder-nettside', 'ingen-kommisjon-lovet', 'ai-visibility', 'geo-alone', 'retainer', 'growth-law-family']); // ingen-kommisjon-lovet made in the space 6 Nov 2026
+const KNOWN_TAGS = new Set(['growth-2m', 'growth-health', 'growth-law', 'sjekk-størrelse', 'ta-opp-om-3-mnd', 'booket-uten-skjema', 'test', 'old-import', 'vurder-nettside', 'ingen-kommisjon-lovet', 'ai-visibility', 'geo-alone', 'retainer']); // ingen-kommisjon-lovet made in the space 6 Nov 2026
 const SONDRE = 106690144;
 const KNOWN_STATUS = new Set(['ny lead', 'møte booket', 'klar for deal', 'ukvalifisert - archive', 'kontaktet', 'møte booket - noshow']);
 
@@ -606,18 +606,6 @@ const press = (o = {}) => withLead({ ...naf, event: 'website_interest', interest
   ok(t.description.includes('**💼 RETAINER**\nSELG: KUN GEO. Fast månedspris fra £1 000, uten ChatGPT-annonser'), 'geo: the retainer block names the price and that there are no ads');
   eq(w.slack[0].split('\n')[1], '💼 *RETAINER* · SELG: KUN GEO · fra £1 000/mnd, uten ChatGPT-annonser, ingen kommisjon', 'geo: line 2 of the post');
   console.log('18b ok');
-}
-// ---------------------------------------------------------------- 18c. uk-family-law (5 Dec 2026): the LAW list, own tag
-{
-  const fam = { campaign: 'uk-family-law', page_slug: 'uk-family-law', company_name: 'TEST Riverside Family Law', specialism: '', practice_areas: 'Family, Wills and probate', sra_number: '',
-    turnover_band: '£2m to under £5m', employees_or_fee_earners: '15 to 29', marketing_spend: '£2,000 to under £5,000', first_year_value: '£5,000 to under £15,000', target_next_year: '£4m' };
-  const w = makeWorld();
-  await run(w, withLead({ ...fam, lead_id: 'l_fam_0001', email: 'fam@example.invalid' }));
-  const t = w.tasks[0];
-  eq(t.list, LAW_LIST, 'family: in the LAW list');
-  eq(t.tags, ['growth-law-family', 'test'], 'family: own tag, never growth-law');
-  ok(t.description.includes('Family, Wills and probate'), 'family: practice areas in description');
-  console.log('18c ok');
 }
 // ---------------------------------------------------------------- 19. uk-ai-visibility (6 Nov 2026): a retainer campaign, every lead marked RETAINER
 {

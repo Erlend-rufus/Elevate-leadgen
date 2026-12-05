@@ -166,7 +166,7 @@ test('law endpoint: a fit with no register check books and Zapier gets the pract
   assert.equal(body.route, 'fit');
   assert.equal(body.next, '/g/uk-family-law/book/?lead_id=l_law0001');
   const z = r.of('zapier')[0].body;
-  assert.equal(z.campaign, 'uk-family-law');
+  assert.equal(z.campaign, 'uk-law-firms'); // Zap 1 handles family under the law entry (payload.mjs ZAP_CAMPAIGN)
   assert.equal(z.practice_areas, 'Family, Employment');
   assert.equal(z.sra_number, '654321');
   assert.equal(z.specialties, '', 'the health keys are sent empty');
