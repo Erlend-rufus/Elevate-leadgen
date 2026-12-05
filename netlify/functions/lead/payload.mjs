@@ -35,7 +35,7 @@ const s = (v) => (v === null || v === undefined ? '' : String(v));
 /* Campaigns that Zap 1 handles under another campaign's entry (5 Dec 2026). /g/uk-family-law is the same commission
    offer as /g/uk-law-firms, so Zap 1 puts it in the LAW list with the same tag and reminders; page_slug (uk-family-law)
    still tells the two pages apart in the task description. Remove the line when Zap 1 gets its own entry. */
-export const ZAP_CAMPAIGN = { 'uk-family-law': 'uk-law-firms' };
+export const ZAP_CAMPAIGN = { 'uk-family-law': 'uk-law-firms', 'uk-business-law': 'uk-law-firms' };
 
 export function buildPayload({ leadId, campaign, route, reasons, submittedAt, values, ch, tracking }) {
   const v = values || {};
