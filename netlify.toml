@@ -233,6 +233,17 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
+# /g/uk-business-law: commercial law (5 Dec 2026). Same as /g/uk-it-growth, paid traffic only.
+[[headers]]
+  for = "/g/uk-business-law"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/g/uk-business-law/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
 # /g/uk-law-firms: same as /g/uk-it-growth, paid traffic only.
 [[headers]]
   for = "/g/uk-law-firms"
@@ -892,6 +903,47 @@
 [[redirects]]
   from = "/g/uk-family-law/terms"
   to = "/g/uk-family-law/terms/index.html"
+  status = 200
+
+# /g/uk-business-law (5 Dec 2026): the same eight pages as /g/uk-it-growth, built by scripts/build-g-growth.mjs.
+[[redirects]]
+  from = "/g/uk-business-law"
+  to = "/g/uk-business-law/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/g/uk-business-law/book"
+  to = "/g/uk-business-law/book/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/g/uk-business-law/takk"
+  to = "/g/uk-business-law/takk/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/g/uk-business-law/review"
+  to = "/g/uk-business-law/review/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/g/uk-business-law/not-now"
+  to = "/g/uk-business-law/not-now/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/g/uk-business-law/not-a-fit"
+  to = "/g/uk-business-law/not-a-fit/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/g/uk-business-law/privacy"
+  to = "/g/uk-business-law/privacy/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/g/uk-business-law/terms"
+  to = "/g/uk-business-law/terms/index.html"
   status = 200
 
 # /g/it-ict-growth: the same eight pages as /g/uk-it-growth, built by scripts/build-g-growth.mjs.
