@@ -31,6 +31,9 @@ import { renderForm as aiRenderForm } from '../../../g/uk-ai-visibility/render-f
 import * as geoCore from '../../../g/uk-geo/core.mjs';
 import * as geoRoute from '../../../g/uk-geo/route.mjs';
 import { renderForm as geoRenderForm } from '../../../g/uk-geo/render-form.mjs';
+import * as famCore from '../../../g/uk-family-law/core.mjs';
+import * as famRoute from '../../../g/uk-family-law/route.mjs';
+import { renderForm as famRenderForm } from '../../../g/uk-family-law/render-form.mjs';
 import { funnels } from './data.generated.mjs';
 
 const CODE = {
@@ -42,6 +45,7 @@ const CODE = {
   'it-ict-growth': { core: itaCore, route: itaRoute, renderForm: itaRenderForm },
   'uk-ai-visibility': { core: aiCore, route: aiRoute, renderForm: aiRenderForm },
   'uk-geo': { core: geoCore, route: geoRoute, renderForm: geoRenderForm },
+  'uk-family-law': { core: famCore, route: famRoute, renderForm: famRenderForm },
 };
 
 export const campaigns = {};
