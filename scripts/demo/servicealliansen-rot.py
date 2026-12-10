@@ -15,15 +15,15 @@ FONTS = "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@
 C = {
  "emberland": dict(
    name="Malermesterfirma Emberland AS", short="Emberland", orgnr="922 661 367", area="Haugalandet",
-   region="Haugesund, Karmøy, Tysvær, Sveio og Vindafjord", contact="Telefon og e-post fylles inn av Emberland",
+   region="Haugesund, Karmøy, Tysvær, Sveio og Vindafjord", contact="52 71 32 91, post@mmfe.no",
    font="'Bricolage Grotesque'", ink="#1C1A17", paper="#F3F0EA", accent="#2F4B3A",
    hero_img="emb-mural.webp",
    jan=("Innvendig maling på Haugalandet i januar til mars", "Fasadearbeidet starter ikke før april. Frem til da har vi malere, tapetserere og gulvleggere ledig til jobber innendørs."),
    mar=("Vi har fortsatt ledig kapasitet innendørs i mars", "Bestiller du nå, blir jobben gjort før vi går over til fasader i april."),
    cta="Be om befaring",
-   facts=["Malermester i Haugesund siden 1936", "Maling, tapet og gulv fra samme firma", "Oppstart i januar, februar eller mars"],
+   facts=["Malermester i Haugesund siden 1936", "Miljøfyrtårn-sertifisert", "Maling, tapet og gulv fra samme firma"],
    split=[("Næringslokaler", "Skal lokalet leies ut på nytt? Vi maler, tapetserer og legger gulv, og avtaler en ferdigdato som passer innflyttingen.", "emb-sparebank.webp", "Bestill for næringslokale"),
-          ("Bolig og hytte", "Maling, tapet eller nytt gulv i bolig eller hytte. Du får fast pris etter befaring, med mva.", "ph-e7.webp", "Bestill for bolig")],
+          ("Bolig og hytte", "Maling, tapet eller nytt gulv i bolig eller hytte. Du får pris etter befaring, inkludert mva.", "ph-e7.webp", "Bestill for bolig")],
    services=[("Maling", "Vegger, tak, lister og dører."), ("Tapet", "Nye tapeter og fototapet, med forarbeid."), ("Gulv", "Nye gulv og oppussing av gamle.")],
    steps=["Du sender en kort forespørsel", "Vi ringer innen én arbeidsdag", "Befaring og skriftlig tilbud", "Jobben gjøres i januar til mars"],
    signature="swatch"),
@@ -57,15 +57,17 @@ C = {
    signature="year"),
 }
 
+PILOT = ["emberland", "mbt"]  # Anders 10. desember: Alfa er ikke med i piloten
+
 EXTRA = {
  "emberland": dict(
    logo="emb-logo.png",
-   proof=[("1936", "grunnlagt i Haugesund"), ("6", "kåringer som Gasellebedrift"), ("16", "ansatte"), ("5", "rammeavtaler med kommuner og entreprenører")],
-   proof_note="Tall fra Emberlands egen nettside (2022).",
+   proof=[("1936", "et av landets eldste malermesterfirma"), ("Miljøfyrtårn", "sertifisert"), ("6", "kåringer som Gasellebedrift, 2009 til 2019"), ("In4mo", "avtalepartner for forsikringsskader")],
+   proof_note="Fra mmfe.no og Emberlands tidligere nettside.",
    case=dict(title="Kommunegården i Haugesund", text="Tre bygg fra 1920 med 54 leiligheter, kalt «De tusen hjem». Emberland blåste og malte fasadene på alle tre byggene for HAUBO, ferdig i 2022.", before="emb-kg-for.webp", after="emb-kg-etter.webp"),
-   quote=("Haubo har gode erfaringer med Malermester Emberland og kan anbefale dette firmaet på fremtidige jobber som skal utføres.", "Svein Åge Johnsen, Teknisk Haubo"),
-   sources=[("Emberlands nettside", "https://malermesterfirmaemberland.wordpress.com/"), ("Malerbloggen: Kommunegården", "https://malermesterfirmaemberland.wordpress.com/2022/09/14/kommunegarden-fra-kondemnert-til-ferdigstilling/"), ("Stillingsannonse på Finn", "https://www.finn.no/448341161"), ("Facebook", "https://www.facebook.com/emberland.as"), ("Instagram", "https://instagram.com/malermesterfirmaemberland")],
-   credit="Bilder, logo, tall og sitat er hentet fra Emberlands nettside og Finn-annonse. Bildet av rommet i «Bolig og hytte» er et eksempelbilde fra Unsplash."),
+   quote=[("Haubo har gode erfaringer med Malermester Emberland og kan anbefale dette firmaet på fremtidige jobber som skal utføres.", "Svein Åge Johnsen, Teknisk Haubo"), ("Gode erfaringer over flere år.", "Dag Einar Solberg, senterleder, Oasen Storsenter")],
+   sources=[("mmfe.no", "https://www.mmfe.no/"), ("Emberlands tidligere nettside", "https://malermesterfirmaemberland.wordpress.com/"), ("Malerbloggen: Kommunegården", "https://malermesterfirmaemberland.wordpress.com/2022/09/14/kommunegarden-fra-kondemnert-til-ferdigstilling/"), ("Stillingsannonse på Finn", "https://www.finn.no/448341161"), ("Facebook", "https://www.facebook.com/emberland.as"), ("Instagram", "https://instagram.com/malermesterfirmaemberland")],
+   credit="Bilder, logo, fakta og sitater er hentet fra mmfe.no, Emberlands tidligere nettside og Finn-annonse. Bildet av rommet i «Bolig og hytte» er et eksempelbilde fra Unsplash."),
  "alfa": dict(
    logo=None, proof=None, proof_note="", case=None, quote=None,
    sources=[("Enhetsregisteret og registeroppføringer (fant ingen nettside eller sosiale medier)", "https://w2.brreg.no/enhet/sok/detalj.jsp?orgnr=978685293")],
@@ -128,8 +130,8 @@ def page(key, c):
 <div class="ba"><figure><img src="../img/{k["before"]}" alt="Før"><figcaption>Før</figcaption></figure><figure><img src="../img/{k["after"]}" alt="Etter"><figcaption>Etter</figcaption></figure></div></div></section>'''
     quote = ""
     if x["quote"]:
-        q, who = x["quote"]
-        quote = f'<section class="quote"><div class="wrap"><blockquote>«{E(q)}»</blockquote><p>{E(who)}</p></div></section>'
+        qs = x["quote"] if isinstance(x["quote"], list) else [x["quote"]]
+        quote = '<section class="quote"><div class="wrap">' + "".join(f'<blockquote>«{E(q)}»</blockquote><p>{E(who)}</p>' for q, who in qs) + '</div></section>'
     srcs = "".join(f'<li><a href="{u}" rel="noopener">{E(t)}</a></li>' for t, u in x["sources"])
     sources = f'<section class="src"><div class="wrap"><h3>Kilder</h3><p>Dette utkastet bygger på det vi fant offentlig om selskapet:</p><ul>{srcs}</ul></div></section>'
     hero_sig = signature(key, c) if c["signature"] == "swatch" else ""
@@ -279,7 +281,7 @@ footer{padding:28px 0;font-size:14px;opacity:.75}footer .cred{margin-top:4px}
 
 .proof{padding:72px 0;background:var(--ink);color:var(--paper)}
 .proof ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-.proof b{display:block;font-size:clamp(36px,4.6vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1;color:#fff}
+.proof b{display:block;overflow-wrap:anywhere;font-size:clamp(30px,3.6vw,52px);font-weight:800;letter-spacing:-.04em;line-height:1;color:#fff}
 .proof span{display:block;margin-top:10px;font-size:16px;opacity:.8;max-width:20ch}
 .pn{font-size:13px;opacity:.6;margin-top:28px}
 .case{padding:96px 0}
@@ -288,7 +290,7 @@ footer{padding:28px 0;font-size:14px;opacity:.75}footer .cred{margin-top:4px}
 .ba figcaption{position:absolute;left:14px;top:14px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;padding:5px 12px;border-radius:3px}
 .quote{padding:88px 0;margin-bottom:72px;background:color-mix(in srgb,var(--a) 10%,var(--paper))}
 .quote blockquote{font-size:clamp(24px,3vw,38px);font-weight:600;line-height:1.25;letter-spacing:-.015em;max-width:30ch}
-.quote p{margin-top:20px;font-size:16px;opacity:.75}
+.quote p{margin-top:20px;font-size:16px;opacity:.75}.quote p+blockquote{margin-top:48px}
 .src{padding:48px 0;font-size:15px}.src h3{font-size:18px;margin-bottom:8px}.src ul{margin-top:8px;padding-left:18px}.src a{color:var(--ink)}
 @media(max-width:900px){.proof ul{grid-template-columns:1fr 1fr}.ba{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -343,11 +345,11 @@ GOOGLE = {
           ("Fasademaling 2027 | Planlegg fasaden nå | Oppstart rundt påske", "Få befaring og tilbud nå, så er dere sikret plass før fasadesesongen.")],
  "mbt": [("Takkontroll i Drammen | Fast pris på takkontroll | Rapport med bilder", "Takkontroll med bilder og prioritert tiltaksliste. Fast pris, Drammen og omegn.")],
 }
-DOMAIN = {"emberland": "emberland.no", "alfa": "alfamaler.no", "mbt": "mbt-as.no"}
+DOMAIN = {"emberland": "mmfe.no", "alfa": "alfamaler.no", "mbt": "mbt-as.no"}
 
 def showcase():
     blocks = []
-    for key, c in C.items():
+    for key, c in ((k, C[k]) for k in PILOT):
         ban = "".join(f'<a class="bn" href="img/{key}-{v}-4x5.webp"><img loading="lazy" src="img/{key}-{v}-4x5.webp" alt="{E(h)}" width="1080" height="1350"></a>' for v, h, s, i in BANNERS[key])
         fmts = " ".join(f'<a href="img/{key}-{v}-9x16.webp">story {v.upper()}</a>' for v, *_ in BANNERS[key])
         g = "".join(f'<div class="g"><small>Sponset, {DOMAIN[key]}</small><b>{E(h)}</b><span>{E(d)}</span></div>' for h, d in GOOGLE[key])
@@ -372,11 +374,11 @@ def showcase():
 .src{{padding-top:56px;font-size:15px}}.src h3{{font-size:20px;margin-bottom:10px}}.src ul{{padding-left:18px;line-height:1.7}}.src a{{color:inherit}}
 .end{{padding:48px 0 80px;opacity:.7;font-size:15px}}
 @media(max-width:800px){{.ban,.gg{{grid-template-columns:1fr 1fr}}.head{{grid-template-columns:1fr}}.go{{grid-row:auto;grid-column:auto}}}}</style></head><body>
-<header class="top"><div class="wrap"><h1>Kampanjeforslag for Emberland, Alfa Malermester og Mester Blikk og Tak</h1>
-<p>Førsteutkast til januar- og mars-kampanjene, laget ut fra markedsplanene datert 24. november. Under finner dere landingsside, bannere og søkeannonser for hvert selskap. Sidene bygger på samme oppsett, så mars-kampanjen kan settes opp raskt når januar er ferdig. Emberland og Mester Blikk og Tak vises med egne bilder, logo og fakta vi har funnet på nett. For Alfa fant vi ingenting, så der står lånte eksempelbilder og et enkelt navnetrekk til vi får deres egne. Kildene står nederst. Ingenting er publisert.</p>
+<header class="top"><div class="wrap"><h1>Pilotkampanje for Emberland og Mester Blikk og Tak</h1>
+<p>Førsteutkast til januar- og mars-kampanjene, laget ut fra markedsplanene datert 24. november. Under finner dere landingsside, bannere og søkeannonser for hvert selskap. Sidene bygger på samme oppsett, så mars-kampanjen kan settes opp raskt når januar er ferdig. Begge vises med egne bilder, logo og fakta vi har funnet på nett, og kildene står nederst. Ingenting er publisert.</p>
 <p><a href="../">Det første eksempelet: eiendomsdrift i Bergen</a></p></div></header>
 {"".join(blocks)}
-<section class="wrap src"><h3>Kilder</h3><ul>{"".join(f'<li><b>{E(C[k]["name"])}:</b> ' + ", ".join(f'<a href="{u}" rel="noopener">{E(t)}</a>' for t, u in EXTRA[k]["sources"]) + '</li>' for k in EXTRA)}</ul><p>Bilder merket som eksempelbilder er fra Unsplash.</p></section>
+<section class="wrap src"><h3>Kilder</h3><ul>{"".join(f'<li><b>{E(C[k]["name"])}:</b> ' + ", ".join(f'<a href="{u}" rel="noopener">{E(t)}</a>' for t, u in EXTRA[k]["sources"]) + '</li>' for k in PILOT)}</ul><p>Bilder merket som eksempelbilder er fra Unsplash.</p></section>
 <p class="end wrap">Maler- og Entreprenøravdelingen i Servicealliansen legges til når planen er klar.</p>
 </body></html>'''
 
@@ -475,12 +477,12 @@ def prod_page(key, c):
     return html
 
 def main_prod():
-    for key, c in C.items():
+    for key, c in ((k, C[k]) for k in PILOT):
         d = PROD_OUT / key; d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(prod_page(key, c), encoding="utf-8")
         (d / "personvern").mkdir(exist_ok=True)
         (d / "personvern" / "index.html").write_text(personvern(key, c), encoding="utf-8")
-    print("prod pages:", ", ".join(C))
+    print("prod pages:", ", ".join(PILOT))
 
 def main():
     for key, c in C.items():
