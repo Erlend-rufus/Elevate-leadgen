@@ -94,7 +94,7 @@ footer{padding:28px 0;font-size:14px;opacity:.75}footer .cred{margin-top:4px}
 
 .proof{padding:72px 0;background:var(--ink);color:var(--paper)}
 .proof ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-.proof b{display:block;font-size:clamp(36px,4.6vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1;color:#fff}
+.proof b{display:block;overflow-wrap:anywhere;font-size:clamp(30px,3.6vw,52px);font-weight:800;letter-spacing:-.04em;line-height:1;color:#fff}
 .proof span{display:block;margin-top:10px;font-size:16px;opacity:.8;max-width:20ch}
 .pn{font-size:13px;opacity:.6;margin-top:28px}
 .case{padding:96px 0}
@@ -103,7 +103,7 @@ footer{padding:28px 0;font-size:14px;opacity:.75}footer .cred{margin-top:4px}
 .ba figcaption{position:absolute;left:14px;top:14px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;padding:5px 12px;border-radius:3px}
 .quote{padding:88px 0;margin-bottom:72px;background:color-mix(in srgb,var(--a) 10%,var(--paper))}
 .quote blockquote{font-size:clamp(24px,3vw,38px);font-weight:600;line-height:1.25;letter-spacing:-.015em;max-width:30ch}
-.quote p{margin-top:20px;font-size:16px;opacity:.75}
+.quote p{margin-top:20px;font-size:16px;opacity:.75}.quote p+blockquote{margin-top:48px}
 .src{padding:48px 0;font-size:15px}.src h3{font-size:18px;margin-bottom:8px}.src ul{margin-top:8px;padding-left:18px}.src a{color:var(--ink)}
 @media(max-width:900px){.proof ul{grid-template-columns:1fr 1fr}.ba{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
