@@ -49,7 +49,7 @@ C = {
    jan=("Takkontroll med rapport, til fast pris.", "Vi går over tak, sluk, beslag og gjennomføringer, og dere får bilder og en prioritert tiltaksliste til vedlikeholdsplanen."),
    mar=("Rengjøring av tak, sluk og renner før snøsmeltingen", "Tette sluk og renner gir lekkasjer når snøen går. Fast pris per besøk, eller avtale med to besøk i året."),
    cta="Bestill takkontroll",
-   facts=["Prisen er avtalt før vi kommer", "Mesterbedrift i tak og blikk siden 2010", "Bilder og tiltaksliste dere kan bruke"],
+   facts=["Prisen er avtalt før vi kommer", "Taktekker og blikkenslager i samme firma", "Bilder og tiltaksliste dere kan bruke"],
    split=[("Takkontroll med rapport", "Befaring av tak, sluk, beslag og gjennomføringer. Bilder og prioritert tiltaksliste.", "mbt-membran.webp", "Bestill takkontroll"),
           ("Rengjøring vår og høst", "Tak, sluk og renner, med kort rapport etter hvert besøk. Enkeltbesøk eller fast avtale.", "mbt-beslag.webp", "Bestill rengjøring")],
    services=None,
@@ -74,7 +74,7 @@ EXTRA = {
    credit="Eksempelbilder fra Unsplash. Vi fant ingen nettside eller sosiale medier for Alfa, så bilder og logo byttes med deres egne."),
  "mbt": dict(
    logo="mbt-logo.png",
-   proof=[("2010", "i drift siden"), ("2", "fag: taktekker og blikkenslager"), ("Takstmann", "i eget firma"), ("Termokamera", "og røyktest ved lekkasjesøk")],
+   proof=[("2010", "i drift siden"), ("2", "fag: taktekker og blikkenslager"), ("Takstmann", "i eget firma"), ("Termo\u00adkamera", "og røyktest ved lekkasjesøk")],
    proof_note="Fra Mester Blikk og Taks nettside og Facebook-side.",
    case=None, quote=None,
    sources=[("mbt-as.no", "https://mbt-as.no/"), ("Facebook", "https://www.facebook.com/MesterBlikkOgTakAs")],
@@ -126,7 +126,7 @@ def page(key, c):
     case = ""
     if x["case"]:
         k = x["case"]
-        case = f'''<section class="case"><div class="wrap"><h2>{E(k["title"])}</h2><p class="sub">{E(k["text"])}</p>
+        case = f'''<section id="referanser" class="case"><div class="wrap"><h2>{E(k["title"])}</h2><p class="sub">{E(k["text"])}</p>
 <div class="ba"><figure><img src="../img/{k["before"]}" alt="Før"><figcaption>Før</figcaption></figure><figure><img src="../img/{k["after"]}" alt="Etter"><figcaption>Etter</figcaption></figure></div></div></section>'''
     quote = ""
     if x["quote"]:
@@ -163,7 +163,7 @@ def page(key, c):
 {proof}
 <section class="split"><div class="wrap two">{split}</div></section>
 {case}{quote}{after_split}{svc}{price}
-<section class="steps"><div class="wrap"><h2>Fra forespørsel til ferdig jobb</h2><ol>{steps}</ol></div></section>
+<section id="slik-jobber-vi" class="steps"><div class="wrap"><h2>Fra forespørsel til ferdig jobb</h2><ol>{steps}</ol></div></section>
 <section id="skjema" class="form"><div class="wrap two">
 <div><h2>{E(c["cta"])}</h2><p>Vi ringer innen én arbeidsdag. Vi jobber i {E(c["region"])}.</p></div>
 <form novalidate>
@@ -454,7 +454,7 @@ def personvern(key, c):
 <h2>Hvorfor</h2>
 <p>For å kontakte deg om forespørselen, gjøre befaring og gi tilbud. Grunnlaget er at du ber om det (personvernforordningen artikkel 6 nr. 1 bokstav b). Opplysningene brukes ikke til nyhetsbrev eller annen markedsføring uten at du sier ja til det.</p>
 <h2>Hvem som får se opplysningene</h2>
-<p>{n} og Elevate Marketing. Disse tjenestene brukes til å ta imot og lagre forespørselen: Netlify (drift av siden og lagring), Resend (e-post), Zapier og Google (oversikt over forespørsler). Noen av dem kan behandle data utenfor EØS. Det skjer da med EUs standardavtaler eller tilsvarende grunnlag.</p>
+<p>{n} og Elevate Marketing. Disse tjenestene brukes til å ta imot og lagre forespørselen: Netlify (drift av siden og lagring), Zapier og Microsoft (e-post med forespørselen), Google (oversikt over forespørsler). Noen av dem kan behandle data utenfor EØS. Det skjer da med EUs standardavtaler eller tilsvarende grunnlag.</p>
 <h2>Hvor lenge</h2>
 <p>Forespørselen slettes hos Elevate Marketing etter 12 måneder. Blir det et oppdrag, oppbevarer {n} opplysningene så lenge regnskaps- og avtaleforhold krever det.</p>
 <h2>Informasjonskapsler</h2>
@@ -463,17 +463,50 @@ def personvern(key, c):
 <p>Du kan be om innsyn, retting eller sletting, og protestere mot behandlingen. Skriv til {H(c["contact_email"]) if c.get("contact_email") else "post@elevatemarketing.no"}. Du kan også klage til Datatilsynet (datatilsynet.no).</p>
 </body></html>"""
 
-PV_DATE = "4. desember 2026"
+PV_DATE = "11. desember 2026"
+
+# Ad tracking per company. Empty until the company's own Google Ads and Meta accounts exist:
+# fill in the IDs and rebuild with --prod. With no IDs the page loads no tags and shows no banner.
+TRACKING = {
+    "emberland": {"gads": "", "gads_label": "", "pixel": ""},
+    "mbt": {"gads": "", "gads_label": "", "pixel": ""},
+}
+
+def tracking_html(key):
+    t = TRACKING.get(key) or {}
+    if not (t.get("gads") or t.get("pixel")):
+        return ""
+    cfg = json.dumps(t)
+    return """<div id="ck" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:34em;margin:0 auto;background:#16181B;color:#fff;padding:14px 16px;border-radius:10px;font:15px/1.45 system-ui,sans-serif">
+<p style="margin:0 0 10px">Vi bruker informasjonskapsler fra Google og Meta for å måle hvilke annonser som virker. <a href="personvern/" style="color:#fff">Les mer</a></p>
+<button type="button" data-ck="yes" style="font:inherit;padding:8px 14px;margin-right:8px;border:0;border-radius:6px;background:#fff;color:#16181B">Godta</button><button type="button" data-ck="no" style="font:inherit;padding:8px 14px;border:1px solid #fff;border-radius:6px;background:none;color:#fff">Bare nødvendige</button></div>
+<script>(function(){var T=""" + cfg + """,K="rot_ck",el=document.getElementById("ck");
+window.dataLayer=window.dataLayer||[];
+function get(){try{return localStorage.getItem(K)}catch(e){return null}}
+function set(v){try{localStorage.setItem(K,v)}catch(e){}}
+function load(){
+ if(T.gads){var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id="+T.gads;document.head.appendChild(s);
+  window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",T.gads);}
+ if(T.pixel){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",T.pixel);fbq("track","PageView");}
+ var p=dataLayer.push;dataLayer.push=function(o){if(o&&o.event==="rot_lead"&&window.gtag&&T.gads_label)gtag("event","conversion",{send_to:T.gads+"/"+T.gads_label});return p.apply(dataLayer,arguments)};
+}
+var c=get();if(c==="yes")load();else if(c!=="no")el.hidden=false;
+el.addEventListener("click",function(e){var v=e.target.getAttribute("data-ck");if(!v)return;set(v);el.hidden=true;if(v==="yes")load();});
+})();</script>"""
 
 def prod_page(key, c):
     html = page(key, c)
     html = re.sub(r"<form novalidate>.*?</form>", lambda m: prod_form(key, c), html, flags=re.S)
     html = html.replace('href="../rot.css"', f'href="{ASSETS}rot.css"').replace('../img/', f'{ASSETS}img/')
     html = html.replace("</head>", PROD_CSS + "</head>", 1)
+    # Demo chrome does not belong on the live page: the draft notice and the January/March switch.
+    html = re.sub(r'<p class="demo">.*?</p>', '', html, flags=re.S)
+    html = re.sub(r'<div class="mode" role="group".*?</div>', '', html, flags=re.S)
     form_js = (ROOT / "g/_rot/form.js").read_text(encoding="utf-8")
     cfg = json.dumps({"company": key, "campaign": "jan27"})
     html = html.replace('<script src="../rot.js"></script>',
         f'<script src="{ASSETS}rot.js"></script>\n<script>{core_js()}\nvar ROTCFG={cfg};\n{form_js}</script>')
+    html = html.replace("</body>", tracking_html(key) + "</body>", 1)
     return html
 
 def main_prod():
