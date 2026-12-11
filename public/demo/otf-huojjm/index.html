@@ -50,6 +50,9 @@ figure video{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;dis
 <h2 class="sec">Nye annonser, versjon 3</h2>
 <p class="lead">Hver annonse åpner med et spørsmål eller en påstand som skal stoppe scrollingen. Under hver står forslag til hovedtekst og overskrift i Meta.</p>
 <div class="grid" id="v3"></div>
+<h2 class="sec">Flere varianter i samme stil</h2>
+<p class="lead">Bygget videre på de tre første krokene: konkrete flyttesituasjoner folk kjenner seg igjen i.</p>
+<div class="grid" id="v3b"></div>
 <h2 class="sec">Versjon 2 (referanse)</h2>
 <p class="lead">Oppsett etter samtalen med Damian: samme overskrift på alle, vurdering på Google under, og en tydelig knapp nederst. Videoversjonen har en rolig puls på knappen, bildeversjonen er lik uten bevegelse.</p>
 <div class="grid" id="ny"></div>
@@ -78,6 +81,14 @@ const V=[
 ['Flytter du før jul?','Desember fylles opp fort. Fortell oss når og hvor, så får du pris og ledige datoer i dag.','Sikre deg en flyttedato nå'],
 ['Hva koster flyttingen din?','Det kommer an på størrelse, etasje og avstand. Svar på noen korte spørsmål, så får du en pris i dag.','Få pris på flyttingen i dag']];
 document.getElementById('v3').innerHTML=V.map((v,i)=>`<figure><video src="v3/v${i+1}.mp4" poster="v3/v${i+1}.jpg" autoplay muted loop playsinline aria-label="Annonse ${i+1}: ${v[0]}"></video><figcaption><p class="n">${i+1}. ${v[0]}</p><p class="t">${v[1]}</p><p class="h">Overskrift i Meta: ${v[2]} · <a href="v3/v${i+1}.jpg">Bilde</a> · <a href="v3/v${i+1}.mp4">Video</a></p></figcaption></figure>`).join('');
+const W=[
+['Flytter du snart?','Skal du flytte i Oslo-området? Fortell oss kort hva som skal flyttes, så får du pris på flyttingen i dag. Uforpliktende.','Få pris på flyttingen i dag'],
+['Tredje etasje uten heis?','Trapper, tunge møbler og kasser som aldri tar slutt. Vi bærer, du tar nøklene. Få pristilbud i dag.','Vi tar de tunge løftene'],
+['Pianoet skal ikke få en ripe.','Piano, sofa og kunst pakkes inn i plast og tepper før noe løftes. Det kommer frem slik det dro.','Flytting med forsiktige hender'],
+['Lei av å bære kasser?','La oss ta de tunge løftene. Vi pakker, bærer og kjører i Oslo og omegn. Få pris i dag.','Vi bærer. Du tar nøklene.'],
+['Skal dere flytte sammen?','To hjem skal bli ett. Vi henter fra begge adressene og flytter alt inn på én dag. Få pris i dag.','Én flytting, to hjem'],
+['Ny leilighet?','Gratulerer. Fortell oss når og hvor, så får du pris på flyttingen i dag. Vi tar resten.','Vi flytter deg inn']];
+document.getElementById('v3b').innerHTML=W.map((v,i)=>`<figure><video src="v3b/w${i+1}.mp4" poster="v3b/w${i+1}.jpg" autoplay muted loop playsinline aria-label="Variant ${i+1}: ${v[0]}"></video><figcaption><p class="n">${i+6}. ${v[0]}</p><p class="t">${v[1]}</p><p class="h">Overskrift i Meta: ${v[2]} · <a href="v3b/w${i+1}.jpg">Bilde</a> · <a href="v3b/w${i+1}.mp4">Video</a></p></figcaption></figure>`).join('');
 const N=Array(5).fill('Pris på flyttingen i dag.');
 document.getElementById('ny').innerHTML=N.map((h,i)=>`<figure><video src="ny/n${i+1}.mp4" poster="ny/n${i+1}.jpg" autoplay muted loop playsinline aria-label="Ny annonse ${i+1}: ${h}"></video><figcaption><p class="n">${i+1}. ${h}</p><p class="h"><a href="ny/n${i+1}.jpg">Bilde</a> · <a href="ny/n${i+1}.mp4">Video</a></p></figcaption></figure>`).join('');
 document.getElementById('g').innerHTML=B.map((b,i)=>`<figure><img src="img/b${i+1}.jpg" alt="Banner ${i+1}: ${b[0]}"><figcaption><p class="n">${i+1}. ${b[0]}</p><p class="t">${b[1]}</p><p class="h">Overskrifter: Få pristilbud i dag · Flyttebyrå i Oslo · Flytting, vask og mellomlagring</p></figcaption></figure>`).join('');
