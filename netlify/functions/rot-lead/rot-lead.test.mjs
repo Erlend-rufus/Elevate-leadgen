@@ -179,3 +179,27 @@ test('reconcile: still failing is reported', async () => {
   assert.equal(r.problems.length, 1);
   assert.equal(alerts.length, 1);
 });
+
+test('no Resend key: e-mail rides the Zapier hook, one call, both channels ok', async () => {
+  const { h, store, fetch } = setup({ email: 500, sheet: 200 }, { ROT_LEAD_HOOK: 'https://hooks.zapier.com/x' });
+  const res = await h(post(GOOD));
+  assert.equal(res.status, 200);
+  assert.equal(fetch.calls.length, 1);
+  assert.ok(!fetch.calls.some((c) => /resend/.test(c.url)));
+  const p = fetch.calls[0].body;
+  assert.equal(p.email_to, 'erlend@elevatemarketing.no');
+  assert.equal(p.email_reply_to, 'kari@example.no');
+  assert.match(p.email_subject, /Kari Nordmann/);
+  const rec = store.leads.get('abcdefgh1234');
+  assert.equal(rec.delivery.email.state, 'ok');
+  assert.equal(rec.delivery.email.via, 'zapier');
+});
+
+test('no Resend key and hook down: both channels failed, alert raised', async () => {
+  const { h, store, alerts } = setup({ email: 200, sheet: 500 }, { ROT_LEAD_HOOK: 'https://hooks.zapier.com/x' });
+  await h(post(GOOD));
+  const rec = store.leads.get('abcdefgh1234');
+  assert.equal(rec.delivery.email.state, 'failed');
+  assert.equal(rec.delivery.sheet.state, 'failed');
+  assert.equal(alerts.length, 1);
+});
