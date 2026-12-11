@@ -10,6 +10,11 @@
  * failed is retried by the daily reconciliation (netlify/functions/rot-lead-reconcile). A channel
  * already "ok" is never sent again, so a retry does not e-mail the company twice.
  *
+ * Without RESEND_API_KEY the e-mail goes through Zapier instead: the hook payload carries the
+ * finished message (email_to, email_cc, email_subject, email_html, email_reply_to) and the Zap sends
+ * it from Elevate's Outlook after adding the sheet row. The e-mail channel then shares the sheet
+ * channel's outcome, so the two are retried together and the company is never mailed twice.
+ *
  * Environment (Netlify, scope Functions):
  *   RESEND_API_KEY        shared with alert.mjs
  *   ROT_LEAD_EMAIL_FROM   sender on a domain verified in Resend; falls back to ALERT_EMAIL_FROM
@@ -101,6 +106,23 @@ export async function deliverRot({ rec, env, fetch: doFetch = globalThis.fetch, 
   const at = () => now().toISOString();
   const jobs = [];
 
+  const viaZapier = !env.RESEND_API_KEY;
+  if (viaZapier) {
+    if (d.sheet && d.sheet.state === 'ok' && d.email && d.email.state === 'ok') return { email: true, sheet: true };
+    const hook = env.ROT_LEAD_HOOK || '';
+    const m = emailMessage(rec, '');
+    const payload = Object.assign(sheetRow(rec), {
+      email_to: m.to.join(','), email_cc: (m.cc || []).join(','), email_subject: m.subject,
+      email_html: m.html, email_reply_to: m.reply_to || '',
+    });
+    const r = hook
+      ? await deliverToZapier({ url: hook, payload, fetch: doFetch, sleep, now: () => now().getTime(), deadline })
+      : { ok: false, error: 'not_configured' };
+    const st = { state: r.ok ? 'ok' : 'failed', error: r.ok ? '' : r.error, at: at() };
+    d.sheet = Object.assign({}, st, { tries: ((d.sheet && d.sheet.tries) || 0) + 1 });
+    d.email = Object.assign({}, st, { via: 'zapier', tries: ((d.email && d.email.tries) || 0) + 1 });
+    return { email: r.ok, sheet: r.ok };
+  }
   if (!d.email || d.email.state !== 'ok') {
     jobs.push(sendEmail({ rec, env, doFetch }).then((r) => {
       d.email = { state: r.ok ? 'ok' : 'failed', error: r.ok ? '' : r.error, tries: ((d.email && d.email.tries) || 0) + 1, at: at() };
