@@ -339,6 +339,37 @@
 # over these rewrites.
 # ---------------------------------------------------------------------------
 
+# ROT pilot campaign subdomains (Servicealliansen, Jan 2027). Each company's
+# own subdomain is added to this site as a domain alias in the Netlify
+# dashboard (CNAME + TXT subdomain-owner-verification at their DNS host).
+# Only the page and its personvern page are rewritten; every other path on
+# those hosts (/demo/... assets, /api/rot-lead) falls through to the normal
+# site, which is what the pages' absolute URLs expect. force = true because
+# public/index.html would otherwise win for "/".
+[[redirects]]
+  from = "https://kampanje.mmfe.no/"
+  to = "/kampanje/emberland/"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://kampanje.mmfe.no/personvern/*"
+  to = "/kampanje/emberland/personvern/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://kampanje.mbt-as.no/"
+  to = "/kampanje/mbt/"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://kampanje.mbt-as.no/personvern/*"
+  to = "/kampanje/mbt/personvern/:splat"
+  status = 200
+  force = true
+
 # Visibility Dossier SPA fallback: unknown /audit/* paths serve its app shell
 [[redirects]]
   from = "/audit/*"
