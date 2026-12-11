@@ -39,22 +39,25 @@ figcaption{padding-top:14px}
 .check li{margin-bottom:8px}
 .check b{color:var(--gold)}
 .foot{color:var(--mute);font-size:14px;margin-top:20px}
+.sec{font-size:26px;letter-spacing:-.01em;margin:48px 0 8px}
+figure video{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block;border:1px solid var(--line);background:#0e0f11}
 </style>
 </head>
 <body>
 <div class="band"><div class="wrap">
-<h1>Fem nye bannere til Meta</h1>
+<h1>Nye annonser til Meta</h1>
 <p class="lead">Laget med deres egne bilder og logo. Se gjerne over tekstene og påstandene nederst, og si hvilke dere vil kjøre. Bannerne testes mot hverandre, så vi lar tallene vise hvilken som gir billigst pristilbud.</p>
+<h2 class="sec">Nye annonser</h2>
+<p class="lead">Oppsett etter samtalen med Damian: overskrift, vurdering på Google under, og en tydelig knapp nederst. Videoversjonen har en rolig puls på knappen, bildeversjonen er lik uten bevegelse.</p>
+<div class="grid" id="ny"></div>
+<h2 class="sec">Tidligere versjon (referanse)</h2>
 <div class="grid" id="g"></div>
 </div></div>
 <div class="band check"><div class="wrap">
 <h2>Må bekreftes før publisering</h2>
 <ul>
 <li><b>Over 10 000 flytteoppdrag</b> (banner 1)</li>
-<li><b>Siden 2019</b> (banner 1)</li>
 <li><b>4,9 på Google, rundt 1 000 anmeldelser</b> (alle bannere)</li>
-<li><b>Ingen underleverandører</b>, altså at det alltid er eget team (banner 4)</li>
-<li><b>Gratis pristilbud</b> (banner 5)</li>
 </ul>
 <p class="foot">Teksten under hvert banner er forslag til hovedtekst i annonsen. Meta legger selv knappen «Få pristilbud» under.</p>
 </div></div>
@@ -65,6 +68,8 @@ const B=[
 ['Pakket inn før noe løftes','Sofaen, pianoet, kunsten på veggen. Vi pakker alt inn med plast, tepper og stropper før det løftes. Få et uforpliktende pristilbud i dag.'],
 ['Egne biler. Eget team.','Fra hybel til enebolig, i Oslo og omegn. Våre egne biler og vårt eget team gjør jobben fra start til slutt.'],
 ['Pris på flyttingen i dag','Fortell oss kort hva som skal flyttes og når. Du får et uforpliktende pristilbud i dag.']];
+const N=['Over 10 000 flytteoppdrag.','Alt til flyttingen. Ett firma.','Pakket inn før noe løftes.','Egne biler. Eget team.','Pris på flyttingen i dag.'];
+document.getElementById('ny').innerHTML=N.map((h,i)=>`<figure><video src="ny/n${i+1}.mp4" poster="ny/n${i+1}.jpg" autoplay muted loop playsinline aria-label="Ny annonse ${i+1}: ${h}"></video><figcaption><p class="n">${i+1}. ${h}</p><p class="h"><a href="ny/n${i+1}.jpg">Bilde</a> · <a href="ny/n${i+1}.mp4">Video</a></p></figcaption></figure>`).join('');
 document.getElementById('g').innerHTML=B.map((b,i)=>`<figure><img src="img/b${i+1}.jpg" alt="Banner ${i+1}: ${b[0]}"><figcaption><p class="n">${i+1}. ${b[0]}</p><p class="t">${b[1]}</p><p class="h">Overskrifter: Få pristilbud i dag · Flyttebyrå i Oslo · Flytting, vask og mellomlagring</p></figcaption></figure>`).join('');
 }</script>
 </body>
