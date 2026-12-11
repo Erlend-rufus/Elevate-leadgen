@@ -48,7 +48,7 @@ figure video{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;dis
 <h1>Nye annonser til Meta</h1>
 <p class="lead">Laget med deres egne bilder og logo. Se gjerne over tekstene og påstandene nederst, og si hvilke dere vil kjøre. Bannerne testes mot hverandre, så vi lar tallene vise hvilken som gir billigst pristilbud.</p>
 <h2 class="sec">Nye annonser</h2>
-<p class="lead">Oppsett etter samtalen med Damian: overskrift, vurdering på Google under, og en tydelig knapp nederst. Videoversjonen har en rolig puls på knappen, bildeversjonen er lik uten bevegelse.</p>
+<p class="lead">Oppsett etter samtalen med Damian: samme overskrift på alle, vurdering på Google under, og en tydelig knapp nederst. Videoversjonen har en rolig puls på knappen, bildeversjonen er lik uten bevegelse.</p>
 <div class="grid" id="ny"></div>
 <h2 class="sec">Tidligere versjon (referanse)</h2>
 <div class="grid" id="g"></div>
@@ -68,7 +68,7 @@ const B=[
 ['Pakket inn før noe løftes','Sofaen, pianoet, kunsten på veggen. Vi pakker alt inn med plast, tepper og stropper før det løftes. Få et uforpliktende pristilbud i dag.'],
 ['Egne biler. Eget team.','Fra hybel til enebolig, i Oslo og omegn. Våre egne biler og vårt eget team gjør jobben fra start til slutt.'],
 ['Pris på flyttingen i dag','Fortell oss kort hva som skal flyttes og når. Du får et uforpliktende pristilbud i dag.']];
-const N=['Over 10 000 flytteoppdrag.','Alt til flyttingen. Ett firma.','Pakket inn før noe løftes.','Egne biler. Eget team.','Pris på flyttingen i dag.'];
+const N=Array(5).fill('Pris på flyttingen i dag.');
 document.getElementById('ny').innerHTML=N.map((h,i)=>`<figure><video src="ny/n${i+1}.mp4" poster="ny/n${i+1}.jpg" autoplay muted loop playsinline aria-label="Ny annonse ${i+1}: ${h}"></video><figcaption><p class="n">${i+1}. ${h}</p><p class="h"><a href="ny/n${i+1}.jpg">Bilde</a> · <a href="ny/n${i+1}.mp4">Video</a></p></figcaption></figure>`).join('');
 document.getElementById('g').innerHTML=B.map((b,i)=>`<figure><img src="img/b${i+1}.jpg" alt="Banner ${i+1}: ${b[0]}"><figcaption><p class="n">${i+1}. ${b[0]}</p><p class="t">${b[1]}</p><p class="h">Overskrifter: Få pristilbud i dag · Flyttebyrå i Oslo · Flytting, vask og mellomlagring</p></figcaption></figure>`).join('');
 }</script>
