@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nye Meta-bannere OTF</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="claude:search" content="Gjennomgangsside med fem nye Meta-bannere for et flyttefirma i Oslo. Hvert banner vises stort med forslag til annonsetekst under. Nederst står påstandene som må bekreftes før publisering. Som en enkel korrekturside eller annonsegalleri.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, kunde ser over annonser
+   IDEA et korrekturark: bannerne i rad, tekst under hvert
+   PICTURE bannerne selv i full størrelse
+   COLOUR hvit, nesten svart blekk, gull fra stjernene som aksent
+   TYPE Inter 700 + Inter
+   LAYOUT tittel øverst, bannere i rutenett (3 / 2 / 1 kolonner) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#121316,#f1f2f4);--mute:light-dark(#5c6068,#a3a7ae);--line:light-dark(#e4e6ea,#2a2c31);--card:light-dark(#f6f7f8,#1a1b1f);--gold:#c98f1c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.5vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px;font-weight:700}
+.lead{color:var(--mute);max-width:62ch;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px;margin-top:36px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0}
+figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block;border:1px solid var(--line)}
+figcaption{padding-top:14px}
+.n{font-weight:700;font-size:18px;margin:0 0 6px}
+.t{margin:0 0 8px}
+.h{color:var(--mute);font-size:14px;margin:0}
+.check{background:var(--card);border-top:1px solid var(--line)}
+.check h2{font-size:26px;letter-spacing:-.01em;margin:0 0 16px}
+.check ul{margin:0;padding-left:20px;max-width:70ch}
+.check li{margin-bottom:8px}
+.check b{color:var(--gold)}
+.foot{color:var(--mute);font-size:14px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+<h1>Fem nye bannere til Meta</h1>
+<p class="lead">Laget med deres egne bilder og logo. Se gjerne over tekstene og påstandene nederst, og si hvilke dere vil kjøre. Bannerne testes mot hverandre, så vi lar tallene vise hvilken som gir billigst pristilbud.</p>
+<div class="grid" id="g"></div>
+</div></div>
+<div class="band check"><div class="wrap">
+<h2>Må bekreftes før publisering</h2>
+<ul>
+<li><b>Over 10 000 flytteoppdrag</b> (banner 1)</li>
+<li><b>Siden 2019</b> (banner 1)</li>
+<li><b>4,9 på Google, rundt 1 000 anmeldelser</b> (alle bannere)</li>
+<li><b>Ingen underleverandører</b>, altså at det alltid er eget team (banner 4)</li>
+<li><b>Gratis pristilbud</b> (banner 5)</li>
+</ul>
+<p class="foot">Teksten under hvert banner er forslag til hovedtekst i annonsen. Meta legger selv knappen «Få pristilbud» under.</p>
+</div></div>
+<script>{
+const B=[
+['Over 10 000 flytteoppdrag','Skal du flytte? Vi har gjennomført over 10 000 flytteoppdrag i Oslo. Flytting, nedpakking, flyttevask og mellomlagring. Få pristilbud i dag.'],
+['Alt til flyttingen. Ett firma.','Slipp å koordinere tre firmaer. Vi pakker, bærer, kjører og vasker, og du får én kontakt og én pris.'],
+['Pakket inn før noe løftes','Sofaen, pianoet, kunsten på veggen. Vi pakker alt inn med plast, tepper og stropper før det løftes. Få et uforpliktende pristilbud i dag.'],
+['Egne biler. Eget team.','Fra hybel til enebolig, i Oslo og omegn. Våre egne biler og vårt eget team gjør jobben fra start til slutt.'],
+['Pris på flyttingen i dag','Fortell oss kort hva som skal flyttes og når. Du får et uforpliktende pristilbud i dag.']];
+document.getElementById('g').innerHTML=B.map((b,i)=>`<figure><img src="img/b${i+1}.jpg" alt="Banner ${i+1}: ${b[0]}"><figcaption><p class="n">${i+1}. ${b[0]}</p><p class="t">${b[1]}</p><p class="h">Overskrifter: Få pristilbud i dag · Flyttebyrå i Oslo · Flytting, vask og mellomlagring</p></figcaption></figure>`).join('');
+}</script>
+</body>
+</html>
