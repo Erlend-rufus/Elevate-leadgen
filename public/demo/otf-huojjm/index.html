@@ -48,7 +48,7 @@ figure video{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;dis
 <h1>Nye annonser til Meta</h1>
 <p class="lead">Laget med deres egne bilder og logo. Se gjerne over tekstene og påstandene nederst, og si hvilke dere vil kjøre. Bannerne testes mot hverandre, så vi lar tallene vise hvilken som gir billigst pristilbud.</p>
 <h2 class="sec">Versjon 4: «Skal du flytte?» med hastverk</h2>
-<p class="lead">Alle åpner med «Skal du flytte?» og en tidsfrist som gir grunn til å svare nå. Påstandene om ledige datoer må stemme med kalenderen deres før de kjøres.</p>
+<p class="lead">Alle åpner med «Skal du flytte?» og har samme undertekst: «Få pris i dag, ikke neste uke.» Ingen av dem er bundet til en årstid.</p>
 <div class="grid" id="v4"></div>
 <h2 class="sec">Versjon 3 (referanse)</h2>
 <p class="lead">Hver annonse åpner med et spørsmål eller en påstand som skal stoppe scrollingen. Under hver står forslag til hovedtekst og overskrift i Meta.</p>
@@ -78,12 +78,10 @@ const B=[
 ['Egne biler. Eget team.','Fra hybel til enebolig, i Oslo og omegn. Våre egne biler og vårt eget team gjør jobben fra start til slutt.'],
 ['Pris på flyttingen i dag','Fortell oss kort hva som skal flyttes og når. Du får et uforpliktende pristilbud i dag.']];
 const U=[
-['Skal du flytte?','Skal du flytte i Oslo? Datoene i desember går fort. Fortell oss kort hva som skal flyttes, så får du pris i dag.','Få pris på flyttingen i dag'],
-['Skal du flytte i januar?','Januar er en av de travleste månedene for flytting. Book nå, før de beste datoene er tatt. Pris i dag, uforpliktende.','Book flyttedato nå'],
+['Skal du flytte?','Skal du flytte i Oslo-området? Fortell oss kort hva som skal flyttes, så får du pris i dag. Ikke neste uke.','Få pris i dag, ikke neste uke'],
 ['Skal du flytte snart?','Ikke vent på tre tilbud neste uke. Fortell oss hva som skal flyttes, så får du pris i dag.','Få pris i dag, ikke neste uke'],
-['Skal du flytte neste måned?','Jo tidligere du booker, jo flere datoer har du å velge mellom. Sikre deg flyttedato i dag.','Sikre deg flyttedato i dag'],
-['Skal du flytte? Ikke vent.','Helgene fylles først. Få pris i dag og velg datoen som passer deg.','Helgene fylles først'],
-['Skal du flytte før jul?','Det er fortsatt ledige datoer før jul. Fortell oss når og hvor, så får du pris i dag.','Ledige datoer før jul']];
+['Skal du flytte neste måned?','Jo tidligere du har prisen, jo enklere er det å planlegge resten. Fortell oss hva som skal flyttes, så får du pris i dag.','Få pris i dag, ikke neste uke'],
+['Skal du flytte? Ikke vent.','Få oversikt over hva flyttingen koster allerede i dag. Uforpliktende, og vi tar de tunge løftene.','Få pris i dag, ikke neste uke']];
 document.getElementById('v4').innerHTML=U.map((v,i)=>`<figure><video src="v4/u${i+1}.mp4" poster="v4/u${i+1}.jpg" autoplay muted loop playsinline aria-label="Annonse ${i+1}: ${v[0]}"></video><figcaption><p class="n">${i+1}. ${v[0]}</p><p class="t">${v[1]}</p><p class="h">Overskrift i Meta: ${v[2]} · <a href="v4/u${i+1}.jpg">Bilde</a> · <a href="v4/u${i+1}.mp4">Video</a></p></figcaption></figure>`).join('');
 const V=[
 ['Skal du flytte?','Skal du flytte i Oslo? Fortell oss kort hva som skal flyttes, så får du pris på flyttingen i dag. Uforpliktende.','Få pris på flyttingen i dag'],
