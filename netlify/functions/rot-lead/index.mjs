@@ -106,7 +106,7 @@ export function createHandler(deps = {}) {
     /* 2. spam */
     if (tidy(get(HONEYPOT), 200)) {
       log({ code: 'honeypot', lead_id: leadId, company });
-      return wantsJson ? json(200, { ok: true, lead_id: leadId }) : html(200, '<p>Takk, vi tar kontakt innen én arbeidsdag.</p>');
+      return wantsJson ? json(200, { ok: true, lead_id: leadId }) : html(200, '<p>Takk, vi tar kontakt med deg.</p>');
     }
     const ip = req.headers.get('x-nf-client-connection-ip') || req.headers.get('x-forwarded-for') || '';
     if (st && ip) {
@@ -133,7 +133,7 @@ export function createHandler(deps = {}) {
       const made = await safe('store', () => st.createLead(rec), null);
       if (made && made.created === false) {
         log({ code: 'duplicate', lead_id: leadId, company });
-        return wantsJson ? json(200, { ok: true, lead_id: leadId, duplicate: true }) : html(200, '<p>Takk, vi tar kontakt innen én arbeidsdag.</p>');
+        return wantsJson ? json(200, { ok: true, lead_id: leadId, duplicate: true }) : html(200, '<p>Takk, vi tar kontakt med deg.</p>');
       }
       stored = !!made;
     }
@@ -157,7 +157,7 @@ export function createHandler(deps = {}) {
     if (!stored && !r.email) {
       return wantsJson ? json(503, { ok: false, error: 'unavailable' }) : html(503, '<p>Vi fikk ikke tatt imot forespørselen. Ring oss gjerne i stedet.</p>');
     }
-    return wantsJson ? json(200, { ok: true, lead_id: leadId }) : html(200, '<p>Takk, vi tar kontakt innen én arbeidsdag.</p>');
+    return wantsJson ? json(200, { ok: true, lead_id: leadId }) : html(200, '<p>Takk, vi tar kontakt med deg.</p>');
   }
 }
 

@@ -18,7 +18,7 @@ export const COMPANIES = ['emberland', 'alfa', 'mbt'];
 export const KUNDETYPER = {
   emberland: [['naering', 'Næringslokale'], ['borettslag', 'Borettslag eller sameie'], ['privat', 'Bolig eller hytte']],
   alfa: [['borettslag', 'Borettslag eller sameie'], ['forvalter', 'Forvalter eller gårdeier'], ['annet', 'Annet']],
-  mbt: [['borettslag', 'Borettslag eller sameie'], ['naering', 'Nærings- eller lagerbygg'], ['privat', 'Privat bolig']],
+  mbt: [['borettslag', 'Borettslag eller sameie'], ['naering', 'Nærings- eller lagerbygg']],
 };
 
 /* Each step is one screen in the step-by-step form. "fields" are the inputs on that screen. */

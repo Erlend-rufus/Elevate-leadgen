@@ -43,14 +43,14 @@ C = {
    signature="floors"),
  "mbt": dict(
    name="Mester Blikk og Tak AS", short="Mester Blikk og Tak", orgnr="895 613 142", area="Drammen og omegn",
-   region="Drammen, Lier og Øvre Eiker", contact="Syretårnet, Drammen. jeb@mbt-as.no. Hverdager 07 til 15",
+   region="Drammen og omegn", callback="Vi tar kontakt for å avtale befaring.", contact="Syretårnet, Drammen. jeb@mbt-as.no. Hverdager 07 til 15",
    font="'Instrument Sans'", ink="#0F1A12", paper="#EFF1EC", accent="#1E5E22",
    hero_img="mbt-snotak.webp",
-   jan=("Takkontroll med rapport, til fast pris.", "Vi går over tak, sluk, beslag og gjennomføringer, og dere får bilder og en prioritert tiltaksliste til vedlikeholdsplanen."),
+   jan=("Befaring og tilstandsvurdering av taket.", "Vi går over taket, og dere får en skriftlig vurdering med prisoverslag. Taktekking og blikkenslagerarbeid siden 2010."),
    mar=("Rengjøring av tak, sluk og renner før snøsmeltingen", "Tette sluk og renner gir lekkasjer når snøen går. Fast pris per besøk, eller avtale med to besøk i året."),
-   cta="Bestill takkontroll",
-   facts=["Prisen er avtalt før vi kommer", "Taktekker og blikkenslager i samme firma", "Bilder og tiltaksliste dere kan bruke"],
-   split=[("Takkontroll med rapport", "Befaring av tak, sluk, beslag og gjennomføringer. Bilder og prioritert tiltaksliste.", "mbt-membran.webp", "Bestill takkontroll"),
+   cta="Bestill befaring",
+   facts=["Fast pris eller enhetspriser", "Taktekker og blikkenslager i samme firma", "Skriftlig vurdering med prisoverslag"],
+   split=[("Befaring og tilstandsvurdering", "Vi går over taket og gir dere en skriftlig vurdering med prisoverslag.", "mbt-membran.webp", "Bestill befaring"),
           ("Rengjøring vår og høst", "Tak, sluk og renner, med kort rapport etter hvert besøk. Enkeltbesøk eller fast avtale.", "mbt-beslag.webp", "Bestill rengjøring")],
    services=None,
    steps=["Dere bestiller pakken", "Vi avtaler tidspunkt", "Vi går over taket", "Dere får rapport og bilder"],
@@ -111,9 +111,8 @@ def page(key, c):
     price = ""
     if key == "mbt":
         price = '''<section class="price"><div class="wrap"><h2>Pakker og pris</h2><div class="pp">
-<div><h3>Takkontroll med rapport</h3><p class="amt">Fast pris per bygg</p><p>Prisen står i tilbudet dere får etter bestilling. Reparasjoner prises separat.</p></div>
-<div><h3>Rengjøring, to besøk i året</h3><p class="amt">Fast pris per år</p><p>Vår og høst. Også som enkeltbesøk, til fast pris per besøk.</p></div></div>
-<p class="sub">Priser for privatkunder oppgis med mva.</p></div></section>'''
+<div><h3>Befaring og tilstandsvurdering</h3><p class="amt">Fast pris eller enhetspriser</p><p>Dere får en skriftlig vurdering med prisoverslag. Reparasjoner prises separat.</p></div>
+<div><h3>Rengjøring, to besøk i året</h3><p class="amt">Fast pris per år</p><p>Vår og høst. Også som enkeltbesøk, til fast pris per besøk.</p></div></div></div></section>'''
     floor_ui = '<div class="lift" aria-hidden="true"><span class="arrow">▲</span><span id="fl">1</span></div>' if c["signature"] == "floors" else ""
     extra_field = '<label class="full">Antall oppganger eller bygg<input type="text" placeholder="For eksempel fire oppganger"></label>' if key == "alfa" else ""
     x = EXTRA[key]
@@ -165,7 +164,7 @@ def page(key, c):
 {case}{quote}{after_split}{svc}{price}
 <section id="slik-jobber-vi" class="steps"><div class="wrap"><h2>Fra forespørsel til ferdig jobb</h2><ol>{steps}</ol></div></section>
 <section id="skjema" class="form"><div class="wrap two">
-<div><h2>{E(c["cta"])}</h2><p>Vi ringer innen én arbeidsdag. Vi jobber i {E(c["region"])}.</p></div>
+<div><h2>{E(c["cta"])}</h2><p>{E(c.get("callback", "Vi ringer innen én arbeidsdag."))} Vi jobber i {E(c["region"])}.</p></div>
 <form novalidate>
 <label>Navn<input type="text" autocomplete="name"></label>
 <label>Firma eller borettslag<input type="text"></label>
@@ -320,7 +319,7 @@ BANNERS = {
                ("c", "Maling, tapet og gulv før våren", "For bolig og hytte", "ph-e7.webp")],
  "alfa":      [("a", "Maling av trappeoppganger i vinter", "Gratis befaring for styret", "ph-s3.webp"),
                ("b", "Fasademaling 2027: befaring nå", "Oppstart rundt påske", "ph-o1.webp")],
- "mbt":       [("a", "Takkontroll med rapport, fast pris", "Drammen, Lier og Øvre Eiker", "mbt-snotak.webp"),
+ "mbt":       [("a", "Befaring og tilstandsvurdering av taket", "Skriftlig vurdering med prisoverslag", "mbt-snotak.webp"),
                ("b", "Rengjøring av tak og renner, vår og høst", "Fast pris per besøk eller per år", "mbt-membran.webp"),
                ("c", "Rens sluk og renner før snøsmeltingen", "Fast pris per besøk", "ph-g2.webp")],
 }
@@ -343,7 +342,7 @@ GOOGLE = {
  "emberland": [("Maler i Haugesund | Innvendig maling i vinter | Be om gratis befaring", "Ledig kapasitet innendørs januar til mars. Maling, tapet og gulv på Haugalandet.")],
  "alfa": [("Maling av trappeoppganger | For borettslag og sameier | Gratis befaring for styret", "Vi maler trappeoppganger og fellesarealer i vinter. Gratis befaring for styret."),
           ("Fasademaling 2027 | Planlegg fasaden nå | Oppstart rundt påske", "Få befaring og tilbud nå, så er dere sikret plass før fasadesesongen.")],
- "mbt": [("Takkontroll i Drammen | Fast pris på takkontroll | Rapport med bilder", "Takkontroll med bilder og prioritert tiltaksliste. Fast pris, Drammen og omegn.")],
+ "mbt": [("Tak og blikk i Drammen | Befaring og tilstandsvurdering | Skriftlig vurdering av taket", "Takstmann går over taket. Dere får en skriftlig vurdering med prisoverslag.")],
 }
 DOMAIN = {"emberland": "mmfe.no", "alfa": "alfamaler.no", "mbt": "mbt-as.no"}
 
