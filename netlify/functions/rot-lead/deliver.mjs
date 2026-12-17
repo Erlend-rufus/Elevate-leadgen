@@ -58,10 +58,10 @@ export function emailMessage(rec, from) {
     ['Antall oppganger eller bygg', v.antall], ['Hva gjelder det', v.beskrivelse],
   ].filter((r) => r[1]);
   const subject = `Ny forespørsel fra kampanjen: ${v.navn}${v.adresse ? ', ' + v.adresse : ''}`;
-  const text = 'Ny forespørsel fra kampanjesiden. Ring kunden innen én arbeidsdag, det er lovet på siden.\n\n' +
+  const text = 'Ny forespørsel fra kampanjesiden. Ta kontakt med kunden så raskt som mulig.\n\n' +
     rows.map((r) => `${r[0]}: ${r[1]}`).join('\n') +
     `\n\nMottatt: ${rec.received_at}\nReferanse: ${rec.lead_id}\n\nSvar på denne e-posten for å skrive direkte til kunden.`;
-  const html = '<p>Ny forespørsel fra kampanjesiden. <b>Ring kunden innen én arbeidsdag</b>, det er lovet på siden.</p>' +
+  const html = '<p>Ny forespørsel fra kampanjesiden. <b>Ta kontakt med kunden så raskt som mulig.</b></p>' +
     '<table cellpadding="6" style="border-collapse:collapse">' +
     rows.map((r) => `<tr><td style="color:#555">${esc(r[0])}</td><td><b>${esc(r[1]).replace(/\n/g, '<br>')}</b></td></tr>`).join('') +
     `</table><p style="color:#777;font-size:13px">Mottatt ${esc(rec.received_at)}. Referanse ${esc(rec.lead_id)}. Svar på denne e-posten for å skrive direkte til kunden.</p>`;

@@ -81,7 +81,7 @@ test('happy path: stored, e-mailed to company, row to sheet', async () => {
   assert.equal(rec.delivery.email.state, 'ok');
   assert.equal(rec.delivery.sheet.state, 'ok');
   const mail = fetch.calls.find((c) => /resend/.test(c.url));
-  assert.deepEqual(mail.body.to, ['erlend@elevatemarketing.no']); // no company contact yet: Elevate gets it
+  assert.deepEqual(mail.body.to, ['jeb@mbt-as.no']); // mbt is live: the company gets it
   assert.equal(mail.body.reply_to, 'kari@example.no');
   assert.equal(mail.headers['Idempotency-Key'], 'rot-abcdefgh1234');
   const row = fetch.calls.find((c) => /zapier/.test(c.url)).body;
@@ -187,7 +187,7 @@ test('no Resend key: e-mail rides the Zapier hook, one call, both channels ok', 
   assert.equal(fetch.calls.length, 1);
   assert.ok(!fetch.calls.some((c) => /resend/.test(c.url)));
   const p = fetch.calls[0].body;
-  assert.equal(p.email_to, 'erlend@elevatemarketing.no');
+  assert.equal(p.email_to, 'jeb@mbt-as.no');
   assert.equal(p.email_reply_to, 'kari@example.no');
   assert.match(p.email_subject, /Kari Nordmann/);
   const rec = store.leads.get('abcdefgh1234');
