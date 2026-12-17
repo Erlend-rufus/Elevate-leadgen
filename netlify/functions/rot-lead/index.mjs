@@ -148,7 +148,7 @@ export function createHandler(deps = {}) {
         subject: `ROT-lead ikke sendt til selskapet: ${companies[company].name}`,
         text: `lead_id: ${leadId}\nselskap: ${companies[company].name}\nkampanje: ${campaign}\nfeil: ${rec.delivery.email.error}\n\n` +
           (stored
-            ? 'Leadet er lagret og sendes på nytt av den daglige sjekken (07:00 UTC). Ring selskapet hvis det haster: kunden er lovet svar innen én arbeidsdag.'
+            ? 'Leadet er lagret og sendes på nytt av den daglige sjekken (07:00 UTC). Ring selskapet hvis det haster: kunden venter på svar.'
             : 'Leadet kunne IKKE lagres heller. Besøkende fikk feilmelding og har svarene på skjermen.'),
       }), null);
     }

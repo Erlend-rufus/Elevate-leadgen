@@ -8,9 +8,9 @@
 export const ELEVATE = 'erlend@elevatemarketing.no';
 
 export const companies = {
-  emberland: { name: 'Malermesterfirma Emberland AS', to: ['rune@mmfe.no'], live: false },
+  emberland: { name: 'Malermesterfirma Emberland AS', to: ['rune@mmfe.no'], live: true },
   alfa: { name: 'Alfa Malermesterfirma AS', to: [], live: false },
-  mbt: { name: 'Mester Blikk og Tak AS', to: ['jeb@mbt-as.no'], live: false },
+  mbt: { name: 'Mester Blikk og Tak AS', to: ['jeb@mbt-as.no'], live: true },
 };
 
 /** The addresses a lead is e-mailed to. Never empty. */
