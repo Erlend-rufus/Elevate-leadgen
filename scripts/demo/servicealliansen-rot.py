@@ -469,7 +469,7 @@ PV_DATE = "11. desember 2026"
 # fill in the IDs and rebuild with --prod. With no IDs the page loads no tags and shows no banner.
 TRACKING = {
     "emberland": {"gads": "", "gads_label": "", "pixel": ""},
-    "mbt": {"gads": "", "gads_label": "", "pixel": ""},
+    "mbt": {"gads": "AW-18033019748", "gads_label": "eCrRCLnMt84dEOSW6JZD", "pixel": "1896680368184428"},
 }
 
 def tracking_html(key):
@@ -488,7 +488,7 @@ function load(){
  if(T.gads){var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id="+T.gads;document.head.appendChild(s);
   window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",T.gads);}
  if(T.pixel){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",T.pixel);fbq("track","PageView");}
- var p=dataLayer.push;dataLayer.push=function(o){if(o&&o.event==="rot_lead"&&window.gtag&&T.gads_label)gtag("event","conversion",{send_to:T.gads+"/"+T.gads_label});return p.apply(dataLayer,arguments)};
+ var p=dataLayer.push;dataLayer.push=function(o){if(o&&o.event==="rot_lead"){if(window.gtag&&T.gads_label)gtag("event","conversion",{send_to:T.gads+"/"+T.gads_label});if(window.fbq)fbq("track","Lead");}return p.apply(dataLayer,arguments)};
 }
 var c=get();if(c==="yes")load();else if(c!=="no")el.hidden=false;
 el.addEventListener("click",function(e){var v=e.target.getAttribute("data-ck");if(!v)return;set(v);el.hidden=true;if(v==="yes")load();});
