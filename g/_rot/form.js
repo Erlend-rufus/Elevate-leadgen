@@ -116,7 +116,7 @@
           steps.forEach(function (s) { s.hidden = true; });
           bar.hidden = true;
           btn.hidden = true;
-          status.textContent = 'Takk. Vi ringer deg innen én arbeidsdag.';
+          status.textContent = 'Takk. Vi tar kontakt med deg.';
           if (window.dataLayer) window.dataLayer.push({ event: 'rot_lead', company: ROTCFG.company });
           if (window.fbq) window.fbq('track', 'Lead');
           return;
