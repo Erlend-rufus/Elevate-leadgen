@@ -468,13 +468,13 @@ PV_DATE = "11. desember 2026"
 # Ad tracking per company. Empty until the company's own Google Ads and Meta accounts exist:
 # fill in the IDs and rebuild with --prod. With no IDs the page loads no tags and shows no banner.
 TRACKING = {
-    "emberland": {"gads": "", "gads_label": "", "pixel": ""},
-    "mbt": {"gads": "AW-18033019748", "gads_label": "eCrRCLnMt84dEOSW6JZD", "pixel": "1896680368184428"},
+    "emberland": {"gads": "", "gads_label": "", "pixel": "", "ga4": "G-0R2FSMFJ2X"},
+    "mbt": {"gads": "AW-18640542056", "gads_label": "lo1hCJ7dus4dEOiywLhF", "pixel": "1896680368184428", "ga4": "G-C119PVB1XJ"},
 }
 
 def tracking_html(key):
     t = TRACKING.get(key) or {}
-    if not (t.get("gads") or t.get("pixel")):
+    if not (t.get("gads") or t.get("pixel") or t.get("ga4")):
         return ""
     cfg = json.dumps(t)
     return """<div id="ck" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:34em;margin:0 auto;background:#16181B;color:#fff;padding:14px 16px;border-radius:10px;font:15px/1.45 system-ui,sans-serif">
@@ -485,10 +485,10 @@ window.dataLayer=window.dataLayer||[];
 function get(){try{return localStorage.getItem(K)}catch(e){return null}}
 function set(v){try{localStorage.setItem(K,v)}catch(e){}}
 function load(){
- if(T.gads){var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id="+T.gads;document.head.appendChild(s);
-  window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",T.gads);}
+ if(T.gads||T.ga4){var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id="+(T.gads||T.ga4);document.head.appendChild(s);
+  window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());if(T.gads)gtag("config",T.gads);if(T.ga4)gtag("config",T.ga4);}
  if(T.pixel){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",T.pixel);fbq("track","PageView");}
- var p=dataLayer.push;dataLayer.push=function(o){if(o&&o.event==="rot_lead"){if(window.gtag&&T.gads_label)gtag("event","conversion",{send_to:T.gads+"/"+T.gads_label});if(window.fbq)fbq("track","Lead");}return p.apply(dataLayer,arguments)};
+ var p=dataLayer.push;dataLayer.push=function(o){if(o&&o.event==="rot_lead"){if(window.gtag&&T.gads_label)gtag("event","conversion",{send_to:T.gads+"/"+T.gads_label});if(window.gtag&&T.ga4)gtag("event","generate_lead",{send_to:T.ga4});if(window.fbq)fbq("track","Lead");}return p.apply(dataLayer,arguments)};
 }
 var c=get();if(c==="yes")load();else if(c!=="no")el.hidden=false;
 el.addEventListener("click",function(e){var v=e.target.getAttribute("data-ck");if(!v)return;set(v);el.hidden=true;if(v==="yes")load();});
