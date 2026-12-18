@@ -455,9 +455,9 @@ def personvern(key, c):
 <h2>Hvorfor</h2>
 <p>For å kontakte deg om forespørselen, gjøre befaring og gi tilbud. Grunnlaget er at du ber om det (personvernforordningen artikkel 6 nr. 1 bokstav b). Opplysningene brukes ikke til nyhetsbrev eller annen markedsføring uten at du sier ja til det.</p>
 <h2>Hvem som får se opplysningene</h2>
-<p>{n} og Elevate Marketing. Disse tjenestene brukes til å ta imot og lagre forespørselen: Netlify (drift av siden og lagring), Zapier og Microsoft (e-post med forespørselen), Google (oversikt over forespørsler). Noen av dem kan behandle data utenfor EØS. Det skjer da med EUs standardavtaler eller tilsvarende grunnlag.</p>
+<p>{n} og Elevate Marketing. Forespørselen behandles av Netlify (drift av siden, i datasenter i Frankfurt) og sendes videre med e-post via Microsoft 365 i EU. Netlify er et amerikansk selskap, og overføringsgrunnlaget er EU–US Data Privacy Framework og EUs standardavtaler.</p>
 <h2>Hvor lenge</h2>
-<p>Forespørselen slettes hos Elevate Marketing etter 12 måneder. Blir det et oppdrag, oppbevarer {n} opplysningene så lenge regnskaps- og avtaleforhold krever det.</p>
+<p>Forespørselen slettes hos Elevate Marketing etter 30 dager. Blir det et oppdrag, oppbevarer {n} opplysningene så lenge regnskaps- og avtaleforhold krever det.</p>
 <h2>Informasjonskapsler</h2>
 <p>Siden bruker informasjonskapsler fra Google og Meta for å måle annonsene bare hvis du sier ja til det. Uten samtykke brukes bare det som trengs for at siden og skjemaet skal virke.</p>
 <h2>Dine rettigheter</h2>
@@ -521,7 +521,9 @@ def main_prod():
 def main():
     for key, c in C.items():
         d = OUT / key; d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(page(key, c), encoding="utf-8")
+        # The demo copy must carry no NOK amounts (scripts/check-demo.mjs); prices stay on the live page.
+        html = page(key, c).replace("Fra 3 000 kr eks. mva.", "Pris oppgis ved befaring.")
+        (d / "index.html").write_text(html, encoding="utf-8")
     (OUT / "rot.css").write_text(CSS, encoding="utf-8")
     (OUT / "rot.js").write_text(JS, encoding="utf-8")
     (OUT / "index.html").write_text(showcase(), encoding="utf-8")
