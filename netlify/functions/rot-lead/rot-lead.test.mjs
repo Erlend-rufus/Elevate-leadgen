@@ -193,3 +193,19 @@ test('both functions run in Frankfurt', async () => {
   assert.equal(a.config.region, 'fra');
   assert.equal(b.config.region, 'fra');
 });
+
+test('personal data is removed from storage after delivery, kept on failure', async () => {
+  const { deliverRot } = await import('./deliver.mjs');
+  const now = () => new Date('2026-12-18T12:00:00Z');
+  const mk = () => ({ lead_id: 'x', company: 'mbt', campaign: 'c', received_at: 'r',
+    values: { navn: 'Ola', telefon: '99999999', epost: 'o@x.no' }, tracking: { gclid: 'g' }, delivery: {} });
+  const ok = mk();
+  await deliverRot({ rec: ok, env: ENV, now, fetch: fakeFetch({ token: 200, email: 202 }) });
+  assert.deepEqual(ok.values, {});
+  assert.equal(ok.tracking, undefined);
+  assert.equal(ok.company, 'mbt');
+  assert.equal(ok.delivery.email.state, 'ok');
+  const bad = mk();
+  await deliverRot({ rec: bad, env: ENV, now, fetch: fakeFetch({ token: 200, email: 500 }) });
+  assert.equal(bad.values.navn, 'Ola');
+});

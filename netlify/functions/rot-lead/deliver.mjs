@@ -104,11 +104,20 @@ async function sendEmail({ rec, env, doFetch, timeoutMs = 4000 }) {
  * Sends the e-mail if it is not yet "ok". Mutates rec.delivery. Returns {email} with true when the
  * company has the lead.
  */
+// Once the lead is in the company's inbox we keep only what we need to count
+// leads and check tracking: id, company, campaign, time and delivery status.
+export function redact(rec, now) {
+  rec.values = {};
+  delete rec.tracking;
+  rec.redacted_at = now().toISOString();
+}
+
 export async function deliverRot({ rec, env, fetch: doFetch = globalThis.fetch, now }) {
   rec.delivery = rec.delivery || {};
   const d = rec.delivery;
   if (d.email && d.email.state === 'ok') return { email: true };
   const r = await sendEmail({ rec, env, doFetch });
   d.email = { state: r.ok ? 'ok' : 'failed', error: r.ok ? '' : r.error, via: 'm365', tries: ((d.email && d.email.tries) || 0) + 1, at: now().toISOString() };
+  if (r.ok) redact(rec, now);
   return { email: r.ok };
 }
