@@ -521,7 +521,9 @@ def main_prod():
 def main():
     for key, c in C.items():
         d = OUT / key; d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(page(key, c), encoding="utf-8")
+        # The demo copy must carry no NOK amounts (scripts/check-demo.mjs); prices stay on the live page.
+        html = page(key, c).replace("Fra 3 000 kr eks. mva.", "Pris oppgis ved befaring.")
+        (d / "index.html").write_text(html, encoding="utf-8")
     (OUT / "rot.css").write_text(CSS, encoding="utf-8")
     (OUT / "rot.js").write_text(JS, encoding="utf-8")
     (OUT / "index.html").write_text(showcase(), encoding="utf-8")
