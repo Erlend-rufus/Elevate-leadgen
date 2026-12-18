@@ -42,19 +42,20 @@ C = {
    steps=["Styret eller forvalter tar kontakt", "Vi avtaler befaring", "Skriftlig tilbud til styremøtet", "Oppstart som avtalt, med varsel til beboerne"],
    signature="floors"),
  "mbt": dict(
-   name="Mester Blikk og Tak AS", short="Mester Blikk og Tak", orgnr="895 613 142", area="Drammen og omegn",
-   region="Drammen og omegn", callback="Vi tar kontakt for å avtale befaring.", contact="Syretårnet, Drammen. jeb@mbt-as.no. Hverdager 07 til 15",
+   name="Mester Blikk og Tak AS", short="Mester Blikk og Tak", orgnr="895 613 142", area="Buskerud, Akershus og Vestfold",
+   region="Buskerud opp til Kongsberg, Akershus inn til Oslo-grensen og Vestfold ned til Sandefjord",
+   callback="Vi ringer tilbake innen én arbeidsdag for å avtale befaring.", contact="Syretårnet 41, Drammen. jeb@mbt-as.no. Hverdager 07 til 15",
    font="'Instrument Sans'", ink="#0F1A12", paper="#EFF1EC", accent="#1E5E22",
    hero_img="mbt-snotak.webp",
-   jan=("Befaring og tilstandsvurdering av taket.", "Vi går over taket, og dere får en skriftlig vurdering med prisoverslag. Taktekking og blikkenslagerarbeid siden 2010."),
-   mar=("Rengjøring av tak, sluk og renner før snøsmeltingen", "Tette sluk og renner gir lekkasjer når snøen går. Fast pris per besøk, eller avtale med to besøk i året."),
-   cta="Bestill befaring",
-   facts=["Fast pris eller enhetspriser", "Taktekker og blikkenslager i samme firma", "Skriftlig vurdering med prisoverslag"],
-   split=[("Befaring og tilstandsvurdering", "Vi går over taket og gir dere en skriftlig vurdering med prisoverslag.", "mbt-membran.webp", "Bestill befaring"),
-          ("Rengjøring vår og høst", "Tak, sluk og renner, med kort rapport etter hvert besøk. Enkeltbesøk eller fast avtale.", "mbt-beslag.webp", "Bestill rengjøring")],
-   services=None,
-   steps=["Dere bestiller pakken", "Vi avtaler tidspunkt", "Vi går over taket", "Dere får rapport og bilder"],
-   signature="year"),
+   jan=("Taktekking, membran og blikk", "For borettslag, sameier og næringsbygg. Omtekking av flate tak med papp eller membran, med renner, nedløp og beslag i samme jobb. Gratis befaring og skriftlig tilbud."),
+   mar=("Lekkasje i taket? Vi finner årsaken før vi reparerer", "Vi bruker termokamera og røyktest, og våre egne taktekkere og blikkenslagere utbedrer lekkasjen."),
+   cta="Bestill gratis befaring",
+   facts=["Gratis befaring og skriftlig tilbud", "Taktekker og blikkenslager i samme firma", "Fast pris eller enhetspriser"],
+   split=[("Taktekking og membran", "Omtekking av flate tak med papp eller membran. Renner, nedløp og beslag tar vi i samme jobb.", "mbt-membran.webp", "Bestill gratis befaring"),
+          ("Lekkasjesøk", "Vi finner årsaken med termokamera og røyktest før vi reparerer. Lekkasjesøk faktureres etter avtale.", "mbt-beslag.webp", "Bestill lekkasjesøk")],
+   services=[("Taktekking", "Papp og membran på flate tak, også omtekking."), ("Blikkenslagerarbeid", "Takrenner, nedløp og beslag."), ("Takkontroll og rens", "Kontroll og rens av tak, sluk og renner.")],
+   steps=["Styret eller forvalter sender en forespørsel", "Vi ringer tilbake innen én arbeidsdag", "Gratis befaring og skriftlig tilbud", "Jobben gjøres som avtalt"],
+   signature="none"),
 }
 
 PILOT = ["emberland", "mbt"]  # Anders 10. desember: Alfa er ikke med i piloten
@@ -74,8 +75,8 @@ EXTRA = {
    credit="Eksempelbilder fra Unsplash. Vi fant ingen nettside eller sosiale medier for Alfa, så bilder og logo byttes med deres egne."),
  "mbt": dict(
    logo="mbt-logo.png",
-   proof=[("2010", "i drift siden"), ("2", "fag: taktekker og blikkenslager"), ("Takstmann", "i eget firma"), ("Termo\u00adkamera", "og røyktest ved lekkasjesøk")],
-   proof_note="Fra Mester Blikk og Taks nettside og Facebook-side.",
+   proof=[("40 år", "erfaring i faget"), ("Mesterbrev", "i tak og blikk"), ("Takstmann", "i eget firma"), ("Termo\u00adkamera", "og røyktest ved lekkasjesøk")],
+   proof_note="Fra Mester Blikk og Tak.",
    case=None, quote=None,
    sources=[("mbt-as.no", "https://mbt-as.no/"), ("Facebook", "https://www.facebook.com/MesterBlikkOgTakAs")],
    credit="Bilder og logo er hentet fra Mester Blikk og Taks egen nettside. Bildet av rennen i mars-banneret er et eksempelbilde fra Unsplash."),
@@ -110,9 +111,10 @@ def page(key, c):
         svc = f'<section class="svc"><div class="wrap"><h2>Tjenester</h2><ul class="rows">{rows}</ul></div></section>'
     price = ""
     if key == "mbt":
-        price = '''<section class="price"><div class="wrap"><h2>Pakker og pris</h2><div class="pp">
-<div><h3>Befaring og tilstandsvurdering</h3><p class="amt">Fast pris eller enhetspriser</p><p>Dere får en skriftlig vurdering med prisoverslag. Reparasjoner prises separat.</p></div>
-<div><h3>Rengjøring, to besøk i året</h3><p class="amt">Fast pris per år</p><p>Vår og høst. Også som enkeltbesøk, til fast pris per besøk.</p></div></div></div></section>'''
+        price = '''<section class="price"><div class="wrap"><h2>Pris</h2><div class="pp">
+<div><h3>Befaring og skriftlig tilbud</h3><p class="amt">Gratis</p><p>Vi går over taket og gir dere et skriftlig tilbud, med fast pris eller enhetspriser.</p></div>
+<div><h3>Takkontroll og rens</h3><p class="amt">Fra 3 000 kr eks. mva.</p><p>Endelig pris avhenger av takets størrelse, omfang og reiseavstand.</p></div>
+<div><h3>Lekkasjesøk</h3><p class="amt">Etter avtale</p><p>Lekkasjesøk med røyktest eller termokamera faktureres etter avtale.</p></div></div></div></section>'''
     floor_ui = '<div class="lift" aria-hidden="true"><span class="arrow">▲</span><span id="fl">1</span></div>' if c["signature"] == "floors" else ""
     extra_field = '<label class="full">Antall oppganger eller bygg<input type="text" placeholder="For eksempel fire oppganger"></label>' if key == "alfa" else ""
     x = EXTRA[key]
@@ -252,7 +254,7 @@ h3{font-weight:700;font-size:26px;line-height:1.15;letter-spacing:-.015em}
 .months b{font-size:14px;line-height:1.2}
 /* price (MBT) */
 .price{padding:96px 0}
-.pp{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
+.pp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:2px solid var(--ink)}
 .pp>div{padding:32px 32px 32px 0}.pp>div+div{padding-left:32px;border-left:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
 .amt{font-size:30px;font-weight:700;color:var(--a);margin:14px 0 6px}
 /* steps */
@@ -319,9 +321,8 @@ BANNERS = {
                ("c", "Maling, tapet og gulv før våren", "For bolig og hytte", "ph-e7.webp")],
  "alfa":      [("a", "Maling av trappeoppganger i vinter", "Gratis befaring for styret", "ph-s3.webp"),
                ("b", "Fasademaling 2027: befaring nå", "Oppstart rundt påske", "ph-o1.webp")],
- "mbt":       [("a", "Befaring og tilstandsvurdering av taket", "Skriftlig vurdering med prisoverslag", "mbt-snotak.webp"),
-               ("b", "Rengjøring av tak og renner, vår og høst", "Fast pris per besøk eller per år", "mbt-membran.webp"),
-               ("c", "Rens sluk og renner før snøsmeltingen", "Fast pris per besøk", "ph-g2.webp")],
+ "mbt":       [("a", "Taktekking, membran og blikk", "Gratis befaring for borettslag, sameier og næringsbygg", "mbt-membran.webp"),
+               ("b", "Lekkasje? Vi finner årsaken", "Termokamera og røyktest. 40 års erfaring i faget", "mbt-snotak.webp")],
 }
 SIZES = {"1x1": (1080, 1080), "4x5": (1080, 1350), "9x16": (1080, 1920)}
 
@@ -342,7 +343,8 @@ GOOGLE = {
  "emberland": [("Maler i Haugesund | Innvendig maling i vinter | Be om gratis befaring", "Ledig kapasitet innendørs januar til mars. Maling, tapet og gulv på Haugalandet.")],
  "alfa": [("Maling av trappeoppganger | For borettslag og sameier | Gratis befaring for styret", "Vi maler trappeoppganger og fellesarealer i vinter. Gratis befaring for styret."),
           ("Fasademaling 2027 | Planlegg fasaden nå | Oppstart rundt påske", "Få befaring og tilbud nå, så er dere sikret plass før fasadesesongen.")],
- "mbt": [("Tak og blikk i Drammen | Befaring og tilstandsvurdering | Skriftlig vurdering av taket", "Takstmann går over taket. Dere får en skriftlig vurdering med prisoverslag.")],
+ "mbt": [("Taktekking i Buskerud | Membran på flate tak | Gratis befaring og tilbud", "Taktekking, membran og blikkenslagerarbeid for næringsbygg, borettslag og sameier."),
+         ("Lekkasje? Vi finner årsaken | Taktekker og blikkenslager | 40 års erfaring i faget", "Lekkasje? Vi finner årsaken med termokamera og røyktest før vi reparerer.")],
 }
 DOMAIN = {"emberland": "mmfe.no", "alfa": "alfamaler.no", "mbt": "mbt-as.no"}
 

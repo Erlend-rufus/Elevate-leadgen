@@ -66,7 +66,7 @@ h3{font-weight:700;font-size:26px;line-height:1.15;letter-spacing:-.015em}
 .months b{font-size:14px;line-height:1.2}
 /* price (MBT) */
 .price{padding:96px 0}
-.pp{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
+.pp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:2px solid var(--ink)}
 .pp>div{padding:32px 32px 32px 0}.pp>div+div{padding-left:32px;border-left:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
 .amt{font-size:30px;font-weight:700;color:var(--a);margin:14px 0 6px}
 /* steps */
