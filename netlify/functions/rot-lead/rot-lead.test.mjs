@@ -29,17 +29,23 @@ function memStore() {
 function fakeFetch(plan) {
   const calls = [];
   const fn = async (url, opts) => {
+    if (/login\.microsoftonline/.test(url)) {
+      calls.push({ url, body: opts.body, headers: opts.headers });
+      const t = plan.token == null ? 200 : plan.token;
+      if (t === 'throw') throw new TypeError('network');
+      return new Response(JSON.stringify({ access_token: 'tok' }), { status: t });
+    }
     calls.push({ url, body: JSON.parse(opts.body), headers: opts.headers });
-    const which = /resend/.test(url) ? 'email' : 'sheet';
-    const status = typeof plan[which] === 'function' ? plan[which]() : plan[which];
+    const status = typeof plan.email === 'function' ? plan.email() : plan.email;
     if (status === 'throw') throw new TypeError('network');
-    return new Response('{}', { status });
+    return new Response(null, { status });
   };
   fn.calls = calls;
   return fn;
 }
 
-const ENV = { RESEND_API_KEY: 'k', ROT_LEAD_EMAIL_FROM: 'leads@elevatemarketing.no', ROT_LEAD_HOOK: 'https://hooks.zapier.com/x' };
+const ENV = { M365_TENANT_ID: 't', M365_CLIENT_ID: 'c', M365_CLIENT_SECRET: 's', ROT_LEAD_EMAIL_FROM: 'leads@elevatemarketing.no' };
+const graph = (c) => /graph\.microsoft\.com/.test(c.url);
 const GOOD = {
   selskap: 'mbt', kampanje: 'jan27', lead_id: 'abcdefgh1234', kundetype: 'borettslag',
   beskrivelse: 'Takkontroll for to blokker', adresse: 'Lier', firma: 'Lier Borettslag',
@@ -54,7 +60,7 @@ function post(body, type = 'application/json') {
   });
 }
 
-function setup(plan = { email: 200, sheet: 200 }, env = ENV) {
+function setup(plan = { email: 202 }, env = ENV) {
   const store = memStore();
   const fetch = fakeFetch(plan);
   const alerts = [];
@@ -73,28 +79,27 @@ test('core: wrong kundetype for the company is rejected', () => {
   assert.ok(errors.kundetype);
 });
 
-test('happy path: stored, e-mailed to company, row to sheet', async () => {
+test('happy path: stored, e-mailed to company via Microsoft 365, no Zapier', async () => {
   const { h, store, fetch, alerts } = setup();
   const res = await h(post(GOOD));
   assert.equal(res.status, 200);
   const rec = store.leads.get('abcdefgh1234');
   assert.equal(rec.delivery.email.state, 'ok');
-  assert.equal(rec.delivery.sheet.state, 'ok');
-  const mail = fetch.calls.find((c) => /resend/.test(c.url));
-  assert.deepEqual(mail.body.to, ['jeb@mbt-as.no']); // mbt is live: the company gets it
-  assert.equal(mail.body.reply_to, 'kari@example.no');
-  assert.equal(mail.headers['Idempotency-Key'], 'rot-abcdefgh1234');
-  const row = fetch.calls.find((c) => /zapier/.test(c.url)).body;
-  assert.equal(row.selskap, 'mbt');
-  assert.equal(row.utm_source, 'google');
+  assert.equal(rec.delivery.email.via, 'm365');
+  assert.equal(rec.delivery.sheet, undefined);
+  const mail = fetch.calls.find(graph);
+  assert.match(mail.url, /users\/leads%40elevatemarketing\.no\/sendMail$/);
+  assert.equal(mail.headers.Authorization, 'Bearer tok');
+  assert.deepEqual(mail.body.message.toRecipients, [{ emailAddress: { address: 'jeb@mbt-as.no' } }]);
+  assert.deepEqual(mail.body.message.replyTo, [{ emailAddress: { address: 'kari@example.no' } }]);
+  assert.ok(!fetch.calls.some((c) => /zapier|resend/.test(c.url)));
   assert.equal(alerts.length, 0);
 });
 
 test('plain form post works without script', async () => {
-  const { h, store } = setup();
-  const req = post(GOOD, 'application/x-www-form-urlencoded');
-  const res = await createHandler({ env: () => ENV, fetch: fakeFetch({ email: 200, sheet: 200 }), store: () => store, sleep: async () => {}, log: () => {}, alert: async () => {} })(
-    new Request(req.url, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(GOOD).toString() }));
+  const store = memStore();
+  const res = await createHandler({ env: () => ENV, fetch: fakeFetch({ email: 202 }), store: () => store, sleep: async () => {}, log: () => {}, alert: async () => {} })(
+    new Request('https://getelevateleads.com/api/rot-lead', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(GOOD).toString() }));
   assert.equal(res.status, 200);
   assert.match(await res.text(), /Takk/);
 });
@@ -120,30 +125,33 @@ test('same lead_id twice: second is a duplicate, company mailed once', async () 
   await h(post(GOOD));
   const res = await h(post(GOOD));
   assert.equal((await res.json()).duplicate, true);
-  assert.equal(fetch.calls.filter((c) => /resend/.test(c.url)).length, 1);
+  assert.equal(fetch.calls.filter(graph).length, 1);
 });
 
-test('e-mail fails: visitor still told ok, Elevate alerted, sheet still written', async () => {
-  const { h, store, alerts } = setup({ email: 500, sheet: 200 });
+test('e-mail fails: visitor still told ok, Elevate alerted without personal data', async () => {
+  const { h, store, alerts } = setup({ email: 500 });
   const res = await h(post(GOOD));
   assert.equal(res.status, 200);
   assert.equal(store.leads.get('abcdefgh1234').delivery.email.state, 'failed');
   assert.equal(alerts.length, 1);
-  assert.doesNotMatch(alerts[0].text, /Kari|912|example/); // no personal data in the alert
+  assert.doesNotMatch(alerts[0].text, /Kari|912|example/);
 });
 
-test('Zapier down: e-mail still goes, lead stored with sheet failed', async () => {
-  const { h, store } = setup({ email: 200, sheet: 503 });
-  const res = await h(post(GOOD));
-  assert.equal(res.status, 200);
-  const d = store.leads.get('abcdefgh1234').delivery;
-  assert.equal(d.email.state, 'ok');
-  assert.equal(d.sheet.state, 'failed');
+test('token refused: e-mail failed with a clear error', async () => {
+  const { h, store } = setup({ token: 401, email: 202 });
+  await h(post(GOOD));
+  assert.equal(store.leads.get('abcdefgh1234').delivery.email.error, 'token_http_401');
+});
+
+test('not configured: nothing is sent, e-mail marked not_configured', async () => {
+  const { h, store, fetch } = setup({ email: 202 }, {});
+  await h(post(GOOD));
+  assert.equal(fetch.calls.length, 0);
+  assert.equal(store.leads.get('abcdefgh1234').delivery.email.error, 'not_configured');
 });
 
 test('storage down and e-mail down: honest 503', async () => {
-  const fetch = fakeFetch({ email: 'throw', sheet: 'throw' });
-  const h = createHandler({ env: () => ENV, fetch, store: () => { throw new Error('blobs'); }, sleep: async () => {}, log: () => {}, alert: async () => {} });
+  const h = createHandler({ env: () => ENV, fetch: fakeFetch({ email: 'throw', token: 'throw' }), store: () => { throw new Error('blobs'); }, sleep: async () => {}, log: () => {}, alert: async () => {} });
   const res = await h(post(GOOD));
   assert.equal(res.status, 503);
 });
@@ -154,52 +162,34 @@ test('unknown company is refused', async () => {
   assert.equal(res.status, 400);
 });
 
-test('reconcile: resends only the failed channel', async () => {
+test('reconcile: resends a failed e-mail once, then leaves it', async () => {
   let emailStatus = 500;
-  const { h, store, fetch } = setup({ email: () => emailStatus, sheet: 200 });
+  const { h, store, fetch } = setup({ email: () => emailStatus });
   await h(post(GOOD));
-  emailStatus = 200;
+  emailStatus = 202;
   const alerts = [];
   const run = createReconciler({ env: () => ENV, fetch, store: () => store, sleep: async () => {}, log: () => {}, alert: async (m) => alerts.push(m) });
-  const before = fetch.calls.length;
-  const r = await run();
-  assert.equal(r.retried, 1);
-  const newCalls = fetch.calls.slice(before);
-  assert.equal(newCalls.length, 1);
-  assert.match(newCalls[0].url, /resend/);
+  assert.equal((await run()).retried, 1);
   assert.equal(store.leads.get('abcdefgh1234').delivery.email.state, 'ok');
+  assert.equal((await run()).retried, 0);
   assert.equal(alerts.length, 0);
 });
 
-test('reconcile: still failing is reported', async () => {
-  const { h, store, fetch } = setup({ email: 500, sheet: 200 });
+test('reconcile: still failing is reported; sweep uses 30 days', async () => {
+  const { h, store, fetch } = setup({ email: 500 });
   await h(post(GOOD));
+  let days;
+  store.sweep = async (o) => { days = o.retentionDays; return 0; };
   const alerts = [];
   const r = await createReconciler({ env: () => ENV, fetch, store: () => store, sleep: async () => {}, log: () => {}, alert: async (m) => alerts.push(m) })();
   assert.equal(r.problems.length, 1);
   assert.equal(alerts.length, 1);
+  assert.equal(days, 30);
 });
 
-test('no Resend key: e-mail rides the Zapier hook, one call, both channels ok', async () => {
-  const { h, store, fetch } = setup({ email: 500, sheet: 200 }, { ROT_LEAD_HOOK: 'https://hooks.zapier.com/x' });
-  const res = await h(post(GOOD));
-  assert.equal(res.status, 200);
-  assert.equal(fetch.calls.length, 1);
-  assert.ok(!fetch.calls.some((c) => /resend/.test(c.url)));
-  const p = fetch.calls[0].body;
-  assert.equal(p.email_to, 'jeb@mbt-as.no');
-  assert.equal(p.email_reply_to, 'kari@example.no');
-  assert.match(p.email_subject, /Kari Nordmann/);
-  const rec = store.leads.get('abcdefgh1234');
-  assert.equal(rec.delivery.email.state, 'ok');
-  assert.equal(rec.delivery.email.via, 'zapier');
-});
-
-test('no Resend key and hook down: both channels failed, alert raised', async () => {
-  const { h, store, alerts } = setup({ email: 200, sheet: 500 }, { ROT_LEAD_HOOK: 'https://hooks.zapier.com/x' });
-  await h(post(GOOD));
-  const rec = store.leads.get('abcdefgh1234');
-  assert.equal(rec.delivery.email.state, 'failed');
-  assert.equal(rec.delivery.sheet.state, 'failed');
-  assert.equal(alerts.length, 1);
+test('both functions run in Frankfurt', async () => {
+  const a = await import('./index.mjs');
+  const b = await import('../rot-lead-reconcile/index.mjs');
+  assert.equal(a.config.region, 'fra');
+  assert.equal(b.config.region, 'fra');
 });

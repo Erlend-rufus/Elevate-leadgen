@@ -9,8 +9,8 @@
  *  2. stop the obvious spam: a hidden field, an hourly limit per address
  *  3. validate with the same code the browser ran (g/_rot/core.mjs)
  *  4. STORE THE LEAD in Netlify Blobs (store "rot-leads"). Nothing below can lose it.
- *  5. send it on: e-mail straight to the company (Elevate in copy) and a row in the Google
- *     Sheet through Zapier. The two do not depend on each other.
+ *  5. send it on: e-mail straight to the company (Elevate in copy) through Microsoft 365.
+ *     No Zapier and no Google Sheet: the lead stays in the EU (see deliver.mjs).
  *  6. answer. The visitor is told the request was received if it is stored or e-mailed.
  *
  * If the e-mail to the company fails, Elevate gets an alert at once, and the daily
@@ -141,7 +141,7 @@ export function createHandler(deps = {}) {
     /* 5. deliver */
     const r = await deliverRot({ rec, env: e, fetch: doFetch, sleep, now: nowFn, deadline });
     if (stored) await safe('save', () => st.saveLead(rec), null);
-    log({ code: 'received', lead_id: leadId, company, campaign, stored, email: r.email, sheet: r.sheet });
+    log({ code: 'received', lead_id: leadId, company, campaign, stored, email: r.email });
 
     if (!r.email) {
       await safe('alert', () => alert({
@@ -162,4 +162,5 @@ export function createHandler(deps = {}) {
 }
 
 export default createHandler();
-export const config = { path: '/api/rot-lead' };
+// Frankfurt, so the form data is processed in the EU (needs a Netlify plan with region choice).
+export const config = { path: '/api/rot-lead', region: 'fra' };
