@@ -1,7 +1,7 @@
 /**
  * Daily check of the ROT leads, 07:10 UTC (after the UK reconciliation at 07:00).
  *
- *  1. Every lead from the last three days with an e-mail or sheet channel that is not "ok"
+ *  1. Every lead from the last three days whose e-mail is not "ok"
  *     is sent again. A channel already "ok" is skipped, and the e-mail carries an
  *     idempotency key, so the company never gets the same lead twice.
  *  2. Leads older than the retention period are deleted (store.sweep).
@@ -12,6 +12,8 @@ import { sendAlert } from '../lead/alert.mjs';
 import { deliverRot } from '../rot-lead/deliver.mjs';
 
 const DAY = 86400000;
+// Promised to Servicealliansen in the data processing agreement (18.12.2026).
+export const ROT_RETENTION_DAYS = 30;
 const START_NEW_UNTIL_MS = 20000;
 
 export function createReconciler(deps = {}) {
@@ -40,18 +42,16 @@ export function createReconciler(deps = {}) {
         if (!rec) continue;
         const d = rec.delivery || {};
         const okEmail = d.email && d.email.state === 'ok';
-        const okSheet = d.sheet && d.sheet.state === 'ok';
-        if (okEmail && okSheet) continue;
+        if (okEmail) continue;
         if (nowFn().getTime() - start > START_NEW_UNTIL_MS) { problems.push(`Lead ${id} venter til i morgen (tiden gikk ut).`); continue; }
         const r = await deliverRot({ rec, env: e, fetch: doFetch, sleep, now: nowFn, deadline: nowFn().getTime() + 6000 });
         retried++;
         try { await st.saveLead(rec); } catch (err) { log({ code: 'save_error', lead_id: id }); }
         if (!r.email) problems.push(`Lead ${id} (${rec.company}): e-post til selskapet feiler fortsatt (${rec.delivery.email.error}).`);
-        if (!r.sheet) problems.push(`Lead ${id} (${rec.company}): rad i Google Sheet feiler fortsatt (${rec.delivery.sheet.error}).`);
       }
     }
 
-    try { await st.sweep({ now: nowFn() }); } catch (err) { problems.push('Sletting av gamle leads feilet.'); }
+    try { await st.sweep({ now: nowFn(), retentionDays: ROT_RETENTION_DAYS }); } catch (err) { problems.push('Sletting av gamle leads feilet.'); }
 
     log({ code: 'done', retried, problems: problems.length });
     if (problems.length) {
@@ -62,4 +62,4 @@ export function createReconciler(deps = {}) {
 }
 
 export default createReconciler();
-export const config = { schedule: '10 7 * * *' };
+export const config = { schedule: '10 7 * * *', region: 'fra' };
