@@ -1,3 +1,18 @@
+# /g/uk-business-law: the film page (31 Dec 2026)
+
+Erlend asked on 31 Dec 2026 for the same film ad and landing page for commercial law firms as /g/uk-family-law has
+(read its LAUNCH.md for the design). It replaced the unpublished page of 5 Dec 2026 on the same address.
+
+- `"live": true` is set in the change that publishes the page. Merging it is the launch.
+- Clips `workshop` and `contract` are made for this page, `desk` and `room` are shared with the family page.
+- Form and routing are those of /g/uk-family-law, with areas of commercial work as the first question and no personal
+  injury rule. Limits: £1m turnover, or £2,000 a month for advertising.
+- Delivery: Zap 1 gets these leads as `uk-law-firms` (payload.mjs ZAP_CAMPAIGN), list LAW - UK - Commission. The task
+  shows page uk-business-law.
+- Checks: `npm run test:g-growth`, and `node g/uk-business-law/e2e/run.mjs` in a browser.
+
+Everything below is older and does not describe this page.
+
 # /g/uk-business-law: launch (5 Dec 2026)
 
 Commercial variant of /g/uk-law-firms. Same form, routing, Calendly event and ClickUp list
