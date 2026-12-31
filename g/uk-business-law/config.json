@@ -1,17 +1,17 @@
 {
-  "_comment": "Settings for /g/uk-business-law (5 Dec 2026), a commercial variant of /g/uk-law-firms: same form, routing, Calendly event and ClickUp list, own campaign key and tag. Read LAUNCH.md before setting live.",
+  "_comment": "Settings for /g/uk-business-law (5 Dec 2026), a commercial variant of /g/uk-law-firms: same Calendly event and ClickUp list, own campaign key. Its own short form and routing since 31 Dec 2026. Read LAUNCH.md before setting live.",
   "slug": "uk-business-law",
   "campaign": "uk-business-law",
   "path": "/g/uk-business-law",
   "_path": "The address the funnel is served at. The build checks it against the redirect and header rules in netlify.toml. Landing page and five outcome pages sit directly under it.",
   "origin": "https://getelevateleads.com",
   "_origin": "One host for the whole chain. sessionStorage (the consent choice, the fire-once guard) is per origin, so the ad URL, the form, the booking page and the Calendly forward must all use this one.",
-  "live": false,
+  "skin": "film",
+  "_skin": "31 Dec 2026: the page continues the business film ad (dark, silent clips). Sections film, scenes and terms in scripts/build-g-growth.mjs, css sections filmskin and film, script g/_growth/js/film.js.",
+  "live": true,
   "_live": "While false the build stays green with items missing and the lead function answers every submission with a 503 and stores nothing. Set true only when the build says nothing is outstanding. The build then refuses to finish while calendlyUrl is empty.",
   "variables": {
-    "THRESHOLD": "£2m",
-    "OFFER": "30 minute instruction review",
-    "WORTH": "£10,000"
+    "OFFER": "30 minute instruction review"
   },
   "links": {
     "privacy": "/g/uk-business-law/privacy/",
