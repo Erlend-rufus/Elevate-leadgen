@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Come back when you have capacity | Elevate Marketing</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#F7F5F0">
+<meta name="theme-color" content="#15110E">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/g/_assets/fonts/geist-v1.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/g/_assets/fonts/fraunces-v1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/g/_assets/fonts/figtree-v1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/g/_assets/fonts/newsreader-300-v1.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Fraunces;src:url(/g/_assets/fonts/fraunces-v1.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:Geist;src:url(/g/_assets/fonts/geist-v1.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
@@ -185,13 +185,26 @@ html.has-cb{scroll-padding-bottom:var(--cb-h,0px)}
 @keyframes cb-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.cb{animation:none}}
 @media print{.cb{display:none}}
+@font-face{font-family:Newsreader;src:url(/g/_assets/fonts/newsreader-300-v1.woff2) format('woff2');font-weight:300 400;font-style:normal;font-display:swap}
+@font-face{font-family:Figtree;src:url(/g/_assets/fonts/figtree-v1.woff2) format('woff2');font-weight:300 900;font-style:normal;font-display:swap}
+:root{
+color-scheme:dark;
+--paper:#15110E; --paper-dark:#1D1713; --white:#241D18;
+--hairline:#42372D; --hairline-soft:#42372D; --field-border:#8A7763;
+--ink:#F3E9DA; --ink-hover:#FFFFFF; --muted:#C9BBA7; --navy:#15110E; --error:#FFB4A5;
+--text-body:#DCCFBC; --action:#F2DFBD; --action-hover:#FFF1D6; --on-action:#15110E; --focus:#F2DFBD;
+--font-display:Newsreader,Georgia,serif; --font-body:Figtree,system-ui,sans-serif;
+}
+[data-theme="marine"]{--text:#F3E9DA;--text-body:#C9BBA7;--text-muted:#C9BBA7;--line:#42372D;--focus:#F2DFBD;border-top:1px solid #42372D}
+.btn{border-radius:3px;font-weight:600}
+.o-cal{background:#FFFFFF;color-scheme:light}
 </style>
 <script>(function(){var d=document.documentElement;d.classList.add('js');try{if(window.IntersectionObserver&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('anim')}catch(e){}})();</script>
 <script src="/js/consent.js?v=6" data-pixel="1466790598245604" data-banner="off"></script>
 </head>
 <body>
 <div class="o"><div class="o-in em-fluid">
-  <header class="hd"><div class="wrap"><picture><source srcset="/g/_assets/logo-ink.webp" type="image/webp"><img class="lg" src="/g/_assets/logo-ink.png" width="418" height="168" alt="Elevate Marketing"></picture></div></header>
+  <header class="hd"><div class="wrap"><picture><source srcset="/g/_assets/logo-white.webp" type="image/webp"><img class="lg" src="/g/_assets/logo-white.png" width="418" height="168" alt="Elevate Marketing"></picture></div></header>
   <main class="o-main" id="main">
     <div class="wrap">
       <div class="o-grid">
@@ -220,7 +233,7 @@ html.has-cb{scroll-padding-bottom:var(--cb-h,0px)}
 <script>
 (function(){
 'use strict';
-var CFG = {"slug":"uk-family-law","campaign":"uk-family-law","path":"/g/uk-family-law","applyPath":"/api/lead","interestPath":"/api/lead-interest","qualifiedEvent":"QualifiedForm","email":"post@elevatemarketing.no","calendlyUrl":"https://calendly.com/d/d35z-ds9-7mb/elevate-marketing-law-30-minute-instruction-review","calendlyLeadParam":"utm_content","takkPath":"/g/uk-family-law/takk/","prefillKey":"elevate:g:uk-family-law:prefill","text":{"back":"Back","next":"Next","cta":"See whether we would take you on","retry":"Try again","sending":"Checking a few details. This takes a few seconds.","failed":"Something went wrong on our side. Your answers are still here. Please try again, or email","askDone":"Thank you. We will email you from post@elevatemarketing.no within two working days.","askError":"That did not go through. Email post@elevatemarketing.no and ask for a quote, and we will send one."}};
+var CFG = {"slug":"uk-family-law","campaign":"uk-family-law","path":"/g/uk-family-law","applyPath":"/api/lead","interestPath":"/api/lead-interest","qualifiedEvent":"QualifiedForm","email":"post@elevatemarketing.no","calendlyUrl":"https://calendly.com/d/d35z-ds9-7mb/elevate-marketing-law-30-minute-instruction-review","calendlyLeadParam":"utm_content","takkPath":"/g/uk-family-law/takk/","prefillKey":"elevate:g:uk-family-law:prefill","film":true,"text":{"back":"Back","next":"Next","cta":"See whether we would take you on","retry":"Try again","sending":"Checking a few details. This takes a few seconds.","failed":"Something went wrong on our side. Your answers are still here. Please try again, or email","askDone":"Thank you. We will email you from post@elevatemarketing.no within two working days.","askError":"That did not go through. Email post@elevatemarketing.no and ask for a quote, and we will send one."}};
 /* Shared by every page of a growth funnel. The build wraps the pieces of a page in one
    function and writes CFG above them; nothing here reads the page's own copy. */
 

@@ -1,15 +1,21 @@
-# /g/uk-family-law: launch (5 Dec 2026)
+# /g/uk-family-law: the "Tonight" page (31 Dec 2026)
 
-Family and private client variant of /g/uk-law-firms. Same form, routing, Calendly event and ClickUp list
-(LAW - UK - Commission), own campaign key `uk-family-law` (sent to Zap 1 as uk-law-firms). WORTH is £5,000.
-Family and Wills and probate are ticked in the form on first view. 
+Erlend chose the "Tonight" design on 31 Dec 2026. The page continues the family film ad (Meta campaign
+"LEADS / UK / LAW - film jan 2027"): the same clips, dark, and one message. It replaced the page of 5 Dec 2026 on the
+same address, so ad links did not change. To go back, revert the commit and build.
 
-Live from 5 Dec 2026. Zap 1 has no entry of its own: netlify/functions/lead/payload.mjs (ZAP_CAMPAIGN) sends these
-leads as `uk-law-firms`, so they land in LAW with tag growth-law, the same reminders and the same Slack post. The
-task description shows page uk-family-law. Give Zap 1 its own entry (and tag growth-law-family) only if the two
-pages must be split by tag.
+- Look: `"skin": "film"` in config.json. Sections `film`, `scenes`, `terms` in scripts/build-g-growth.mjs, css sections
+  `filmskin` and `film`, script `g/_growth/js/film.js`. Clips in public/g/_assets/film (cached: a new clip needs a new
+  version in its name). Other funnels are not affected.
+- Form: seven steps, one asked only after "Under £1m". SRA number, years trading, fee earners, marketing spend, who
+  decides, capacity and job title are no longer asked; their payload keys are sent empty. The meeting question is optional.
+- Routing: route.mjs. New: no reply to an enquiry within one working day is `review` (`reply_over_one_day`).
+  With no fee earner or spend question, a client worth under £2,000 is always `review`.
+- Cookie question: shown at once on this page. Nothing is loaded from Meta before Accept.
+- Checks: `npm run test:g-growth`, and `node g/uk-family-law/e2e/run.mjs` in a browser.
+- Delivery is unchanged: Zap 1 gets these leads as `uk-law-firms` (payload.mjs ZAP_CAMPAIGN), list LAW - UK - Commission.
 
-Everything below is the uk-law-firms launch record, kept for reference.
+Everything below is the uk-law-firms launch record of October 2026, kept for reference. It does not describe this page's form.
 
 # Launch notes · /g/uk-family-law
 
