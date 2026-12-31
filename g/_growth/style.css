@@ -805,3 +805,75 @@ html.has-cb{scroll-padding-bottom:var(--cb-h,0px)}
 @keyframes t1-s1{0%,80%{opacity:1}100%{opacity:var(--t1-dim)}}
 @keyframes t1-s2{0%{opacity:var(--t1-dim)}20%,80%{opacity:1}100%{opacity:var(--t1-dim)}}
 @keyframes t1-s3{0%{opacity:var(--t1-dim)}25%,100%{opacity:1}}
+
+/*@section filmskin*/
+/* The film pages (config.json "skin": "film", 31 Dec 2026): the dusk of the ad on every page of the
+   funnel. Only tokens change; the form, the banner and the outcome pages keep their own rules. */
+@font-face{font-family:Newsreader;src:url(/g/_assets/fonts/newsreader-300-v1.woff2) format('woff2');font-weight:300 400;font-style:normal;font-display:swap}
+@font-face{font-family:Figtree;src:url(/g/_assets/fonts/figtree-v1.woff2) format('woff2');font-weight:300 900;font-style:normal;font-display:swap}
+:root{
+  color-scheme:dark;
+  --paper:#15110E; --paper-dark:#1D1713; --white:#241D18;
+  --hairline:#42372D; --hairline-soft:#42372D; --field-border:#8A7763;
+  --ink:#F3E9DA; --ink-hover:#FFFFFF; --muted:#C9BBA7; --navy:#15110E; --error:#FFB4A5;
+  --text-body:#DCCFBC; --action:#F2DFBD; --action-hover:#FFF1D6; --on-action:#15110E; --focus:#F2DFBD;
+  --font-display:Newsreader,Georgia,serif; --font-body:Figtree,system-ui,sans-serif;
+}
+[data-theme="marine"]{--text:#F3E9DA;--text-body:#C9BBA7;--text-muted:#C9BBA7;--line:#42372D;--focus:#F2DFBD;border-top:1px solid #42372D}
+.btn{border-radius:3px;font-weight:600}
+.o-cal{background:#FFFFFF;color-scheme:light}
+
+/*@section film*/
+.clip{position:relative;overflow:hidden;background:#1D1713}
+.clip img,.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.clip video{opacity:0;transition:opacity .5s ease}
+.clip video.is-on{opacity:1}
+.fh{position:relative;display:grid;height:100vh;height:100svh;min-height:600px;max-height:960px;overflow:hidden}
+.fh-clips{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr)}
+.fh-clips .clip + .clip{display:none}
+.fh::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(21,17,14,.6),rgba(21,17,14,0) 24%,rgba(21,17,14,0) 34%,rgba(21,17,14,.88) 72%,#15110E)}
+.fh-in{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;padding-block:24px 36px}
+.fh-top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16)}
+.fh-pause{min-height:44px;padding:8px 14px;border:1px solid rgba(243,233,218,.6);border-radius:3px;background:rgba(21,17,14,.55);color:#F3E9DA;font:500 15px/1.2 var(--font-body);cursor:pointer}
+.fh-pause:hover{background:#F3E9DA;color:#15110E}
+.fh-pause:focus-visible{outline:var(--stroke-focus) solid var(--focus);outline-offset:var(--focus-offset)}
+.fh-h,.sc-h,.tm-h,.lf-h{font-weight:300;letter-spacing:-.015em;line-height:1.05;text-wrap:balance}
+.fh-h{max-width:15ch;font-size:clamp(40px,6.2vw,80px)}
+.fh-p{max-width:46ch;margin:16px 0 24px;font-size:19px;line-height:1.5;color:#F3E9DA}
+html.has-cb .fh::after{background:linear-gradient(rgba(21,17,14,.6),rgba(21,17,14,.3) 20%,rgba(21,17,14,.62) 42%,#15110E 72%)}
+html.has-cb .fh-in{padding-bottom:calc(var(--cb-h,0px) + 8px)}
+.sc{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-block:32px}
+.sc:first-child{padding-top:56px}
+.sc-clip .clip{aspect-ratio:1}
+.sc-h{font-size:clamp(32px,4.2vw,56px)}
+.sc-text p{max-width:48ch;margin:18px 0 0}
+.tm{margin-top:40px;background:#F2DFBD;color:#1B1511}
+.tm-in{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-block:clamp(56px,7vw,96px)}
+.tm-h{font-size:clamp(36px,5vw,68px);color:#1B1511}
+.tm-text p{max-width:52ch;margin:0}
+.tm-text p + p{margin-top:16px}
+.sec--form{padding-block:clamp(56px,7vw,96px)}
+.sec--form .lf{--lf-mx:0px}
+.lf-h{font-size:clamp(34px,4.2vw,56px)}
+.lf-panel{border:0;background:transparent;padding:0}
+.lf-card{border-radius:3px}
+.cb-in{gap:12px;padding:14px 16px;border-color:#6D5D4C}
+.cb-t{font-size:15px;line-height:1.4}
+.cb-btn{min-height:46px;padding-block:8px;font-size:16px}
+@media (min-width:761px){
+  .fh-clips{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .fh-clips .clip + .clip{display:block}
+  .sc{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,6vw,96px);align-items:center;padding-block:clamp(40px,5vw,72px)}
+  .sc:nth-child(even) .sc-clip{order:2}
+  .sc-clip .clip{aspect-ratio:4/5;max-height:80vh;width:100%}
+  .tm-in{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,6vw,96px)}
+  .fh .btn{width:auto}
+}
+/* The clip settles as it is scrolled past, where the browser can tie motion to the scroll. */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .sc-clip .clip img,.sc-clip .clip video{animation:clip-settle linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
+  }
+}
+@keyframes clip-settle{from{transform:scale(1.12)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.clip video{display:none}}

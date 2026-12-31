@@ -289,9 +289,9 @@ const li = (items) => items.map((x) => `<li>${esc(x)}</li>`).join('');
 
 /* The line above the logo and the logo are one page header (one banner landmark). The line used to
    sit outside any landmark, which a screen reader user can not jump past or to. Looks the same. */
-function topbar(copy) {
+function topbar(copy, tone = 'ink') {
   return `<header class="pg-hd"><div class="topbar"><div class="wrap"><p class="tb-line">${esc(copy.topline)}</p></div></div>
-  <div class="hd"><div class="wrap">${picture('ink')}</div></div></header>`;
+  <div class="hd"><div class="wrap">${picture(tone)}</div></div></header>`;
 }
 
 function footer(cfg, copy) {
@@ -554,6 +554,12 @@ const V2 = {
   },
 };
 
+/** One film clip: its still now, the clip itself when film.js finds it on screen. */
+function clip(name, first) {
+  const src = `/g/_assets/film/${name}-v1`;
+  return `<div class="clip" data-clip="${src}.mp4"><img src="${src}.jpg" alt="" width="720" height="1280"${first ? ' fetchpriority="high"' : ' loading="lazy"'}></div>`;
+}
+
 const SECTIONS = {
   hero(c, ctx) {
     const h = c.hero;
@@ -749,6 +755,34 @@ const SECTIONS = {
     </section>`;
   },
   ...V2,
+  /* The film page (config.json "skin": "film", 31 Dec 2026): the landing page continues the ad. Clips are
+     decoration: a still is in the markup, and film.js lays the moving clip over it when it is on screen. */
+  film(c, ctx) {
+    const f = c.film;
+    return `<section class="fh" aria-labelledby="h-film">
+      <div class="fh-clips" aria-hidden="true">${f.clips.map((n, i) => clip(n, i === 0)).join('')}</div>
+      <div class="wrap fh-in">
+        <div class="fh-top">${picture('white')}<button class="fh-pause" id="film-pause" type="button" data-pause="${esc(f.pause)}" data-play="${esc(f.play)}" hidden>${esc(f.pause)}</button></div>
+        <div class="fh-text">
+          <h1 class="fh-h" id="h-film">${esc(f.h1)}</h1>
+          <p class="fh-p">${esc(f.p)}</p>
+          ${ctx.cta()}
+        </div>
+      </div>
+    </section>`;
+  },
+  scenes(c) {
+    return `<div class="wrap">${c.scenes.map((s, i) => `<section class="sc" aria-labelledby="h-scene-${i + 1}">
+        <div class="sc-clip" aria-hidden="true">${clip(s.clip, false)}</div>
+        <div class="sc-text"><h2 class="sc-h" id="h-scene-${i + 1}">${esc(s.h2)}</h2><p>${esc(s.p)}</p></div>
+      </section>`).join('')}</div>`;
+  },
+  terms(c) {
+    const t = c.terms;
+    return `<section class="tm" aria-labelledby="h-terms">
+      <div class="wrap tm-in"><h2 class="tm-h" id="h-terms">${esc(t.h2)}</h2><div class="tm-text">${t.ps.map((p) => `<p>${esc(p)}</p>`).join('')}</div></div>
+    </section>`;
+  },
   form(c, ctx) {
     return `<section class="sec--form" id="form">
       <div class="wrap">${ctx.formHtml}</div>
@@ -804,12 +838,12 @@ ${description ? `<meta name="description" content="${esc(description)}">\n` : ''
 ${og ? `<meta property="og:type" content="website">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-` : ''}<meta name="theme-color" content="#F7F5F0">
+` : ''}<meta name="theme-color" content="${cfg.skin === 'film' ? '#15110E' : '#F7F5F0'}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-${(preconnect || []).map((u) => `<link rel="preconnect" href="${u}" crossorigin>`).join('\n')}${preconnect && preconnect.length ? '\n' : ''}${font('geist-v1.woff2')}
-${font('fraunces-v1.woff2')}
+${(preconnect || []).map((u) => `<link rel="preconnect" href="${u}" crossorigin>`).join('\n')}${preconnect && preconnect.length ? '\n' : ''}${font(cfg.skin === 'film' ? 'figtree-v1.woff2' : 'geist-v1.woff2')}
+${font(cfg.skin === 'film' ? 'newsreader-300-v1.woff2' : 'fraunces-v1.woff2')}
 <style>
 ${css}${ab ? `\n${ab.css}` : ''}
 </style>
@@ -822,7 +856,7 @@ ${consent}
 
 const JS = {};
 function loadJs() {
-  for (const f of ['base', 'form', 'motion', 'motion2', 'book', 'notafit', 'ab']) JS[f] = readFileSync(join(SHARED, 'js', `${f}.js`), 'utf8');
+  for (const f of ['base', 'form', 'motion', 'motion2', 'book', 'notafit', 'ab', 'film']) JS[f] = readFileSync(join(SHARED, 'js', `${f}.js`), 'utf8');
 }
 
 /** core.mjs has no imports, so removing the word "export" is all it takes to run it in a page. */
@@ -840,7 +874,12 @@ const jsonForScript = (o) => JSON.stringify(o)
 
 function pageScript(cfgClient, kind, coreSrc, v2) {
   const parts = [`var CFG = ${jsonForScript(cfgClient)};`, JS.base];
-  if (kind === 'landing') {
+  if (kind === 'landing' && cfgClient.film) {
+    // The film page: the same form, choices that go on by themselves, and the cookie question at once (its hero makes room for it).
+    if (!JS.base.includes('y >= 200')) die('base.js: the 200 px rule of the cookie question has moved; the film page depends on it');
+    parts[1] = JS.base.replace('y >= 200', 'y >= 0');
+    parts.push(coreForBrowser(coreSrc), JS.form, JS.film, 'initForm();\ninitFilm();\ninitBanner();');
+  } else if (kind === 'landing') {
     parts.push(coreForBrowser(coreSrc), JS.form, JS.motion);
     if (v2) parts.push(JS.motion2);
     if (cfgClient.ab) parts.push(JS.ab);
@@ -964,7 +1003,11 @@ async function build(slug) {
   for (const name of ['base', 'page', 'cards', 'form', 'banner', 'outcome', 'legal']) {
     if (!sections[name]) die(`g/_growth/style.css has no @section ${name}`);
   }
-  const cssFor = (...names) => tidyCss(names.map((n) => sections[n]).join('\n'));
+  if (cfg.skin !== undefined && cfg.skin !== 'film') die('config.json "skin" can only be "film"');
+  const film = cfg.skin === 'film';
+  if (film && (!sections.filmskin || !sections.film)) die('g/_growth/style.css has no @section filmskin or film');
+  const cssFor = (...names) => tidyCss(names.concat(film ? ['filmskin'] : []).map((n) => sections[n]).join('\n'));
+  const tone = film ? 'white' : 'ink';
 
   const layout = Array.isArray(rawCopy.layout) ? rawCopy.layout : DEFAULT_LAYOUT;
   const extra = layout.some((n) => EXTRA_SECTIONS.has(n)) ? ['extra'] : [];
@@ -995,6 +1038,7 @@ async function build(slug) {
     takkPath: `${cfg.path}/takk/`,
     prefillKey: `elevate:g:${cfg.slug}:prefill`,
     ...(cfg.ab ? { ab: { id: cfg.ab.id } } : {}),
+    ...(film ? { film: true } : {}),
     text: {
       back: copy.form.back, next: copy.form.next, cta: copy.form.cta, retry: copy.form.retry,
       sending: copy.form.sending, failed: copy.form.failed,
@@ -1006,13 +1050,13 @@ async function build(slug) {
   /* ---- the landing page ---- */
   const landing = head(cfg, {
     title: copy.meta.title, description: copy.meta.description, og: true,
-    css: cssFor.apply(null, ['base', 'page', 'cards'].concat(extra, v2 ? ['v2'] : [], tenone, ['form', 'banner'])),
+    css: film ? cssFor('base', 'form', 'banner', 'film') : cssFor.apply(null, ['base', 'page', 'cards'].concat(extra, v2 ? ['v2'] : [], tenone, ['form', 'banner'])),
     scripts: { track: cfg.funnel.viewEvent },
     ab: cfg.ab ? abHead(cfg) : null,
   }) + `
 <body>
 <div class="pg"><div class="pg-in em-fluid">
-  ${topbar(copy)}
+  ${film ? '' : topbar(copy)}
   ${landingMain(cfg, copy, formHtml, layout)}
   ${footer(cfg, copy)}
 </div></div>
@@ -1033,7 +1077,7 @@ ${pageScript(cfgClient, 'landing', coreSrc, v2)}
     before: `${shellHead}
 <body>
 <div class="pg"><div class="pg-in em-fluid">
-  ${topbar(copy)}
+  ${topbar(copy, tone)}
   <main id="main">
     <h1 class="vh">${esc(copy.meta.title)}</h1>
     <section class="sec--form" id="form">
@@ -1081,7 +1125,7 @@ ${pageScript(cfgClient, 'landing', coreSrc, v2)}
     }) + `
 <body>
 <div class="o"><div class="o-in em-fluid${cal ? ' o--book' : ''}">
-  <header class="hd"><div class="wrap">${picture('ink')}</div></header>
+  <header class="hd"><div class="wrap">${picture(tone)}</div></header>
   <main class="o-main" id="main">
     <div class="wrap">
       <div class="o-grid">
@@ -1115,7 +1159,7 @@ ${pageScript(cfgClient, kind, coreSrc)}
     }) + `
 <body>
 <div class="o"><div class="o-in em-fluid">
-  <header class="hd"><div class="wrap">${picture('ink')}</div></header>
+  <header class="hd"><div class="wrap">${picture(tone)}</div></header>
   <main class="lg-main" id="main">
     <div class="wrap">
       <article class="lg-doc">

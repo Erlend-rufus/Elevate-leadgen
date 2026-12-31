@@ -1,14 +1,9 @@
 {
-  "_comment": "Page copy for /g/uk-family-law (5 Dec 2026): a copy of /g/uk-law-firms with the family and private client angle from claude/law-familie-brief-landingsside-2026-12-05.md. Hero, how, fit.yes[1] and two FAQs changed; everything else as uk-law-firms. {THRESHOLD}, {OFFER} and {WORTH} come from config.json. The build refuses dashes, exclamation marks, American spellings and a commission rate.",
+  "_comment": "Copy for /g/uk-family-law, the \"Tonight\" page chosen by Erlend on 31 Dec 2026. The questions are in core.mjs. Never a commission rate on the page, and no client is named. The previous page is in git history before that date.",
   "layout": [
-    "hero",
-    "how",
-    "fit",
-    "pay",
-    "keep",
-    "measure",
-    "meeting",
-    "faq",
+    "film",
+    "scenes",
+    "terms",
     "form"
   ],
   "meta": {
@@ -17,171 +12,40 @@
   },
   "topline": "For family and private client firms in England and Wales",
   "cta": "See whether we would take you on",
-  "hero": {
-    "h1a": "Paid when a new family client instructs you.",
-    "h1b": "Here is how it works.",
-    "ingress": [
-      {
-        "t": "People look for a family solicitor in the week their life changes: a separation, a death in the family, a will that does not say what they expected. We make sure they find your firm that week, and we invoice only when one of them ",
-        "cls": ""
-      },
-      {
-        "t": "instructs you",
-        "cls": "em"
-      },
-      {
-        "t": ".",
-        "cls": ""
-      }
+  "film": {
+    "clips": [
+      "car",
+      "phone",
+      "room"
     ],
-    "micro": "A few questions. We only take on firms we think we can help."
+    "h1": "Tonight, someone near you needs a family solicitor.",
+    "p": "We help them find your firm. We invoice when one of them instructs you.",
+    "pause": "Pause film",
+    "play": "Play film"
   },
-  "how": {
-    "h2": "One area of family work at a time, tracked to instructions.",
-    "intro": "A firm that wants more divorce and finances work, or more contested probate, does not need more traffic. It needs the people searching for that help this week, a page that answers what they are asking, and a fee earner who calls back the same day.",
-    "items": [
-      {
-        "t": "A clear area of work",
-        "p": "We start with one area where you have capacity and a named fee earner, for example divorce and finances, or contested wills. Campaigns, pages and follow-up are written for that work and nothing else."
-      },
-      {
-        "t": "Enquiries your fee earners want",
-        "p": "Every enquiry is checked against the criteria we agree in advance before it reaches your inbox. Volume is not the aim. Instructions are."
-      },
-      {
-        "t": "Counted in your own records",
-        "p": "You tell us each month which enquiries became instructions, from your own case management system. That count is what we are judged on and what we invoice on."
-      }
-    ]
-  },
-  "fit": {
-    "h2": "For firms that are growing, not firms that are stuck.",
-    "body": "The firms we work best with already win work through reputation and referral. What they lack is a second channel they control: enquiries that arrive because the right page was in front of the right person, in a practice area they want to grow.",
-    "yesTitle": "This works if",
-    "yes": [
-      "You are a firm in England and Wales with £1m or more in turnover, or a smaller firm that can put £2,000 a month into advertising",
-      "You act for private clients in family, divorce and finances, children, wills and probate or inheritance disputes",
-      "A new client is worth {WORTH} or more to you in the first year",
-      "Someone at the firm can respond to a new enquiry within one working day"
-    ],
-    "noTitle": "This does not work if",
-    "no": [
-      "Your work is mainly personal injury",
-      "Your work is mainly legal aid",
-      "You turn over less than £1m and cannot put £2,000 a month into advertising",
-      "Nobody has time to approve marketing material"
-    ],
-    "note": "We check the details you give after you apply, and we confirm turnover with you on the call."
-  },
-  "pay": {
-    "h2": "Paid when a new client instructs you. Our incentives are the same as yours.",
-    "body": "No retainer, no setup fee, no minimum term. We invoice a commission on new instructions that come from campaigns we run. The rate depends on what a client is worth to you, so we agree it before anything runs, in writing, so you can show the terms to your regulator and, where the rules require it, to your clients. It is not published, because it is not the same for two firms.",
-    "open": [
-      "A new instruction is a new client who has formally instructed the firm, from an enquiry that came from a campaign we run. Existing clients and clients from other sources do not count. Personal injury matters never count.",
-      "The firm confirms each month which new instructions came from our campaigns, from its own case management records. We need a count and the agreed basis for the commission, not client names or matter details.",
-      "We invoice monthly, for instructions confirmed that month. Payment terms are 14 days.",
-      "If nothing is instructed, we invoice nothing.",
-      "The advertising budget is separate. You pay it to the platforms directly, and we agree it with you before anything runs."
-    ]
-  },
-  "keep": {
-    "h2": "Nothing runs without your sign-off.",
-    "items": [
-      {
-        "t": "You approve every word",
-        "p": "A named solicitor at your firm signs off every ad and every page before it goes live. Text and images that the platforms generate on their own are switched off."
-      },
-      {
-        "t": "We never see client matters",
-        "p": "We work with enquiry numbers and outcomes. We never ask for, receive or store anything about a client's matter."
-      },
-      {
-        "t": "Your accounts, your data",
-        "p": "Campaigns run in ad accounts you own, tracked in your own systems. If we stop, you keep everything."
-      }
-    ]
-  },
-  "measure": {
-    "h2": "What we optimise for",
-    "rows": [
-      {
-        "metric": "Impressions",
-        "status": "Reported, not a target"
-      },
-      {
-        "metric": "Clicks",
-        "status": "Reported, not a target"
-      },
-      {
-        "metric": "Enquiries",
-        "status": "Reported, not a target"
-      },
-      {
-        "metric": "Consultations booked",
-        "status": "What we work towards",
-        "key": true
-      },
-      {
-        "metric": "New instructions",
-        "status": "What we judge ourselves on, and what we are paid on",
-        "key": true
-      }
-    ]
-  },
-  "meeting": {
-    "h2": "The first meeting: a {OFFER}",
-    "body": "We do not pitch. We sit down with your numbers and work out which practice area has the most headroom.",
-    "steps": [
-      {
-        "t": "Before the call",
-        "p": "You tell us your turnover, your main practice areas, your growth target for next year, and what a typical new instruction is worth."
-      },
-      {
-        "t": "On the call",
-        "p": "We look at which practice area has the most headroom and what it would take to bring in more of that work."
-      },
-      {
-        "t": "Within one working day",
-        "p": "You receive a one page sheet: new instructions per month needed to reach your target, and the enquiries that requires."
-      }
-    ],
-    "closing": "You keep the sheet whether or not we work together. It contains your numbers only. No quote, no commission rate, no promise."
-  },
-  "faq": {
-    "h2": "Straight answers",
-    "items": [
-      {
-        "q": "Your experience is Norwegian. Why would this work here?",
-        "a": "The mechanism is the same: a clear practice area, a clear offer, and enquiries your fee earners want to take. What differs is regulation, competition and cost per click, and we go through those on the first call."
-      },
-      {
-        "q": "Is this a referral arrangement?",
-        "a": "No. We advertise your firm. You decide which clients to take on, and we do not choose or recommend a solicitor. What we charge is set out in a written agreement that you can show your regulator."
-      },
-      {
-        "q": "Family clients are often distressed. How do you handle that in advertising?",
-        "a": "Every ad and page is approved by a named solicitor at your firm before it runs. We do not use fear, urgency or claims about outcomes, and we follow the SRA and ASA rules for legal services advertising."
-      },
-      {
-        "q": "Do you work with contested probate and inheritance disputes?",
-        "a": "Yes, if you have a fee earner with capacity for it. We agree the area and the criteria for a good enquiry before anything runs."
-      },
-      {
-        "q": "Who approves the ads?",
-        "a": "A named solicitor at your firm. Nothing runs without that sign-off."
-      },
-      {
-        "q": "Do you guarantee results?",
-        "a": "No. We can show you what we have done and how. We cannot promise a number of enquiries or instructions."
-      },
-      {
-        "q": "What do you need from us?",
-        "a": "Access to your ad accounts, a way to tell which enquiries become instructions (if you do not have one yet, we set one up with you), and about an hour with whoever runs the practice area."
-      },
-      {
-        "q": "What if we want to stop?",
-        "a": "There is no minimum term. You can stop with 30 days' notice, and you keep the accounts and the data."
-      }
+  "scenes": [
+    {
+      "clip": "phone",
+      "h2": "They search from the car, before they go in.",
+      "p": "We run the advertising and build the page they land on, for one practice area at a time. A named solicitor at your firm signs off every ad and every page before it goes live."
+    },
+    {
+      "clip": "desk",
+      "h2": "Your phone rings with the right kind of call.",
+      "p": "Each enquiry is checked against criteria you agreed with us beforehand. We never see client matters. Your firm owns the ad accounts and the data."
+    },
+    {
+      "clip": "room",
+      "h2": "They sit down with you. Then we are paid.",
+      "p": "A new client counts when your own records say so. We agree the commission rate with you in writing before anything starts."
+    }
+  ],
+  "terms": {
+    "h2": "If nobody instructs you, we invoice nothing.",
+    "ps": [
+      "No retainer. No setup fee. No minimum term.",
+      "You pay the advertising budget directly to the platforms. That money is spent whether or not a client follows, so we only take on firms where the sums make sense.",
+      "Our team has run client acquisition for four law and advisory firms in Norway. We take on firms in England and Wales."
     ]
   },
   "footer": {
@@ -197,8 +61,8 @@
     "label": "Cookie choice"
   },
   "form": {
-    "heading": "See whether we would take you on",
-    "under": "A few questions. We only take on firms we think we can help.",
+    "heading": "Would we take you on?",
+    "under": "A few questions, about a minute. If it fits, you choose a time straight away. If it does not, we say so and tell you what we look for.",
     "back": "Back",
     "next": "Next",
     "submit": "Submit",
